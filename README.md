@@ -3,6 +3,7 @@
 数字の計算でカードをつなぎ、共有する「深度（1〜4 / おまけ深度6）」を潜って戦うターン制1対1のカードゲーム **CardDepth** の C# ソースコード公開用リポジトリです。
 
 - **ポートフォリオサイト（WebGL プレイ・制作詳細）**: https://souta-yuuki.vercel.app/works/carddepth/
+- **Windows 実行版（Google Drive・非圧縮フォルダ）**: https://drive.google.com/drive/folders/1s5k_VTu4vOyBu4cJdfrAVOy-ByE8KgBN?usp=sharing
 - **制作期間**: 2026年4月〜2026年12月（個人制作／一部実装で Claude Code を補助活用）
 - **使用技術・開発ツール**: C# (.NET Standard 2.1 / .NET 9) / Unity 6 (URP・UI Toolkit) / Blender / Figma / Git / Claude Code
 
