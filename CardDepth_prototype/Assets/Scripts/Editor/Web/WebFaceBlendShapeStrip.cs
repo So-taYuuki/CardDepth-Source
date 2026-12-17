@@ -29,22 +29,26 @@ public sealed class WebFaceBlendShapeStrip : AssetPostprocessor
     };
 
     // 表を変えたら上げる(上げると対象の FBX が読み込み直される)
-    public override uint GetVersion() => 1;
+    public override uint GetVersion() => 2;
 
     private void OnPostprocessModel(GameObject root)
     {
         if (assetPath != ModelPath) { return; }
-        if (context.selectedBuildTarget != BuildTarget.WebGL) { return; }   // ここで読むことがビルド先への依存になる
+        if (context.selectedBuildTarget != BuildTarget.WebGL
+            && context.selectedBuildTarget != BuildTarget.StandaloneWindows64)
+        {
+            return;
+        }   // ここで読むことがビルド先への依存になる
 
         foreach (var skin in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
         {
             var mesh = skin.sharedMesh;
-            if (mesh != null && mesh.name == MeshName) { Strip(mesh); }
+            if (mesh != null && mesh.name == MeshName) { Strip(mesh, context.selectedBuildTarget); }
         }
     }
 
     /// <summary>残す形を写し取ってから全部消し、残す形だけ同じ順で入れ直す(Mesh に1本だけ消す口は無い)。</summary>
-    private static void Strip(Mesh mesh)
+    private static void Strip(Mesh mesh, BuildTarget target)
     {
         int vertexCount = mesh.vertexCount;
         var kept = new List<(string name, float weight, Vector3[] vertices, Vector3[] normals, Vector3[] tangents)>();
@@ -72,6 +76,6 @@ public sealed class WebFaceBlendShapeStrip : AssetPostprocessor
         {
             mesh.AddBlendShapeFrame(frame.name, frame.weight, frame.vertices, frame.normals, frame.tangents);
         }
-        Debug.Log($"[WebFaceBlendShapeStrip] WebGL: {mesh.name} のブレンドシェイプを {removed} 本外した(残り {mesh.blendShapeCount} 本)");
+        Debug.Log($"[WebFaceBlendShapeStrip] {target}: {mesh.name} のブレンドシェイプを {removed} 本外した(残り {mesh.blendShapeCount} 本)");
     }
 }
