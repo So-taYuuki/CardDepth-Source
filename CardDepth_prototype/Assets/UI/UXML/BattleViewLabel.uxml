@@ -1,0 +1,74 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="HpBar" src="project://database/Assets/UI/UXML/HpBar.uxml?fileID=9197481963319205126&amp;guid=0d7f8fbf9ff947647835f0ee8cc5866b&amp;type=3#HpBar"/>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="Turn: " name="Label"/>
+            <ui:Label text="Label" name="_turn"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="Depth: " name="Label"/>
+            <ui:Label text="Label" name="_depth"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="Target: " name="Label"/>
+            <ui:Label text="Label" name="_target"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="FiledNumber: " name="Label"/>
+            <ui:Label text="Label" name="_fieldTopNumber"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="User: " name="Label"/>
+            <ui:Label text="Label" name="_currentActor"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="PlayerHP: " name="Label"/>
+            <ui:Label text="Label" name="_playerHp"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="EnemyHP: " name="Label"/>
+            <ui:Label text="Label" name="_enemyHp"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="PlayerHand: " name="Label"/>
+            <ui:Label text="Label" name="_playerHandCount"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="EnemyHand:" name="Label"/>
+            <ui:Label text="Label" name="_enemyHandCount"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="FiledCards: " name="Label"/>
+            <ui:Label text="Label" name="_fieldCardsCount"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="Deck: " name="Label"/>
+            <ui:Label text="Label" name="_deckCount"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="PlayerSkillCD: " name="Label"/>
+            <ui:Label text="Label" name="_playerSkillCD"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <ui:Label text="EnemySkillCD:" name="Label"/>
+            <ui:Label text="Label" name="_enemySkillCD"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="_handRoot" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;"/>
+    <ui:Button text="ターン終了" name="_endTurnButton"/>
+    <ui:Button text="スキル" name="_skillButton"/>
+    <!-- HP バー。既存のラベルの並びを崩さないよう、絶対配置で上に重ねている。
+         中の HpBarRoot は inset 0 なので、大きさはこの Instance 側で決まる。 -->
+    <ui:Instance template="HpBar" name="EnemyHpBar" style="position: absolute; top: 20px; right: 20px; width: 325px; height: 60px;"/>
+    <ui:Instance template="HpBar" name="PlayerHpBar" style="position: absolute; bottom: 20px; left: 20px; width: 325px; height: 60px;"/>
+</ui:UXML>

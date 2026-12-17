@@ -1,0 +1,341 @@
+/* 選ぶ窓(B3・2026-10-16)。捨てるカードの選択 / 深度の向きの選択。BattleHud_Main.uxml の _discardWindow / _depthDirectionWindow に当てる。
+ * 本人の素材 WindowParts v004 の CardSelection / DepthDirection。座標は素材の論理サイズ 1280×720 のまま書き、.choice の scale 0.72 で縮める
+ * (パネル上で 922×518。パネルは 1644×925 = 画面 1920×1080 ÷ 1.17)。
+ *
+ * 外枠・面・帯・カードの枠・ボタン・丸は四角と丸なので USS で描く。形のある部品(選択肢の帯の角を切った形・チェックの印)と、帯の濃淡だけ素材を置く。
+ * 素材の面(不透明度 0.9)と区切り線(0.23)は、Linear 色空間で明るく混ざるので、重ねた結果の不透明色を Theme.uss に置いた(--color-choice-*)。
+ *
+ * 動き(何を選んでいるか・決定を押せるか)は DiscardWindow.cs / DepthDirectionWindow.cs がクラスの付け外しで出す。 */
+
+/* 画面全体を薄暗く覆う。窓の外を押しても何も起きない(「戻る」か「決定」で閉じる) */
+.choice-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* 外枠(Frame: 1280×720)。中央で縮める */
+.choice {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+    scale: 0.72 0.72;
+    background-color: var(--color-window-frame);
+}
+
+/* 面(Surface: 10,10 1259×700) */
+.choice__surface {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 1259px;
+    height: 700px;
+    background-color: var(--color-choice-surface);
+}
+
+/* 見出しの帯(Header_Base: 10,10 1259×125 + 濃淡 + 白い線 1) */
+.choice__head {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 1259px;
+    height: 125px;
+    background-color: var(--color-choice-head);
+    border-width: 1px;
+    border-color: var(--color-surface-white);
+}
+
+.choice__head-ramp {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/PNG/Choice/Header_TintRamp@2x.png?fileID=2800000&guid=9722d389b70ccb34c82060d2a1e0096b&type=3#Header_TintRamp@2x");
+    -unity-background-image-tint-color: var(--color-choice-head-ramp);
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* 見出しの文字(x=52・48px・白) */
+.choice__title {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    height: 125px;
+    margin: 0;
+    padding: 0 0 0 42px;
+    font-size: 48px;
+    color: var(--color-surface-white);
+    -unity-text-align: middle-left;
+}
+
+/* 下の区切り線(Footer_Separator: 44,551 1193×2) */
+.choice__separator {
+    position: absolute;
+    left: 44px;
+    top: 551px;
+    width: 1193px;
+    height: 2px;
+    background-color: var(--color-choice-separator);
+}
+
+/* ---- ボタン(Back / Confirm: 267×105・線 1)。⚠ 既定の .unity-button:hover などは強いので、状態ごとに書き直す ---- */
+
+.choice__button {
+    position: absolute;
+    top: 575px;
+    width: 267px;
+    height: 105px;
+    margin: 0;
+    padding: 0;
+    font-size: 46px;
+    -unity-text-align: middle-center;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: var(--color-window-line);
+}
+
+/* 戻る(666,575・紙の面・黒い文字)。上・左に明るい線(Back_Button_Highlight の 35%)を2の太さで寄せた */
+.choice__button--back {
+    left: 666px;
+    background-color: var(--color-window-paper);
+    color: var(--color-window-line);
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-top-color: var(--color-window-bed-light);
+    border-left-color: var(--color-window-bed-light);
+}
+.choice__button--back:hover {
+    background-color: var(--color-window-bed-light);
+    color: var(--color-window-line);
+}
+.choice__button--back:active {
+    background-color: var(--color-window-bed);
+}
+
+/* 決定(970,575・濃い面・白い文字) */
+.choice__button--confirm {
+    left: 970px;
+    background-color: var(--color-window-ink);
+    color: var(--color-surface-white);
+}
+.choice__button--confirm:hover {
+    background-color: var(--color-window-ink-light);
+    color: var(--color-surface-white);
+}
+.choice__button--confirm:active {
+    background-color: var(--color-window-ink-deep);
+}
+/* 選び終わるまで押せない。素材に版が無いので、使う(カード効果の窓)の押せない色に揃えた */
+.choice__button--confirm:disabled {
+    background-color: var(--color-window-bed-shade);
+    color: var(--color-window-paper);
+}
+
+/* ---- チェックの丸(Badge: 38×38・線 3 #6C5EAA・中は黒、選んだら白いチェック) ---- */
+
+.choice-badge {
+    position: absolute;
+    width: 41px;
+    height: 41px;
+    border-radius: 21px;
+    border-width: 3px;
+    border-color: var(--color-window-accent);
+    background-color: var(--color-window-line);
+    align-items: center;
+    justify-content: center;
+}
+
+.choice-badge__check {
+    width: 22px;
+    height: 18px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/Choice/Badge_Check.svg?fileID=7388822144124034973&guid=0b025a7baa9384e4a83d3fcf5dd742d5&type=3#Badge_Check");
+    -unity-background-image-tint-color: var(--color-surface-white);
+    -unity-background-scale-mode: stretch-to-fill;
+    display: none;
+}
+
+.choice--picked .choice-badge__check {
+    display: flex;
+}
+
+/* ================= 捨てるカードの選択 ================= */
+
+/* 「2枚選んでください」(x=54・28px)/「2 / 2」(右端 1210・40px) */
+.discard__prompt {
+    position: absolute;
+    left: 54px;
+    top: 148px;
+    margin: 0;
+    padding: 0;
+    font-size: 28px;
+    color: var(--color-window-text-on-ink);
+}
+
+.discard__counter {
+    position: absolute;
+    right: 70px;
+    top: 138px;
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    color: var(--color-window-text-on-ink);
+    -unity-text-align: middle-right;
+}
+
+/* 候補のカードを並べる列。素材の5枚(84 から 228 おき)が収まる幅。6枚以上は横にスクロールする */
+.discard__list {
+    position: absolute;
+    left: 44px;
+    top: 206px;
+    width: 1193px;
+    height: 316px;
+}
+
+.discard__list .unity-scroll-view__content-container {
+    flex-direction: row;
+    padding: 16px 0 0 40px;
+}
+
+/* カード1枚(SelectionFrame: 197×275。選んでいない = 線 2 #6E6878 / 選んだ = 線 4 #C9C5FF) */
+.choice-card {
+    width: 197px;
+    height: 275px;
+    margin-right: 31px;
+    flex-shrink: 0;
+    padding: 6px;
+    border-width: 2px;
+    border-color: var(--color-window-frame);
+    border-radius: 2px;
+}
+
+.choice-card:hover {
+    border-color: var(--color-window-accent);
+}
+
+.choice-card.choice--picked {
+    padding: 4px;
+    border-width: 4px;
+    border-color: var(--color-choice-light);
+}
+
+/* カードの面。地の色は数字ごと(3D のカードと同じ値を CardObject から読んで C# が塗る) */
+.choice-card__face {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.choice-card__name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    color: var(--color-surface-white);
+}
+
+.choice-card__number {
+    margin: 0;
+    padding: 0;
+    font-size: 110px;
+    -unity-font-style: bold;
+    color: var(--color-surface-white);
+}
+
+/* チェックの丸はカードの右上の角(Card_01: 枠 84,224 に対して丸 243,222) */
+.choice-card .choice-badge {
+    right: -6px;
+    top: -6px;
+    display: none;
+}
+
+.choice-card.choice--picked .choice-badge {
+    display: flex;
+}
+
+/* ================= 深度の向きの選択 ================= */
+
+/* 選択肢の帯(Choice_0N_Face / Outline: 232,279 / 232,373・816×68。左上と右下を切った形)。押せるのは帯全体 */
+.depth-choice {
+    position: absolute;
+    left: 232px;
+    width: 816px;
+    height: 68px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.depth-choice--surface {
+    top: 279px;
+}
+
+.depth-choice--dive {
+    top: 373px;
+}
+
+.depth-choice:hover,
+.depth-choice:active {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.depth-choice__face,
+.depth-choice__outline {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.depth-choice__face {
+    left: 1px;
+    top: 1px;
+    width: 814px;
+    height: 66px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/Choice/Choice_Face.svg?fileID=7388822144124034973&guid=10d4d9895cbb94e43ab70dd44648328d&type=3#Choice_Face");
+    -unity-background-image-tint-color: var(--color-choice-light);
+}
+
+.depth-choice:hover .depth-choice__face {
+    -unity-background-image-tint-color: var(--color-surface-white);
+}
+
+.depth-choice__outline {
+    left: 0;
+    top: 0;
+    width: 816px;
+    height: 68px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/Choice/Choice_Outline.svg?fileID=7388822144124034973&guid=5a391e88f0acca740a7a7fe5107a9f4f&type=3#Choice_Outline");
+    -unity-background-image-tint-color: var(--color-window-line);
+}
+
+/* 丸(帯の左から 24・上から 18) */
+.depth-choice .choice-badge {
+    left: 24px;
+    top: 13px;
+}
+
+/* 「浮上↑」「潜行↓」(帯の中央・48px・黒) */
+.depth-choice__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 44px;
+    -unity-text-align: middle-center;
+    color: var(--color-window-line);
+}

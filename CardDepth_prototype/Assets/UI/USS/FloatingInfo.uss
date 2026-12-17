@@ -1,0 +1,121 @@
+/* 深度の石・クレストの文と、深度が変わったときの告知(2026-11-01・本人が選んだ試し)。深度の効果 / 場の効果の窓の代わり。
+ * - .floating-caption … 深度の石・クレストにマウスを乗せたときの説明(FloatingCaption.cs が位置を決める)
+ * - .depth-announce   … 新しい深度に入ったときに上の方へ大きく告げる文(DepthAnnouncement.cs が出し入れ)
+ *
+ * 説明は**不透明の板**(本人「ものすごくシンプルなパネル・角を丸く・向こうが見えない」・Slay the Spire の説明の板が手本)。
+ * 地は不透明 100%、角は小さく丸める。見出しだけ金色にして、本文と分ける。
+ * 11-02 に枠と立体感を足した(本人「効果の表示に枠追加して立体感だす」。11-01 の「縁取り・影は付けない」を覆した):
+ * 縁は上・左を明るく、右・下を暗くして浮き出させ、下に影を敷き、内側に見出しと同じ金の細い線を引く。
+ * 告知の方は板を付けず、文字の影で読ませる(一瞬で消えるので、板を出すと窓が開いたように見える)。
+ * 11-10 に告知の後ろへ横いっぱいの暗い帯を足した(板ではなく帯。下の .depth-announce--banner) */
+
+/* 外側の箱。位置と大きさだけ(FloatingCaption.cs がこの箱の幅・高さで置き場を決める)。地は持たない */
+.floating-caption {
+    position: absolute;
+    max-width: 440px;
+    display: none;
+}
+
+/* 影。板より右下にずらして、板の前に描く(= 板の下に見える) */
+.floating-caption__shadow {
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    right: -5px;
+    bottom: -7px;
+    border-radius: 10px;
+    background-color: var(--color-raised-shadow);
+}
+
+/* 左だけ広めに空ける(11-02・本人「左側の線が少し潰れている」。18px では内側の線と見出しが詰まって見えた) */
+.floating-caption__panel {
+    padding: 14px 18px 16px 26px;
+    border-radius: 8px;
+    background-color: var(--color-raised-face);
+    border-width: 3px;
+    border-top-color: var(--color-raised-edge-light);
+    border-left-color: var(--color-raised-edge-light);
+    border-right-color: var(--color-raised-edge-dark);
+    border-bottom-color: var(--color-raised-edge-dark);
+}
+
+/* 内側の細い線。板の縁から少し内へ。文の上に重なるが、線だけで押せない */
+.floating-caption__inner-line {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: var(--color-raised-line);
+}
+
+.floating-caption__title {
+    margin: 0;
+    padding: 0;
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: var(--color-gold);
+    -unity-text-align: middle-left;
+}
+
+.floating-caption__body {
+    margin: 6px 0 0 0;
+    padding: 0;
+    font-size: 23px;
+    color: rgb(236, 236, 240);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+/* top は顔と FieldTop・Target の箱の間(11-10・本人が B を選んだ。前の 250px は顔とあごに掛かった)。
+ * 帯を敷いたときに帯の下端が箱(パネル y=430)より上に来るように 268px(305px では箱の見出しに掛かった) */
+.depth-announce {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 268px;
+    align-items: center;
+    opacity: 0;
+    translate: 0 12px;
+    transition-property: opacity, translate;
+    transition-duration: 0.45s, 0.45s;
+    transition-timing-function: ease-out-cubic, ease-out-cubic;
+}
+
+.depth-announce--visible {
+    opacity: 1;
+    translate: 0 0;
+}
+/* 暗い帯(11-10・本人「告知の時は今のままだと味気ない。文字を出す時は黒く」→ 見て「この帯なら毎回」)。
+ * 既定は毎回。帯を付けるかは FloatingBoardInfo が決め(初回だけに戻す口あり)、DepthAnnouncement が付け外す。帯は横いっぱい・上下に金の細い線 */
+.depth-announce--banner {
+    padding: 10px 0 12px 0;
+    background-color: rgba(10, 8, 22, 0.82);
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-top-color: var(--color-raised-line);
+    border-bottom-color: var(--color-raised-line);
+}
+
+.depth-announce__depth {
+    margin: 0;
+    padding: 0;
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    letter-spacing: 6px;
+    text-shadow: 0 3px 14px rgba(6, 4, 20, 0.95);
+}
+
+.depth-announce__rule {
+    margin: 6px 0 0 0;
+    padding: 0;
+    max-width: 900px;
+    font-size: 28px;
+    color: rgb(237, 234, 255);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 8px rgba(6, 4, 20, 0.95);
+}

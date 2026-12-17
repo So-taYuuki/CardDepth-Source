@@ -1,0 +1,55 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <!-- タイトル・遊び方・ステージ選択(Menu のシーン・2026-11-03 の雛形 / 12-01 に遊び方を足した)。要素の名前 _menu* は MenuController が引く。
+         ステージの札は MenuController が StageCatalog から作って _menuStageList に並べる(ここには書かない)。
+         遊び方のページは _menuHowToPages の子を上から1枚ずつ見せる。**ページを足す・減らす・絵を入れるのはここだけで済む**(MenuController は枚数を数えるだけ)。
+         ページの文は下書き(12-01・Claude が 10-18 の画面ガイドの「30秒のルール」から書いた)。本人が直す。 -->
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/Menu.uss?fileID=7433441132597879392&amp;guid=43d36df622ca7f24591cad492cbf5696&amp;type=3#Menu"/>
+    <ui:VisualElement name="_menuRoot" class="menu">
+        <ui:VisualElement name="_menuTitleScreen" class="menu__screen">
+            <ui:Label text="CardDepth" class="menu__logo"/>
+            <ui:Button text="はじめる" name="_menuStart" class="menu__button"/>
+            <ui:Button text="遊び方" name="_menuTitleHowTo" class="menu__button menu__button--sub"/>
+            <ui:Button text="おわる" name="_menuQuit" class="menu__button menu__button--sub"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="_menuHowToScreen" class="menu__screen">
+            <ui:Label text="遊び方" class="menu__heading"/>
+            <ui:VisualElement name="_menuHowToPages" class="menu-howto">
+                <ui:VisualElement class="menu-howto__page">
+                    <ui:Label text="勝ち方" class="menu-howto__title"/>
+                    <ui:Label text="あなたと相手の HP はどちらも 100。先に相手の HP を 0 にしたほうの勝ちです。&#10;ステージ1に勝つとステージ2が、ステージ2に勝つとおまけが選べるようになります。" class="menu-howto__body"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="menu-howto__page">
+                    <ui:Label text="カードの出し方" class="menu-howto__title"/>
+                    <ui:Label text="場の一番上の数字(FieldTop)と、手札のカードの数字で計算します。&#10;和・差・積のどれか1つが目標の数(Target)と同じなら、そのカードを出せます。&#10;和と積は 5 で割った余り、差は大きいほうから小さいほうを引いた数です。" class="menu-howto__body"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="menu-howto__page">
+                    <ui:Label text="1ターンにできること" class="menu-howto__title"/>
+                    <ui:Label text="ターンの始めに1枚引きます。カードは1ターンに3枚まで出せて、ほかにスキルを1回使えます。&#10;出したカードは場の一番上に積まれ、次のカードの計算の元になります。&#10;終わったら「ターン終了」を押します。" class="menu-howto__body"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="menu-howto__page">
+                    <ui:Label text="深度" class="menu-howto__title"/>
+                    <ui:Label text="深度は2人で共有する1本の値で、1 から始まり、カードの効果で潜ったり浮いたりします。&#10;深いほどルールが増えます(深度2・3では Target が固定)。ステージ2の深度4では、深度4の印を持つ側のダメージが3倍になります。&#10;今の深度のルールは、左上の深度の表示から見られます。" class="menu-howto__body"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="menu-howto__page">
+                    <ui:Label text="踏破の印" class="menu-howto__title"/>
+                    <ui:Label text="深度を上げると、通った段に自分の印が付きます。相手が同じ段まで潜ると、印は相手のものになります。&#10;ただし、深度3以上の印を相手より多く持っていると、自分のターンの終わりに差のぶんだけダメージを受けます。&#10;潜って強くなるか、印を持ちすぎずに戦うかを選んでください。" class="menu-howto__body"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="1 / 5" name="_menuHowToCount" class="menu-howto__count"/>
+            <ui:VisualElement class="menu-howto__buttons">
+                <ui:Button text="まえへ" name="_menuHowToPrev" class="menu__button menu__button--sub menu__button--small"/>
+                <ui:Button text="つぎへ" name="_menuHowToNext" class="menu__button menu__button--small"/>
+            </ui:VisualElement>
+            <ui:Button text="とばす" name="_menuHowToSkip" class="menu__button menu__button--sub menu__button--small"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="_menuSelectScreen" class="menu__screen">
+            <ui:Label text="ステージを選ぶ" class="menu__heading"/>
+            <ui:VisualElement name="_menuStageList" class="menu__stage-list"/>
+            <ui:VisualElement class="menu-howto__buttons">
+                <ui:Button text="遊び方" name="_menuSelectHowTo" class="menu__button menu__button--sub menu__button--small"/>
+                <ui:Button text="もどる" name="_menuBack" class="menu__button menu__button--sub menu__button--small"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

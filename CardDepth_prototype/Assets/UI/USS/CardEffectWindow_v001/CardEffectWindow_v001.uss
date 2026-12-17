@@ -1,0 +1,67 @@
+/* 試作: 本人の Figma 版カード効果ウィンドウ v001(480×800)を UI Toolkit で組んだもの。
+ * 層は白 SVG を同じ 480×800 のキャンバスで重ね、色は -unity-background-image-tint-color で付ける。
+ * 色は Assets/package/manifest.json の palette から取った。座標は Figma の 480×800 のまま。 */
+
+.cew {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 480px;
+    height: 800px;
+    transform-origin: 0 0;
+}
+
+.cew__layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 480px;
+    height: 800px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.cew__paper        { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/01_Paper.svg");          -unity-background-image-tint-color: #DDDDD4; }
+.cew__edge-tl      { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/02_EdgeTopLeft.svg");    -unity-background-image-tint-color: #8F8F8F; }
+.cew__edge-br      { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/03_EdgeBottomRight.svg"); -unity-background-image-tint-color: #8F8F8F; }
+.cew__name-band    { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/04_CardNameBand.svg");   -unity-background-image-tint-color: #6B577A; }
+.cew__effect-band  { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/05_EffectBand.svg");     -unity-background-image-tint-color: #6B577A; }
+.cew__image-bed    { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/06_CardImageBed.svg");   -unity-background-image-tint-color: #B6B3AC; }
+.cew__curl-top     { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/07_PaperCurlTop.svg");   -unity-background-image-tint-color: #F6F2E7; }
+.cew__curl-bottom  { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/08_PaperCurlBottom.svg"); -unity-background-image-tint-color: #F6F2E7; }
+.cew__depth-base   { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/09_DepthBase.svg");      -unity-background-image-tint-color: #60526D; }
+.cew__depth-accent { background-image: url("/Assets/Art/UI/CardEffectWindow_Sample_v001/SVG/10_DepthAccent.svg");    -unity-background-image-tint-color: #9474B5; }
+
+/* 文字。位置は Figma の見本(Preview/Figma_WithText.png)から読んだ */
+.cew__text {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    color: #2A2630;
+}
+
+.cew__caption   { left: 84px;  top: 58px;  font-size: 13px; color: #E6DFEC; }
+.cew__name      { left: 84px;  top: 78px;  width: 320px; font-size: 26px; -unity-font-style: bold; color: #FFFFFF; }
+.cew__kind      { left: 233px; top: 150px; width: 160px; font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.cew__number-label { left: 233px; top: 211px; width: 160px; font-size: 12px; -unity-text-align: middle-center; }
+.cew__number    { left: 233px; top: 222px; width: 160px; font-size: 32px; -unity-text-align: middle-center; }
+.cew__target    { left: 233px; top: 316px; width: 160px; font-size: 13px; -unity-text-align: middle-center; }
+.cew__effect-head { left: 76px; top: 372px; font-size: 15px; -unity-font-style: bold; color: #FFFFFF; }
+.cew__effect    { left: 80px;  top: 424px; width: 320px; font-size: 16px; white-space: normal; -unity-paragraph-spacing: 4px; }
+
+/* 決定ボタン(元の窓の Submit をここへ移す)。紫の帯と同じ色にする */
+.cew__submit {
+    position: absolute;
+    left: 140px;
+    top: 650px;
+    width: 200px;
+    height: 48px;
+    margin: 0;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: #FFFFFF;
+    background-color: #6B577A;
+    border-width: 0;
+    border-radius: 4px;
+}
+.cew__submit:hover   { background-color: #7E6890; }
+.cew__submit:disabled { background-color: #8A808B; color: #D8D2DC; }

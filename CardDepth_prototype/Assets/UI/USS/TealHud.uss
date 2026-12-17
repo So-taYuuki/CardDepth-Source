@@ -1,0 +1,209 @@
+/* HUD の部品(素材 CardDepth_TealUI_v002・2026-10-20)。ターン終了の印章 / スキル(S)/ i(どれも紫寄り・下の :root。印章は 11-02 まで青緑)。
+ * 素材は白の PNG(Art/UI/TealUI_v002/)で、色は -unity-background-image-tint-color で当てる。印章の色は素材の Palette.json。
+ * 位置と大きさは manifest の percent(部品ごとの外接の箱)。親の大きさは UXML が決める(押せる箱 = 親)。
+ * Turn の丸はまだ前のまま(本人・手番の色をどう見せるか未決)。
+ * ⚠ 色は sRGB の見本の値。このプロジェクトは Linear なので、半透明の層(Ramp・影)は見本より明るく混ざる */
+
+:root {
+    /* ターン終了 */
+    /* 11-02: 青緑と紙色をやめ、下のスキル(S)と同じ紫に揃えた(本人「ターン終了の色味を他のものと合わせたい」。
+     * 10-20 の「ターン終了だけ色で区別する」を覆した)。区別は大きさと形(印章)に任せる。
+     * 元の値(青緑): frame #C4DBCD / #72A897 / #315E54・face #D9D5CA・label #2B4037 */
+    --seal-frame-base: #CEC6DE;      /* = --teal-skill-rim-base */
+    --seal-frame-mid: #9F84BF;       /* = --teal-skill-rim-mid */
+    --seal-frame-dark: #4C4371;      /* = --teal-skill-rim-dark */
+    --seal-bevel-light: #ECE9F3;     /* = --teal-skill-edge-light */
+    --seal-bevel-dark: #1A1820;      /* = --teal-skill-edge-dark */
+    --seal-shadow: #0B0A10;
+    --seal-face: #433A66;            /* = --teal-skill-face */
+    --seal-face-hover: #574C80;      /* = --teal-skill-face-hover */
+    --seal-face-outline: #B5A6D6;    /* = --teal-skill-contour (11-03 案B・前 #A78FC4) */
+    --seal-corner: #CEC6DE;
+    --seal-ring-lines: #8E86A0;      /* 濃い面の上で目立ちすぎない線(i の縁 --teal-info-rim-mid) */
+    --seal-ring-formula: #7D7594;
+    --seal-label: #EFEADC;           /* = --teal-skill-text(濃い面の上の文字) */
+    --seal-play-off: #2A2538;        /* = --teal-info-face(消えている枠は面より沈める) (11-03 案B・前 #2B2733) */
+    --seal-play-on: #EFEADC;         /* 残りのカードの枠を点けた色。濃い面の上なので明るく(前は外枠の濃い青緑・本人) */
+    --seal-play-outline: #B5A6D6;      /* (11-03 案B・前 #A78FC4) */
+    /* 押せないとき(相手の手番など)。スキル(S)の押せないときと同じ灰 */
+    --seal-off-frame-base: #C9CBCA;
+    --seal-off-frame-mid: #9DA19F;
+    --seal-off-frame-dark: #6E7371;
+    --seal-off-face: #6E7371;        /* = --teal-skill-off-face */
+    --seal-off-line: #9DA19F;
+    --seal-off-label: #C9CBCA;       /* = --teal-skill-off-text */
+
+    /* スキル(S)と i は青緑ではなく、窓・計算の箱と同じ紫寄りの色(本人・10-20「ターン終了だけ色で区別する」)。
+     * 素材の部品はそのまま、色だけ Theme.uss の --color-window-* / --color-calc-* / --color-choice-* から取った。
+     * クラス名の teal- は素材の名前(TealUI v002)で、色の名前ではない */
+
+    /* スキル(S)。i より鮮やかにする(押す回数が多いので目に付くように) */
+    --teal-skill-rim-base: #CEC6DE;
+    --teal-skill-rim-mid: #9F84BF;      /* 選ぶ窓の見出しの帯 --color-choice-head */
+    --teal-skill-rim-dark: #4C4371;     /* 窓のチップ --color-window-tag */
+    --teal-skill-edge-light: #ECE9F3;
+    --teal-skill-edge-dark: #1A1820;    /* 窓の濃い面の影 --color-window-ink-deep */
+    --teal-skill-face: #433A66;
+    --teal-skill-face-hover: #574C80;
+    --teal-skill-contour: #B5A6D6;      /* 計算の箱の内側の縁 --color-calc-rim-inner (11-03 案B・前 #A78FC4) */
+    --teal-skill-text: #EFEADC;         /* 濃い面の上の文字 --color-window-text-on-ink */
+    --teal-skill-off-face: #6E7371;
+    --teal-skill-off-text: #C9CBCA;
+
+    /* i。窓の外枠と濃い面に寄せた落ち着いた紫 */
+    --teal-info-rim-base: #CEC6DE;      /* (11-03 案B・前 #CBC7D2) */
+    --teal-info-rim-mid: #8E86A0;
+    --teal-info-rim-dark: #4C4371;     /* --color-window-ink-light (11-03 案B・前 #4A4560) */
+    --teal-info-edge-light: #E9E6EE;
+    --teal-info-edge-dark: #1A1820;
+    --teal-info-face: #2A2538;         /* --color-window-ink (11-03 案B・前 #2B2733) */
+    --teal-info-face-hover: #3A3350;      /* (11-03 案B・前 #3B3547) */
+    --teal-info-contour: #8E86A0;
+    --teal-info-text: #EFEADC;
+}
+
+/* ---- 共通 ---- */
+
+/* 入れ物は Button(押せる箱 = 親の大きさ)。既定の見た目を消す。
+ * 既定のテーマの .unity-button:hover などは「クラス + 擬似クラス」なので、型名を足して強くする */
+Button.teal-button,
+Button.teal-button:hover,
+Button.teal-button:active,
+Button.teal-button:disabled {
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    opacity: 1;
+}
+
+.teal-part {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* ---- ターン終了の印章(326×326 の素材) ---- */
+
+.seal__shadow { left: 0; top: 0; width: 100%; height: 100%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Frame_DropShadow.png"); -unity-background-image-tint-color: var(--seal-shadow); }
+.seal__frame-base { left: 1.227%; top: 0.613%; width: 97.546%; height: 97.546%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Frame_Base.png"); -unity-background-image-tint-color: var(--seal-frame-base); }
+.seal__frame-mid { left: 1.227%; top: 0.613%; width: 97.546%; height: 97.546%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Frame_MidRamp.png"); -unity-background-image-tint-color: var(--seal-frame-mid); }
+.seal__frame-dark { left: 42.025%; top: 0.613%; width: 56.748%; height: 97.546%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Frame_DarkRamp.png"); -unity-background-image-tint-color: var(--seal-frame-dark); }
+.seal__bevel-light { left: 1.227%; top: 0.613%; width: 95.706%; height: 95.399%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Frame_UpperLeftBevel.png"); -unity-background-image-tint-color: var(--seal-bevel-light); }
+.seal__bevel-dark { left: 1.227%; top: 0.613%; width: 97.546%; height: 97.546%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Frame_LowerRightBevel.png"); -unity-background-image-tint-color: var(--seal-bevel-dark); }
+.seal__face { left: 4.601%; top: 4.601%; width: 90.798%; height: 90.798%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Face.png"); -unity-background-image-tint-color: var(--seal-face); }
+.seal__face-outline { left: 4.601%; top: 4.601%; width: 90.798%; height: 90.798%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Face_Outline.png"); -unity-background-image-tint-color: var(--seal-face-outline); }
+.seal__corner { left: 6.748%; top: 6.442%; width: 86.196%; height: 86.196%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/CornerAccents.png"); -unity-background-image-tint-color: var(--seal-corner); }
+
+/* 回る輪。親(279×279・全体の (23,22))を回し、中の3部品は親の中の位置で置く(素材の README)。回転は EndTurnSeal */
+.seal__ring { position: absolute; left: 7.055%; top: 6.748%; width: 85.583%; height: 85.583%; }
+.seal__ring-lines { left: 0; top: 0; width: 100%; height: 100%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Ring_Lines.png"); -unity-background-image-tint-color: var(--seal-ring-lines); }
+.seal__ring-formula { left: 24.373%; top: 1.792%; width: 51.971%; height: 96.416%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Ring_Formula.png"); -unity-background-image-tint-color: var(--seal-ring-formula); }
+.seal__ring-marks { left: 2.151%; top: 47.670%; width: 96.057%; height: 4.659%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Ring_Marks.png"); -unity-background-image-tint-color: var(--seal-ring-lines); }
+
+/* 中央の文字は素材の字形(Label_EndTurn)。大きさを変えるときは印章ごと(UXML の width / height) */
+.seal__label { left: 32.822%; top: 32.209%; width: 34.356%; height: 26.074%; background-image: url("/Assets/Art/UI/TealUI_v002/EndTurn/Label_EndTurn.png"); -unity-background-image-tint-color: var(--seal-label); }
+
+/* このターンに出せる残りのカード(3つ)。素材の Indicator は3つの四角を1枚にしたものなので、位置を測って USS の箱にした
+ * (2x の画像で各 31×11・x 101.5 / 147.5 / 193.5・y 204.5)。点けるのは EndTurnSeal */
+.seal__play {
+    position: absolute;
+    top: 62.730%;
+    width: 9.509%;
+    height: 3.374%;
+    background-color: var(--seal-play-off);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--seal-play-outline);
+    border-right-color: var(--seal-play-outline);
+    border-bottom-color: var(--seal-play-outline);
+    border-left-color: var(--seal-play-outline);
+}
+.seal__play--1 { left: 31.135%; }
+.seal__play--2 { left: 45.245%; }
+.seal__play--3 { left: 59.356%; }
+.seal__play--lit { background-color: var(--seal-play-on); }
+
+Button.seal:hover .seal__face { -unity-background-image-tint-color: var(--seal-face-hover); }
+
+/* 押せないとき: 全体を灰に。輪の回転も止まる(EndTurnSeal が enabledInHierarchy を見る) */
+Button.seal:disabled .seal__frame-base,
+Button.seal:disabled .seal__corner { -unity-background-image-tint-color: var(--seal-off-frame-base); }
+Button.seal:disabled .seal__frame-mid { -unity-background-image-tint-color: var(--seal-off-frame-mid); }
+Button.seal:disabled .seal__frame-dark { -unity-background-image-tint-color: var(--seal-off-frame-dark); }
+Button.seal:disabled .seal__face { -unity-background-image-tint-color: var(--seal-off-face); }
+Button.seal:disabled .seal__face-outline,
+Button.seal:disabled .seal__ring-lines,
+Button.seal:disabled .seal__ring-formula,
+Button.seal:disabled .seal__ring-marks { -unity-background-image-tint-color: var(--seal-off-line); }
+Button.seal:disabled .seal__label { -unity-background-image-tint-color: var(--seal-off-label); }
+Button.seal:disabled .seal__play { background-color: var(--seal-off-face); border-top-color: var(--seal-off-line); border-right-color: var(--seal-off-line); border-bottom-color: var(--seal-off-line); border-left-color: var(--seal-off-line); }
+
+/* ---- 丸い部品(スキル 100×100 / i 36×36)。部品の並びは同じで、色だけ違う ---- */
+
+.round__rim-base { left: 2%; top: 2%; width: 96%; height: 96%; }
+.round__rim-mid { left: 2%; top: 2%; width: 96%; height: 96%; }
+.round__rim-dark { left: 42%; top: 2%; width: 56%; height: 96%; }
+.round__edge-light { left: 2%; top: 2%; width: 82%; height: 82%; }
+.round__edge-dark { left: 16%; top: 16%; width: 82%; height: 82%; }
+.round__face { left: 5%; top: 5%; width: 90%; height: 90%; }
+.round__contour { left: 5%; top: 5%; width: 90%; height: 90%; }
+
+/* ゲームの文字(素材の TextLayout: S は 52px / i は 23px・太字) */
+.round__label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+/* スキル */
+.teal-skill .round__rim-base { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Rim_Base.png"); -unity-background-image-tint-color: var(--teal-skill-rim-base); }
+.teal-skill .round__rim-mid { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Rim_MidRamp.png"); -unity-background-image-tint-color: var(--teal-skill-rim-mid); }
+.teal-skill .round__rim-dark { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Rim_DarkRamp.png"); -unity-background-image-tint-color: var(--teal-skill-rim-dark); }
+.teal-skill .round__edge-light { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Edge_Light.png"); -unity-background-image-tint-color: var(--teal-skill-edge-light); }
+.teal-skill .round__edge-dark { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Edge_Dark.png"); -unity-background-image-tint-color: var(--teal-skill-edge-dark); }
+.teal-skill .round__face { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Face.png"); -unity-background-image-tint-color: var(--teal-skill-face); }
+.teal-skill .round__contour { background-image: url("/Assets/Art/UI/TealUI_v002/Skill/Face_Contour.png"); -unity-background-image-tint-color: var(--teal-skill-contour); }
+.teal-skill .round__label { font-size: 52px; color: var(--teal-skill-text); }
+
+Button.teal-skill:hover .round__face { -unity-background-image-tint-color: var(--teal-skill-face-hover); }
+Button.teal-skill:disabled .round__rim-base { -unity-background-image-tint-color: var(--seal-off-frame-base); }
+Button.teal-skill:disabled .round__rim-mid { -unity-background-image-tint-color: var(--seal-off-frame-mid); }
+Button.teal-skill:disabled .round__rim-dark { -unity-background-image-tint-color: var(--seal-off-frame-dark); }
+Button.teal-skill:disabled .round__face { -unity-background-image-tint-color: var(--teal-skill-off-face); }
+Button.teal-skill:disabled .round__contour { -unity-background-image-tint-color: var(--seal-off-line); }
+Button.teal-skill:disabled .round__label { color: var(--teal-skill-off-text); }
+
+/* i */
+.teal-info .round__rim-base { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Rim_Base.png"); -unity-background-image-tint-color: var(--teal-info-rim-base); }
+.teal-info .round__rim-mid { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Rim_MidRamp.png"); -unity-background-image-tint-color: var(--teal-info-rim-mid); }
+.teal-info .round__rim-dark { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Rim_DarkRamp.png"); -unity-background-image-tint-color: var(--teal-info-rim-dark); }
+.teal-info .round__edge-light { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Edge_Light.png"); -unity-background-image-tint-color: var(--teal-info-edge-light); }
+.teal-info .round__edge-dark { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Edge_Dark.png"); -unity-background-image-tint-color: var(--teal-info-edge-dark); }
+.teal-info .round__face { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Face.png"); -unity-background-image-tint-color: var(--teal-info-face); }
+.teal-info .round__contour { background-image: url("/Assets/Art/UI/TealUI_v002/Information/Face_Contour.png"); -unity-background-image-tint-color: var(--teal-info-contour); }
+.teal-info .round__label { font-size: 38px; color: var(--teal-info-text); }
+
+Button.teal-info:hover .round__face { -unity-background-image-tint-color: var(--teal-info-face-hover); }

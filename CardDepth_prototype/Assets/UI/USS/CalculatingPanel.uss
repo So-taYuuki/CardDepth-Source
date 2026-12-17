@@ -1,0 +1,169 @@
+/* 計算パネル(式1本ぶんの枠)。素材は CardDepth_CalculatingPanel_v002 の白 SVG 4枚。
+ * **素材は白のまま**で、色はここで当てる(配色は Theme.uss の --color-calc-*)。
+ * 重ね順は Base → RimOuter → RimInner → Accent(素材の README の指定)。
+ *
+ * 大きさは素材のキャンバス 620×108 の 0.6 倍。**縦横比を変えないこと。**
+ * ベクターは要素いっぱいに引き伸ばされるので、比が崩れると角丸が歪む。 */
+
+.calc-panel {
+    width: 372px;
+    height: 64.8px;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+/* ⚠ **各層はキャンバス上の元の位置に % で置く。**
+ * UI Toolkit の Vector Image は SVG の viewBox を保たず、**描かれた範囲だけ**を画像にする
+ * (取り込み設定の Preserve Viewport を立てても変わらなかった。2026-09-28 に確認)。
+ * 全層を要素いっぱいに広げると、左の細い棒(5×38)がパネル全体に引き伸ばされる。
+ * 値は素材の矩形そのもの(stroke は幅1なので、外形は ±0.5 広がる):
+ *   Base     x=4    y=4    612×100
+ *   RimOuter x=1    y=1    618×106
+ *   RimInner x=5    y=5    610×98
+ *   Accent   x=20   y=35   5×38     (キャンバス 620×108) */
+.calc-panel__layer {
+    position: absolute;
+}
+
+.calc-panel__base {
+    left: 0.645%; top: 3.704%; width: 98.710%; height: 92.593%;
+    -unity-background-image-tint-color: var(--color-calc-base);
+}
+.calc-panel__rim-outer {
+    left: 0.161%; top: 0.926%; width: 99.677%; height: 98.148%;
+    -unity-background-image-tint-color: var(--color-calc-rim-outer);
+}
+.calc-panel__rim-inner {
+    left: 0.806%; top: 4.630%; width: 98.387%; height: 90.741%;
+    -unity-background-image-tint-color: var(--color-calc-rim-inner);
+}
+/* 左の細い棒(素材の Accent)は出さない(11-02・本人「計算結果の細いパネルの赤い線もいらない」)。
+ * 色の --color-calc-accent は折り返しの札・矢印でも使うので、変数ではなくこの層だけを消す */
+.calc-panel__accent {
+    display: none;
+    left: 3.226%; top: 32.407%; width: 0.806%; height: 35.185%;
+    -unity-background-image-tint-color: var(--color-calc-accent);
+}
+
+/* 式の文字。パネルの幅の中央に置く(左の棒を避けて 24px 空けていたのを、棒を消したので右と揃えた) */
+.calc-panel__content {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+}
+
+.calc-panel__text {
+    -unity-text-align: middle-center;
+    color: var(--color-text);
+    margin-left: 3px;
+    margin-right: 3px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* ───── 畳みの場面(パネルの中で式と入れ替わる) ─────
+ * 01 計算(畳む前で止める)→ 02 折り返し(この要素)→ 03 着地(式に戻り「→ 値」)。
+ * 上の線が畳む前の段、下の線が 0–4 の段。数字は上の段から下の段へ**まっすぐ1回で**落ちる
+ * (曲線の矢印は付けない。2026-09-29 決定)。
+ * 位置は 372×65 のパネルに対する px。落ちる距離は FormulaView.FoldDropX / FoldDropY と揃えること。 */
+.calc-fold {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 24px;
+    right: 12px;
+    display: none;
+}
+
+.calc-fold__line {
+    position: absolute;
+    left: 16px;
+    right: 18px;
+    height: 1px;
+    background-color: var(--color-calc-rim-inner);
+    opacity: 0.6;
+}
+.calc-fold__line--upper { top: 27px; }
+.calc-fold__line--lower { top: 54px; }
+
+.calc-fold__tier {
+    position: absolute;
+    left: 16px;
+    font-size: 10px;
+    color: var(--color-calc-rim-inner);
+    padding: 0;
+    margin: 0;
+}
+.calc-fold__tier--upper { top: 13px; }
+.calc-fold__tier--lower { top: 40px; }
+
+.calc-fold__num {
+    position: absolute;
+    font-size: 24px;
+    color: var(--color-text);
+    -unity-text-align: lower-center;
+    width: 40px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+}
+/* 畳む前の値と、落ちる数字の出発点は同じ位置(上の線の上) */
+.calc-fold__raw  { left: 110px; top: 0; }
+.calc-fold__drop { left: 110px; top: 0; }
+
+.calc-fold__tag {
+    position: absolute;
+    left: 150px;
+    top: 4px;
+    font-size: 12px;
+    color: var(--color-calc-base);
+    background-color: var(--color-calc-accent);
+    padding: 0 4px;
+    margin: 0;
+    border-radius: 3px;
+    rotate: -8deg;
+}
+
+/* 落ちる道筋の矢印(2026-09-29 に追加。数字が中央から右へ急に飛んで見えたため)。
+ * **位置・長さ・角度はコード(FormulaView)が入れる。**数字の出発点と移動量から計算するので、
+ * ここでは向きの基準(左端を軸に回す)と見た目だけを持つ。
+ * 線は左から伸び、伸び切ったら先端が出る。色は「−N」の札と同じ朱で、札と移動を結び付ける。 */
+.calc-fold__arrow {
+    position: absolute;
+    height: 2px;
+    transform-origin: 0 50%;
+}
+.calc-fold__arrow-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 2px;
+    width: 0;
+    background-color: var(--color-calc-accent);
+}
+/* 先端: 右端に「>」の2本。先端の点(右端)を軸に ±30° 開く */
+.calc-fold__arrow-head {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 9px;
+    height: 2px;
+    display: none;
+}
+.calc-fold__arrow-wing {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 9px;
+    height: 2px;
+    background-color: var(--color-calc-accent);
+    transform-origin: 100% 50%;
+}
+.calc-fold__arrow-wing--up   { rotate: 30deg; }
+.calc-fold__arrow-wing--down { rotate: -30deg; }

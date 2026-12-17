@@ -1,0 +1,241 @@
+/* 深度ファネル(デザイン案 _1 p4)。素材は白で、色は Theme.uss の変数で当てる(→ Unity接続メモ §2-15)。
+ * **位置と大きさは DepthFunnel.cs が素材の式で入れる。**ここは見た目だけを持つ。 */
+
+/* 入れ物は Button(D2 で押すと深度ルールが開く)。**Button の既定の見た目を消す。** */
+.depth-funnel {
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.depth-funnel:hover,
+.depth-funnel:active {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* 1段の板。**塗りと輪郭が1本のパスなので単色になる**(輪郭を別色にするなら素材を分ける)。 */
+.depth-panel {
+    position: absolute;
+    background-image: url("/Assets/Art/UI/Images/SVG/Depth_Panel.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: var(--color-depth-panel);
+}
+
+.depth-panel--current {
+    -unity-background-image-tint-color: var(--color-depth-current);
+}
+
+/* 段と段をつなぐ破線。**最後の段には付けない**(DepthFunnel が作らない)。 */
+.depth-connector {
+    position: absolute;
+    background-image: url("/Assets/Art/UI/Images/SVG/Depth_Connector.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: var(--color-depth-connector);
+}
+
+/* 今の段を指す矢印。**仮に文字で代用している**(1段用の矢印素材が来たら差し替える)。
+ * height は DepthFunnel.ArrowHeight と揃えること(縦の中央合わせに使っている)。 */
+.depth-arrow {
+    position: absolute;
+    height: 24px;
+    font-size: 22px;
+    color: var(--color-text);
+    -unity-text-align: middle-left;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+/* ---- 改良2(A5・2026-10-18・本番だけ)----
+ * ファネルの入れ物に depth-funnel--v004 が付いているときだけ DepthFunnel がこの部品を作る(Demo v001 には付けない)。
+ * 素材 CardDepth_6depth_v004 の ui-colors 見本: 通った段 = ミント / いまの段 = 白 / まだの段 = 灰、輪郭は濃紺、右に矢印・番号・踏破の印。
+ * 素材は塗りと輪郭が1本のパスなので、塗りだけの板(Depth_PanelFill)の後ろに、塗り + 輪郭の板(Depth_PanelOutline)を濃紺で敷く。
+ * 位置と大きさは DepthFunnel.cs。 */
+
+/* 本番の深度パネルだけ 1.3 倍に(10-21・F1・本人の画面評価「被ってもいいから、もうちょっと大きく」)。
+ * 倍率の元は BattleHud.DepthFunnelScale(1.8・Demo と共有)なので、ここで全体を拡大する。凡例・番号・印の点・押せる範囲も一緒に大きくなる。
+ * 1920×1080 で段の下端が画面 y≈175 = カード効果の窓の上端(≈176)にちょうど収まる。窓を開くと凡例だけが隠れる */
+.depth-funnel--v004 {
+    transform-origin: 0 0;
+    scale: 1.3 1.3;
+}
+
+.depth-funnel--v004 .depth-panel {
+    background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_PanelFill.svg");
+    -unity-background-image-tint-color: var(--color-depth-v004-deeper);
+}
+
+.depth-funnel--v004 .depth-panel--passed {
+    -unity-background-image-tint-color: var(--color-depth-v004-passed);
+}
+
+.depth-funnel--v004 .depth-panel--current {
+    -unity-background-image-tint-color: var(--color-depth-v004-current);
+}
+
+.depth-panel-outline {
+    position: absolute;
+    background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_PanelOutline.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: var(--color-depth-v004-line);
+}
+
+/* 矢印は2枚重ね(後ろ = 塗り + 輪郭を濃紺 / 前 = 塗りだけを白)。 */
+.depth-pointer {
+    position: absolute;
+}
+
+.depth-pointer__outline,
+.depth-pointer__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.depth-pointer__outline {
+    background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Arrow.svg");
+    -unity-background-image-tint-color: var(--color-depth-v004-line);
+}
+
+.depth-pointer__fill {
+    background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_ArrowFill.svg");
+    -unity-background-image-tint-color: var(--color-depth-v004-current);
+}
+
+/* 段の番号。素材の数字の形(DotGothic16)を1字ずつ。素材に無い 7 以上は出さない(DepthFunnel が付けない)。 */
+.depth-number {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.depth-number--1 { background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Num_1.svg"); }
+.depth-number--2 { background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Num_2.svg"); }
+.depth-number--3 { background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Num_3.svg"); }
+.depth-number--4 { background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Num_4.svg"); }
+.depth-number--5 { background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Num_5.svg"); }
+.depth-number--6 { background-image: url("/Assets/Art/UI/DepthFunnel_v004/SVG/Depth_Num_6.svg"); }
+
+/* 踏破の印の点。持ち主がいない段は出さない(display は DepthFunnel)。 */
+.depth-mark {
+    position: absolute;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-top-width: 1.5px;
+    border-right-width: 1.5px;
+    border-bottom-width: 1.5px;
+    border-left-width: 1.5px;
+    border-top-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 255, 255);
+}
+
+.depth-mark--player {
+    background-color: var(--color-depth-v004-mark-player);
+}
+
+.depth-mark--enemy {
+    background-color: var(--color-depth-v004-mark-enemy);
+}
+
+/* 凡例(試作の「● 踏破の印 ● 自分 ● 相手」)。ファネルの下(本人・2026-10-18)。 */
+.depth-legend {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+}
+
+.depth-legend__label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-right: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.depth-legend__dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    margin-right: 3px;
+}
+
+/* 深度ルールの窓(デザイン案 _1 p7)。継続効果の窓と同じ場所・同じ .window。ここは1深度ぶんの行。
+ * **いまの深度の行だけ印を付ける。「いま効いているか」は View に無いので出さない。** */
+.depth-rule__row {
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left-width: 3px;
+    border-left-color: rgba(0, 0, 0, 0);
+}
+
+/* ファネルの「いまの段」と同じ色。文字でも「いまの深度」と出している(色だけに頼らない)。 */
+.depth-rule__row--current {
+    border-left-color: var(--color-depth-current);
+}
+
+.depth-rule__depth {
+    -unity-font-style: bold;
+    color: var(--color-text);
+    font-size: 20px;
+}
+
+/* ルールの文は1文まるごと来る。**折り返さないと切れる。** */
+.depth-rule__text {
+    color: var(--color-text);
+    white-space: normal;
+    margin-top: 2px;
+}
+
+.depth-rule__none {
+    color: var(--color-surface-inactive);
+    margin-top: 2px;
+}
+
+/* 10-15 に 1行を「メーターの区切り + 行の箱」に分け、行の頭を「深度 N / (いまの深度) / 札」に分けた。
+ * このレイアウト(Demo v001)ではメーターと札は出さず、前と同じ見た目にする。本番は DepthEffectWindow.uss */
+.depth-rule__line {
+    flex-direction: row;
+}
+
+.depth-rule__line > .depth-rule__row {
+    flex-grow: 1;
+}
+
+.depth-rule__meter,
+.depth-rule__badge {
+    display: none;
+}
+
+.depth-rule__head {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* 「(いまの深度)」は前は「深度 N」と同じ1つの文字だったので、同じ見た目にする */
+.depth-rule__note {
+    -unity-font-style: bold;
+    color: var(--color-text);
+    font-size: 20px;
+}

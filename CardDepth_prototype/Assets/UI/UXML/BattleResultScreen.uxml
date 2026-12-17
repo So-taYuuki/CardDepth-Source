@@ -1,0 +1,32 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <!-- 決着の画面(2026-10-18・本人の参考画像の並び)。本番(BattleHud_Main)と Test だけ。Demo は前の BattleResultWindow のまま。
+         要素の名前 _battleResultTitle / _battleResultDetail / _battleResultRestart は BattleResultView が引く(前の窓と同じ)。
+         _battleResultPlayerHp / _battleResultEnemyHp はこの画面だけにある(無い画面では BattleResultView が飛ばす)。 -->
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/BattleResultScreen.uss?fileID=7433441132597879392&amp;guid=828b2f2eee576e24c9bc6eb838e91b9b&amp;type=3#BattleResultScreen"/>
+    <ui:VisualElement name="_battleResultWindow" class="battle-result">
+        <ui:VisualElement class="battle-result__stage">
+            <!-- 暗い帯は文字の下半分から説明の下まで。文字より先に置く(後ろに描く) -->
+            <ui:VisualElement class="battle-result__band" picking-mode="Ignore"/>
+            <ui:Label text="" name="_battleResultTitle" class="battle-result__title" picking-mode="Ignore"/>
+            <ui:Label text="12 ターンで決着" name="_battleResultDetail" class="battle-result__detail" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="battle-result__plates" picking-mode="Ignore">
+            <ui:VisualElement class="battle-result__plate battle-result__plate--player" picking-mode="Ignore">
+                <ui:Label text="あなた" class="battle-result__plate-name" picking-mode="Ignore"/>
+                <ui:Label text="HP 100 / 100" name="_battleResultPlayerHp" class="battle-result__plate-hp" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="battle-result__plate battle-result__plate--enemy" picking-mode="Ignore">
+                <ui:Label text="相手" class="battle-result__plate-name" picking-mode="Ignore"/>
+                <ui:Label text="HP 0 / 100" name="_battleResultEnemyHp" class="battle-result__plate-hp" picking-mode="Ignore"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- 「ステージ選択へ」(11-03)は戻り先が渡されたときだけ出る(BattleResultView)。Demo の窓には無い
+             「次のステージへ」(12-01・勝ち抜き)も、次の行があるときだけ出る。並びは 次へ / もう一度 / ステージ選択へ -->
+        <ui:VisualElement class="battle-result__buttons">
+            <ui:Button text="次のステージへ" name="_battleResultNext" class="battle-result__button"/>
+            <ui:Button text="もう一度" name="_battleResultRestart" class="battle-result__button"/>
+            <ui:Button text="ステージ選択へ" name="_battleResultBackToMenu" class="battle-result__button battle-result__button--sub"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

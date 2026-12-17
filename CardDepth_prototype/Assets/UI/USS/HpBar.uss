@@ -1,0 +1,76 @@
+/* HP バーの見た目。**素材は白のまま**で、色はここで当てる。
+ *
+ * 形(切り取り方式)は uxml と HpBar.cs 側にある。
+ * ここが持つのは色と、幅が変わるときの動きだけ。
+ */
+
+.hpbar__background {
+    background-image: url("/Assets/Art/UI/Images/SVG/HPBar_Background.svg");
+    -unity-background-image-tint-color: var(--color-gauge-empty);
+}
+
+/* 塗りの幅 = バーの長さ(Clip が % で切り取るので、塗り自体は伸ばさない) */
+.hpbar__fill {
+    width: 325px;
+    background-image: url("/Assets/Art/UI/Images/SVG/HPBar_Fill.svg");
+    -unity-background-image-tint-color: var(--color-hp-fill);
+}
+
+.hpbar__frame {
+    background-image: url("/Assets/Art/UI/Images/SVG/HPBar_Frame.svg");
+    -unity-background-image-tint-color: var(--color-outline);
+}
+
+/* 短いバー(260×60)。両者のバーに使う(相手も 10-21 に揃えた・本人の画面評価「バーの大きさ揃える」)。手札が 12〜15 枚のとき、扇の左端のカードに掛からない長さ(10-20・本人)。
+ * 素材を横に伸ばすと端の丸が歪み、ベクター画像の 9 スライスは中がずれて描かれたので、同じ形の 260 の SVG を足した。
+ * 使う側は Instance に class="hpbar--260" と width: 260px を付ける。HpBar.cs の割合は比率なので変えなくてよい(ずれは 1px 未満) */
+.hpbar--260 .hpbar__background { background-image: url("/Assets/Art/UI/Images/SVG/HPBar_Background_260.svg"); }
+.hpbar--260 .hpbar__fill { width: 260px; background-image: url("/Assets/Art/UI/Images/SVG/HPBar_Fill_260.svg"); }
+.hpbar--260 .hpbar__frame { background-image: url("/Assets/Art/UI/Images/SVG/HPBar_Frame_260.svg"); }
+
+/* 幅は HpBar.Render が % で入れる。**滑らかに動くかどうかはここが決める。**
+ * BattleDriver.Present が「演出 → HUD 更新」の順なので、
+ * ダメージ数値が出た後にバーが滑る。 */
+.hpbar__clip {
+    transition-property: width;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+}
+
+/* HP の変化量(工程4)。**式の結果(中央)とは場所で分ける**ので、バーの横に出す。
+ * 出す向きはバーごとに HpBar.Bind が付け替える(相手 = 下の左寄せ / 自分 = 上の右寄せ)。
+ * 表示・大きさ・透明度は HpChangePresenter が動かす。 */
+.hpbar__popup {
+    position: absolute;
+    display: none;
+    font-size: 38px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-damage);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--color-outline);
+    padding: 0;
+    margin: 0;
+}
+/* 相手のバー(右上): 下の左寄せに出す。
+ * 左は情報ボタン(i)と重なり、下の右寄りには「User / Turn」の表示があるため(2026-09-29 に実機で確認) */
+.hpbar__popup--below-left {
+    left: 0;
+    top: 100%;
+    width: 120px;
+    height: 44px;
+}
+/* 自分のバー(左下): 上側の右寄りに出す。
+ * 中央寄りだと手札の左端のカードの数字と重なって読みにくかった(2026-09-29 に実機で確認) */
+.hpbar__popup--above {
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 40px;
+    -unity-text-align: lower-right;
+    padding-right: 12px;
+}
+/* 回復。⚠ 回復の色はまだ決めていないので、既存のミントを仮に使う */
+.hpbar__popup--heal {
+    color: var(--color-surface-mint);
+}

@@ -1,0 +1,65 @@
+/* 継続効果1件ぶんの札。色は Theme.uss の変数から取る。
+ * 件数は 0〜数件で変わるので、**幅を固定しない**(中身なりに伸びる)。
+ * 窓は縦積みなので、間隔は上下に取る。 */
+
+.aeff__chip {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    /* Button の既定(灰色の下地・四辺の枠・左右のマージン)を消す。
+     * 押せることは形ではなく、押したときに詳細が開くことで示す。 */
+    background-color: rgba(0, 0, 0, 0);
+    margin-left: 0;
+    margin-right: 0;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    padding-top: 4px;
+    padding-right: 10px;
+    padding-bottom: 4px;
+    padding-left: 10px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-left-width: 3px;
+}
+
+/* **自分/相手は文字でも出している。**色だけに頼らない(→ 印の3状態と同じ考え方)。 */
+.aeff__chip--self {
+    border-left-color: var(--color-surface-mint);
+}
+
+.aeff__chip--enemy {
+    border-left-color: var(--color-hp-fill);
+}
+
+.aeff__owner {
+    color: var(--color-surface-inactive);
+    font-size: 11px;
+    margin-right: 6px;
+}
+
+.aeff__name {
+    color: var(--color-text);
+}
+
+/* 単位込みの文が来る(「あと2ターン」)。**UI 側で単位を足さないこと。** */
+.aeff__remaining {
+    color: var(--color-surface-inactive);
+    margin-left: 8px;
+}
+
+/* 名札・名前・残りの1行(10-15 に器の中を「1行 + 中身」に分けた)。 */
+.aeff__head {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* 中身と単位付きの残り。**このレイアウト(Demo v001)では出さない**(押して開く詳細の欄が持つ)。
+ * 本番の窓(ActiveEffectWindow.uss)は各行に出す。 */
+.aeff__detail,
+.aeff__remaining-text {
+    display: none;
+}

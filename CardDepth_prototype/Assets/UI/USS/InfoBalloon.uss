@@ -1,0 +1,53 @@
+/* 「i」で出す情報の吹き出し(A4・デザイン案 _1 p5)。
+ *
+ * 置く場所は InfoBalloons.cs が毎フレーム left / top で決める。ここは形だけ。
+ * 要素の左下(.balloon--left なら右下)= しっぽの先 = 指している物、という約束で InfoBalloons が位置を合わせている。
+ * **しっぽを左下から動かすときは InfoBalloons の合わせ方も一緒に直す。**
+ *
+ * 形は本人の素材 Balloon_v001(2026-10-18)。1枚の SVG(273×422)に箱としっぽが入っていて、色(#E2E2E2・黒の線)も焼き込み。
+ * しっぽの先は SVG の左下(TailLeft)/ 右下(TailRight)の角 = 要素の角なので、上の約束はそのまま保たれる。
+ * (前は箱 + 枠線で作った三角2枚を重ねていた。素材が来たので外した)
+ *
+ * 層(.info-layer)は画面全体に重なるので、クリックを下へ通す(picking-mode="Ignore" は UXML 側)。
+ */
+.info-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* 大きさは素材の縦横比(273:422)を保つ。幅を変えるときは高さも 422/273 倍で揃える。
+ * 幅 64px は前の箱とほぼ同じ。100px にすると山札と場の吹き出しが重なり、山札の数(2桁)が隠れた(2026-10-18 に撮影で確認) */
+.balloon {
+    position: absolute;
+    width: 64px;
+    height: 99px;
+    background-image: url("project://database/Assets/Art/UI/Balloon_v001/SVG/Balloon_TailLeft.svg?fileID=7388822144124034973&guid=9e9bc4c1911a491da4b39785f8f95f0c&type=3#Balloon_TailLeft");
+}
+
+/* 左へ開く吹き出し(画面の右端に近い物)。しっぽが右下の素材に替える */
+.balloon--left {
+    background-image: url("project://database/Assets/Art/UI/Balloon_v001/SVG/Balloon_TailRight.svg?fileID=7388822144124034973&guid=e0428d19767a417fb70a87ba578b826c&type=3#Balloon_TailRight");
+}
+
+/* 数字を置く箱 = 素材の四角の部分(上から 272.5/422 ≒ 64.6%)。しっぽの部分には何も置かない */
+.balloon__box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 64.6%;
+    align-items: center;
+    justify-content: center;
+}
+
+.balloon__value {
+    font-size: 34px;
+    color: var(--color-surface-ink);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}

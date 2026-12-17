@@ -1,0 +1,102 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="FormulaWindow" src="project://database/Assets/UI/UXML/FormulaWindow.uxml?fileID=9197481963319205126&amp;guid=7444a3c86769c694295ab01f158224d7&amp;type=3#FormulaWindow"/>
+    <ui:Template name="HpBar" src="project://database/Assets/UI/UXML/HpBar.uxml?fileID=9197481963319205126&amp;guid=0d7f8fbf9ff947647835f0ee8cc5866b&amp;type=3#HpBar"/>
+    <ui:Template name="BattleResultWindow" src="project://database/Assets/UI/UXML/BattleResultWindow.uxml?fileID=9197481963319205126&amp;guid=cdcc6468dadc41708e381457bce677bd&amp;type=3#BattleResultWindow"/>
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/Window.uss?fileID=7433441132597879392&amp;guid=d2087f81621fa20489b025b968acdbb1&amp;type=3#Window"/>
+    <Style src="project://database/Assets/UI/USS/ActiveEffect.uss?fileID=7433441132597879392&amp;guid=f1508a30ce061b842b2f2e5580e2b988&amp;type=3#ActiveEffect"/>
+    <Style src="project://database/Assets/UI/USS/Depth.uss?fileID=7433441132597879392&amp;guid=e11b808fdf5b4a0f8ff20d9c3ce54293&amp;type=3#Depth"/>
+    <ui:VisualElement name="EnemyHudArea" style="position: absolute; top: 11px; right: 57px; flex-direction: column; align-items: flex-end; height: 303px;">
+        <ui:Instance template="HpBar" name="EnemyHpBar" style="width: 325px; height: 60px; scale: 1.3 1.3;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ActiveEffectArea" picking-mode="Ignore" style="position: absolute; right: 20px; bottom: 70px; align-items: flex-end;"/>
+    <ui:VisualElement name="PlayerHudArea" style="position: absolute; bottom: 19px; left: 48px; flex-direction: column;">
+        <ui:Instance template="HpBar" name="PlayerHpBar" style="width: 325px; height: 60px; scale: 1.3 1.3; left: auto; bottom: auto; position: relative;"/>
+    </ui:VisualElement>
+    <ui:Button name="_depthFunnel" text="" class="depth-funnel" style="position: absolute; left: 20px; top: 20px;"/>
+    <ui:VisualElement name="_cardEffectWindow" class="window" style="position: absolute; left: 20px; bottom: auto; width: 400px; display: none; top: 150px;">
+        <ui:VisualElement name="VisualElement" style="flex-direction: row;">
+            <ui:Label text="0" name="_cardEffectNumber" class="window__title" style="font-size: 45px; margin-right: 8px;"/>
+            <ui:Label text="Name" name="_cardEffectName" class="window__title" style="font-size: 45px;"/>
+        </ui:VisualElement>
+        <ui:Label text="Effect" name="_cardEffectText" class="window__body" style="margin-top: 8px; font-size: 30px;"/>
+        <ui:Button text="Submit" name="_submitButton" style="margin-top: 12px; height: 36px;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ActionButtons" style="position: absolute; bottom: 20px; right: 20px; flex-direction: row;">
+        <ui:Button text="スキル" name="_skillButton" style="width: 186px; font-size: 40px;"/>
+        <ui:Button text="ターン終了" name="_endTurnButton" style="height: 115px; width: 205px; font-size: 40px;"/>
+    </ui:VisualElement>
+    <ui:Button text="i" name="_informationButton" style="position: absolute; top: 28px; right: 454px; width: 40px; height: 40px;"/>
+    <ui:VisualElement name="_informationPanel" class="window" style="position: absolute; top: 300px; right: 20px; display: none;">
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="Depth: " name="Label"/>
+            <ui:Label text="Label" name="_depth"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="PlayerHP: " name="Label"/>
+            <ui:Label text="Label" name="_playerHp"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="EnemyHP: " name="Label"/>
+            <ui:Label text="Label" name="_enemyHp"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="PlayerHand: " name="Label"/>
+            <ui:Label text="Label" name="_playerHandCount"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="EnemyHand: " name="Label"/>
+            <ui:Label text="Label" name="_enemyHandCount"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="FiledCards: " name="Label"/>
+            <ui:Label text="Label" name="_fieldCardsCount"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="Deck: " name="Label"/>
+            <ui:Label text="Label" name="_deckCount"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="PlayerSkillCD: " name="Label"/>
+            <ui:Label text="Label" name="_playerSkillCD"/>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Label text="EnemySkillCD: " name="Label"/>
+            <ui:Label text="Label" name="_enemySkillCD"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="TurnInformation" style="flex-grow: 1; width: 272px; height: 120px; max-height: none; position: absolute; top: 93px; left: auto; right: 0;">
+        <ui:VisualElement name="User" style="flex-direction: row;">
+            <ui:Label text="User: " name="Label" style="font-size: 45px;"/>
+            <ui:Label text="Label" name="_currentActor" style="font-size: 45px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Turn" style="flex-direction: row;">
+            <ui:Label text="Turn: " name="Label" style="font-size: 45px;"/>
+            <ui:Label text="Label" name="_turn" style="font-size: 45px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="_activeEffectPanel" class="window" style="position: absolute; top: 250px; right: 20px; width: 400px; display: none;">
+        <ui:Label text="場にかかっている効果" name="_activeEffectTitle" class="window__title" style="font-size: 30px; margin-bottom: 8px;"/>
+        <ui:VisualElement name="_activeEffectDetail" class="window" style="margin-bottom: 8px; display: none;">
+            <ui:VisualElement style="flex-direction: row; align-items: center;">
+                <ui:Label text="自分" name="_aeffDetailOwner" class="window__body" style="font-size: 11px; margin-right: 6px;"/>
+                <ui:Label text="Name" name="_aeffDetailName" class="window__title" style="font-size: 18px; flex-grow: 1;"/>
+                <ui:Button text="×" name="_aeffDetailClose" style="width: 24px; height: 24px;"/>
+            </ui:VisualElement>
+            <ui:Label text="Remaining" name="_aeffDetailRemaining" class="window__body" style="margin-top: 4px; font-size: 12px;"/>
+            <ui:Label text="Detail" name="_aeffDetailText" class="window__body" style="margin-top: 8px;"/>
+        </ui:VisualElement>
+        <ui:ScrollView name="_activeEffectWindow" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" style="max-height: 420px;"/>
+        <ui:Label text="効果なし" name="_activeEffectEmpty" class="window__body" style="display: none;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="_depthRulePanel" class="window" style="position: absolute; top: 250px; right: 20px; width: 400px; display: none;">
+        <ui:Label text="深度ルール" name="_depthRuleTitle" class="window__title" style="font-size: 30px; margin-bottom: 8px;"/>
+        <ui:ScrollView name="_depthRuleList" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" style="max-height: 420px;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="_formulaWindow" picking-mode="Ignore" style="flex-grow: 1; position: absolute; align-items: center; justify-content: flex-start; align-self: center; align-content: flex-start; flex-direction: column; display: none; left: 0; right: 0; top: 444px; bottom: 0;">
+        <ui:Instance template="FormulaWindow"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="_battleResult" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.55); display: none;">
+        <ui:Instance template="BattleResultWindow"/>
+    </ui:VisualElement>
+</ui:UXML>

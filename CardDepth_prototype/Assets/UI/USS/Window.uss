@@ -1,0 +1,25 @@
+/* 画面に浮く窓の共通の見た目。情報ウィンドウとカード効果ウィンドウで共有する。
+ * 色は Theme.uss の変数から取るので、**配色を変えてもここは触らない。** */
+
+.window {
+    background-color: var(--color-surface-ink);
+    padding-top: 12px;
+    padding-right: 12px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.window__title {
+    -unity-font-style: bold;
+    color: var(--color-text);
+}
+
+.window__body {
+    color: var(--color-text);
+    /* 効果テキストは1文まるごと来る。**折り返さないと切れる。** */
+    white-space: normal;
+}

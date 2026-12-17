@@ -1,0 +1,149 @@
+/* 窓の共通部品(本人の Figma 素材 WindowParts v002 / 2026-10-15)。
+ * カード効果・場の効果(継続効果)の窓が使う。深度の効果の窓も同じものを使う予定。
+ *
+ * 座標は素材の論理サイズ 840×1480 のまま書き、.wp-body の scale 0.46 で縮める(パネル上で 386×681)。
+ * 0.46 なのは、1920×1080 で深度ファネルの下(パネル y=143)と自分の HP バーの上(y=837)の間に、
+ * 上下 8 ずつ空けて収めるため(本人の A・10-15)。ファネルや HP バーを動かしたら .wp-slot-left も見直す。
+ *
+ * 四角と縁の段差は USS で描く(大きさを中身に合わせられるように・本人・10-15):
+ * - 縁の段差は素材では「四角から内側の四角を抜いた形」= 上・左と下・右で色の違う枠線
+ * - 五角形の帯(見出し・名前)とチップは素材の SVG をそのまま重ねる(.wp-part)。10-15 に本人の指摘で、枠線の三角形から戻した
+ * 色は Theme.uss の --color-window-*。値の出どころは素材の manifest.json。 */
+
+/* 左の置き場。カード効果・場の効果・深度の効果の窓は同時に開かない(09-16 の決定)ので、場所を共有する。
+ * 中をクリックしても閉じない判定(PanelHitTest)はこの大きさで効く */
+.wp-slot-left {
+    position: absolute;
+    left: 20px;
+    top: 151px;
+    width: 386px;
+    height: 681px;
+}
+
+/* 右の置き場(2026-10-21・F2・本人の A1 / (i))。深度の効果・場の効果の窓が使い、カード効果の窓(左)と並べて見比べられる。
+ * 2つは同時に開かない(SideWindowSlot が入れ替える)。外を押しても閉じない(DepthRuleSelection / ActiveEffectSelection)。
+ * 高さ = Turn の丸の下(パネル y=203)と、ターン終了の印章の上(y=733)の間に、上下 8 ずつ空けて収める。
+ * Turn の丸・印章・S を動かしたら、ここも見直す */
+.wp-slot-right {
+    position: absolute;
+    right: 20px;
+    top: 211px;
+    width: 386px;
+    height: 514px;
+}
+
+/* 場の効果の窓を右の置き場に入れるときは、縮尺はそのまま(文字を小さくしない・本人の (i))で窓を短くし、中をスクロールさせる。
+ * 514 / 0.46 = 1117(素材の座標)。前の 1480 から 363 詰めた分を、紙・一覧からも引く */
+.wp-slot-right .wp-body { height: 1117px; }
+.wp-slot-right .wp-paper { height: 1094px; }
+
+/* 右の窓の ×(2026-10-21・F2)。見た目はカード効果の窓の .cew__close と同じ(素材なし・文字の ×)。
+ * 右の窓は外を押しても閉じないので、閉じる口を窓の中に置く(場の効果の窓は黒い穴をほとんど隠すため)。位置は窓ごとに上書きする */
+.wp-close {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    margin: 0;
+    padding: 0;
+    border-radius: 42px;
+    border-width: 3px;
+    border-color: var(--color-window-accent);
+    background-color: var(--color-window-ink);
+    color: var(--color-surface-white);
+    font-size: 46px;
+    -unity-text-align: middle-center;
+}
+.wp-close:hover {
+    background-color: var(--color-window-ink-light);
+}
+/* 大きさ 56 → 84(10-21・本人「× ボタンの大きさだけ大きく」)。右上の角に寄せたまま */
+.aew__close { left: 730px; top: 30px; }
+.dew__close { left: 740px; top: 8px; }
+
+/* 外枠(01_OuterFrame: 0,0 840×1480)。中身は素材の座標で置き、全体を縮める */
+.wp-body {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 840px;
+    height: 1480px;
+    transform-origin: 0 0;
+    scale: 0.46 0.46;
+    background-color: var(--color-window-frame);
+}
+
+/* 紙(02_Paper_Face: 12,10 818×1457)+ 内側の線(05_InnerStroke: 3px) */
+.wp-paper {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    width: 818px;
+    height: 1457px;
+    background-color: var(--color-window-paper);
+    border-width: 3px;
+    border-color: var(--color-window-frame);
+}
+
+/* 紙の段差(03 / 04_Paper_Bevel: 上・左 6px が明るく、右・下 5px が暗い。線の 3px を引いた残り) */
+.wp-paper-bevel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-top-color: var(--color-window-paper-light);
+    border-left-color: var(--color-window-paper-light);
+    border-right-color: var(--color-window-paper-shade);
+    border-bottom-color: var(--color-window-paper-shade);
+}
+
+/* 素材の SVG をそのまま置く部品。五角形の帯・チップのように形のあるものはこちら。四角と段差だけのものは上の USS で描く。
+ * 白で書き出されているので、色は tint で当てる(UI素材の書き出し方針)。
+ *
+ * ⚠ 素材の SVG は窓と同じ 840×1480 のキャンバスに描かれているが、**UI Toolkit のベクター画像は描かれた範囲に切り詰めて取り込まれる**
+ *    (取り込みの viewportOptions を変えても効かない・10-15 に確認)。全面に置くと形が窓いっぱいに引き伸ばされる。
+ *    だから部品ごとに、素材の座標(manifest の canvas 座標 - 窓の原点)と、取り込まれた大きさ(形の外接矩形)で置く。
+ *    線の層は線の太さの半分だけ外にはみ出すので、塗りの層より 0.5 外から置く。 */
+.wp-part {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* 見出しの帯(DepthEffect/06_Heading_Fill: 五角形 353×86 を 46,49 に。四角の部分は 298 幅) */
+.wp-heading-fill {
+    left: 46px;
+    top: 49px;
+    width: 353px;
+    height: 86px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v002/SVG/DepthEffect/06_Heading_Fill.svg?fileID=7388822144124034973&guid=0f3d94c48159c114ab95730b44b770cc&type=3#06_Heading_Fill");
+    -unity-background-image-tint-color: var(--color-window-ink);
+}
+/* 07_Heading_Stroke: 線 1px の外接矩形 354.3×87 */
+.wp-heading-stroke {
+    left: 45.5px;
+    top: 48.5px;
+    width: 354.3px;
+    height: 87px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v002/SVG/DepthEffect/07_Heading_Stroke.svg?fileID=7388822144124034973&guid=9947375fb7ab4d94b84402291a3215b2&type=3#07_Heading_Stroke");
+    -unity-background-image-tint-color: var(--color-window-line);
+}
+
+/* 見出しの文字。帯の四角の部分に置く(帯の幅は素材のまま固定) */
+.wp-heading-text {
+    position: absolute;
+    left: 46px;
+    top: 49px;
+    width: 298px;
+    height: 86px;
+    margin: 0;
+    padding: 0 0 0 28px;
+    color: var(--color-surface-white);
+    font-size: 44px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+

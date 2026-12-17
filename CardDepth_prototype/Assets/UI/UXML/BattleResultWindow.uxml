@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/Window.uss?fileID=7433441132597879392&amp;guid=d2087f81621fa20489b025b968acdbb1&amp;type=3#Window"/>
+    <Style src="project://database/Assets/UI/USS/BattleResult.uss?fileID=7433441132597879392&amp;guid=e38ff6c548fa4c7bae288bcf37e3f1e4&amp;type=3#BattleResult"/>
+    <ui:VisualElement name="_battleResultWindow" class="window battle-result__window">
+        <ui:Label text="勝利" name="_battleResultTitle" class="battle-result__title"/>
+        <ui:Label text="12 ターンで決着" name="_battleResultDetail" class="battle-result__detail"/>
+        <ui:Button text="もう一度" name="_battleResultRestart" class="battle-result__button"/>
+    </ui:VisualElement>
+</ui:UXML>

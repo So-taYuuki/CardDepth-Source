@@ -1,0 +1,192 @@
+/* タイトルとステージ選択(Menu のシーン・2026-11-03 の雛形)。色は Theme.uss の変数だけを使う。
+ * 2つの画面は同じ UIDocument の中にあり、MenuController が menu__screen--shown を付け替えて切り替える。
+ * 見た目は仮: 選ぶ札は説明の板と同じ「浮き出た板」(--color-raised-*)、見出しは金 */
+
+.menu {
+    flex-grow: 1;
+    background-color: var(--color-calc-base);
+}
+
+.menu__screen {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu__screen--shown {
+    display: flex;
+}
+
+/* タイトル */
+.menu__logo {
+    font-size: 120px;
+    -unity-font-style: bold;
+    color: var(--color-gold);
+    margin-bottom: 72px;
+}
+
+.menu__button {
+    width: 380px;
+    height: 68px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: var(--color-text);
+    /* 印章・S の色(--seal-*)は TealHud.uss にあって、ここからは読めない。Theme の近い色を使う */
+    background-color: var(--color-window-tag);
+    border-width: 3px;
+    border-color: var(--color-calc-rim-inner);
+    border-radius: 34px;
+}
+
+.menu__button:hover {
+    border-color: var(--color-gold);
+}
+
+.menu__button--sub {
+    background-color: var(--color-raised-face);
+    border-color: var(--color-raised-edge-light);
+}
+
+.menu__button--sub:hover {
+    background-color: var(--color-window-ink-light);
+    border-color: var(--color-gold);
+}
+
+/* ステージ選択 */
+.menu__heading {
+    font-size: 48px;
+    -unity-font-style: bold;
+    color: var(--color-gold);
+    margin-bottom: 36px;
+}
+
+.menu__stage-list {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 36px;
+}
+
+/* 選ぶ札。説明の板(FloatingInfo.uss)と同じ浮き出た板: 縁の上・左が明るく、右・下が暗い */
+.menu-stage {
+    width: 420px;
+    min-height: 220px;
+    margin-left: 18px;
+    margin-right: 18px;
+    padding: 24px 26px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-color: var(--color-raised-face);
+    border-width: 3px;
+    border-top-color: var(--color-raised-edge-light);
+    border-left-color: var(--color-raised-edge-light);
+    border-right-color: var(--color-raised-edge-dark);
+    border-bottom-color: var(--color-raised-edge-dark);
+    border-radius: 8px;
+}
+
+.menu-stage:hover {
+    background-color: var(--color-window-ink-light);
+    border-top-color: var(--color-gold);
+    border-left-color: var(--color-gold);
+}
+
+.menu-stage__title {
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: var(--color-gold);
+    -unity-text-align: middle-left;
+    margin-bottom: 14px;
+    white-space: normal;
+}
+
+.menu-stage__description {
+    font-size: 22px;
+    color: var(--color-window-text-on-ink);
+    -unity-text-align: upper-left;
+    white-space: normal;
+}
+
+/* 小さいボタン(遊び方の送り・選択の画面の下)。2つを横に並べるので幅を詰める(12-01) */
+.menu__button--small {
+    width: 220px;
+    height: 56px;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 24px;
+    border-radius: 28px;
+}
+
+/* 遊び方(12-01)。ページは _menuHowToPages の子を1枚ずつ。MenuController が menu-howto__page--shown を付け替える。
+ * 板は選ぶ札と同じ「浮き出た板」。文と絵は Menu.uxml に書く(見た目は仮) */
+.menu-howto {
+    width: 1100px;
+    height: 460px;
+    padding: 36px 48px;
+    background-color: var(--color-raised-face);
+    border-width: 3px;
+    border-top-color: var(--color-raised-edge-light);
+    border-left-color: var(--color-raised-edge-light);
+    border-right-color: var(--color-raised-edge-dark);
+    border-bottom-color: var(--color-raised-edge-dark);
+    border-radius: 8px;
+}
+
+.menu-howto__page {
+    display: none;
+    flex-grow: 1;
+}
+
+.menu-howto__page--shown {
+    display: flex;
+}
+
+.menu-howto__title {
+    font-size: 38px;
+    -unity-font-style: bold;
+    color: var(--color-gold);
+    margin-bottom: 24px;
+}
+
+.menu-howto__body {
+    font-size: 28px;
+    color: var(--color-window-text-on-ink);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.menu-howto__count {
+    font-size: 22px;
+    color: var(--color-window-text-on-ink);
+    margin-top: 16px;
+    margin-bottom: 4px;
+}
+
+.menu-howto__buttons {
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* ステージの札の状態(12-01): 鍵付き = 暗く押せない / クリア済み = 下に金の小さな文字 */
+.menu-stage__state {
+    font-size: 20px;
+    color: var(--color-gold-deep);
+    -unity-text-align: lower-left;
+    margin-top: 16px;
+    white-space: normal;
+}
+
+.menu-stage--locked {
+    opacity: 0.45;
+}
+
+.menu-stage--cleared .menu-stage__state {
+    color: var(--color-gold);
+}

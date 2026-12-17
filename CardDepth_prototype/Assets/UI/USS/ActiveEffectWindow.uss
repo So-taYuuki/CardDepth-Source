@@ -1,0 +1,129 @@
+/* 場の効果(継続効果)の窓(WindowParts v002 の共通部品・2026-10-15)。BattleHud_Main.uxml の _activeEffectPanel に当てる。
+ *
+ * 置き場・外枠・紙・見出しの帯は WindowParts.uss の .wp-*(閉じ方の文は 11-01 に外した・本人)。
+ * 1件の器(.aeff__*)は ActiveEffectWindow.cs が作り、Demo v001 と共有している。
+ * Demo 用の見た目は ActiveEffect.uss。ここでは .aew__list の中に限って上書きし、Demo には効かせない。
+ *
+ * 行は素材の「深度の効果」の行(DepthRow_Normal: 675×168・上・左 5 が明るく、右・下 4 が暗い浮き出し)を借りた。
+ * 素材にこの窓は無いので、並べ方は本人の A(各行に中身まで出す・10-15)から決めた。
+ * 座標は素材の論理サイズ 840×1480 のまま書く(.wp-body が 0.46 に縮める)。 */
+
+/* 一覧。見出しの帯(下端 135)の下から、前に閉じ方の文があった位置(1362)の手前まで */
+/* 右の置き場では窓を 363 詰めたので、一覧も同じだけ短くする(WindowParts.uss の .wp-slot-right) */
+.wp-slot-right .aew__list { height: 797px; }
+
+.aew__list {
+    position: absolute;
+    left: 82px;
+    top: 175px;
+    width: 676px;
+    height: 1160px;
+}
+
+/* 0件のとき */
+.aew__empty {
+    position: absolute;
+    left: 82px;
+    top: 190px;
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: var(--color-window-text-sub);
+}
+
+/* 1件の行。Button の既定(灰の下地・角丸・左右のマージン)を、素材の行に置き換える */
+.aew__list .aeff__chip {
+    flex-direction: column;
+    align-items: stretch;
+    /* Button の既定は中央揃えで、子の Label に引き継がれる */
+    -unity-text-align: upper-left;
+    min-height: 168px;
+    margin: 0 0 28px 0;
+    padding: 20px 26px 24px 26px;
+    background-color: var(--color-window-paper);
+    border-radius: 0;
+    border-top-width: 5px;
+    border-left-width: 5px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-top-color: var(--color-window-bed-light);
+    border-left-color: var(--color-window-bed-light);
+    border-right-color: var(--color-window-frame);
+    border-bottom-color: var(--color-window-frame);
+}
+
+/* 押せない行(本番)。既定の hover / active の色が乗らないよう、同じ色で上書きしておく */
+.aew__list .aeff__chip:hover,
+.aew__list .aeff__chip:active {
+    background-color: var(--color-window-paper);
+}
+
+/* 自分 / 相手は札の文字で出したうえで、札の色でも分ける(Turn の丸と同じ手番の色)。
+ * Demo の左の線の色分け(.aeff__chip--self / --enemy)はここでは使わない */
+.aew__list .aeff__chip--self,
+.aew__list .aeff__chip--enemy {
+    border-left-color: var(--color-window-bed-light);
+}
+
+/* 1行目に札と名前。単位付きの残りは折り返して2行目に回す(同じ行だと長い名前が押されて折れる) */
+.aew__list .aeff__head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* 持ち主の札(DepthBadge/01_Current: 98×54 の大きさを借りた) */
+.aew__list .aeff__owner {
+    min-width: 98px;
+    height: 54px;
+    margin: 0 18px 0 0;
+    padding: 0 12px;
+    font-size: 26px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-surface-white);
+    background-color: var(--color-window-tag);
+}
+
+.aew__list .aeff__chip--self .aeff__owner {
+    background-color: var(--color-turn-player);
+}
+
+.aew__list .aeff__chip--enemy .aeff__owner {
+    background-color: var(--color-turn-enemy);
+}
+
+.aew__list .aeff__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 36px;
+    -unity-font-style: bold;
+    white-space: normal;
+    color: var(--color-window-text);
+}
+
+/* 要約用の素の数は出さず、単位付きの文(「あと2ターン」など。Core が解決済み)を出す */
+.aew__list .aeff__remaining {
+    display: none;
+}
+
+.aew__list .aeff__remaining-text {
+    display: flex;
+    width: 100%;
+    margin: 10px 0 0 0;
+    padding: 0;
+    font-size: 24px;
+    color: var(--color-window-text-sub);
+}
+
+.aew__list .aeff__detail {
+    display: flex;
+    margin: 14px 0 0 0;
+    padding: 0;
+    font-size: 28px;
+    white-space: normal;
+    color: var(--color-window-text);
+}

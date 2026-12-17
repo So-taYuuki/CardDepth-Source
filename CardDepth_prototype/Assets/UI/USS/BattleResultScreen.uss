@@ -1,0 +1,191 @@
+/* 決着の画面(2026-10-18・本人の参考画像の並び)。BattleResultScreen.uxml 用。色は Theme.uss の --color-result-*。
+ *
+ * 並び(上から): 大きな文字(WIN / LOSE の画像)→ 暗い帯の上に一行の説明 → 自分と相手の札 → 丸いボタン。
+ * 帯は文字の下半分にかかる(参考画像と同じ重なり)。
+ *
+ * 文字の画像は Art/UI/BattleResult_v001/PNG。素材の SVG は光彩をぼかしの filter で付けていて、
+ * Unity のベクター取り込みは filter を捨てるので、光彩ごと PNG(2倍)に焼いた(→ BattleResult_v001/README.md)。
+ * 2枚は素材の大きさ(等倍)で置く = 文字の高さが揃う。⚠ 大きさを変えるときは WIN / LOSE の両方を同じ倍率で直す(1.3 倍は参考画像より大きかった・10-18)。
+ *
+ * 出るときの動き: BattleResultView が .battle-result--enter を付けた状態で出し、1フレーム後に外す。
+ * 外したときの差分を transition で動かす(文字は大きく薄い → 等倍、帯は縦 0 → 1、札とボタンは遅れて出る)。 */
+
+.battle-result {
+    flex-grow: 1;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.battle-result__stage {
+    align-items: center;
+}
+
+/* 文字の下半分から説明の下までを覆う。左右は画面の端まで。
+ * 11-04: 太さを固定にした(本人「WIN と LOSE の帯の太さを合わせたい」)。前は top: 40% / bottom: -36px で、
+ * 文字の画像の高さ(WIN 231 / LOSE 237)に引きずられて 198.7 / 202.1 とずれていた。
+ * 位置は下端(説明の下 36px)で決める。上端で決めると、画像の無い結果(引き分け・ターン切れ)は文字が低いので帯が札に掛かった */
+.battle-result__band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -36px;
+    height: 200px;
+    background-color: var(--color-result-band);
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-top-color: var(--color-result-band-edge);
+    border-bottom-color: var(--color-result-band-edge);
+    transition-property: scale;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out-cubic;
+}
+
+/* 文字。画像が無い結果(引き分け・ターン切れ)は文字で出す */
+.battle-result__title {
+    font-size: 120px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text);
+    text-shadow: 0 0 12px var(--color-result-glow);
+    margin: 0;
+    padding: 0;
+    transition-property: scale, opacity;
+    transition-duration: 0.35s, 0.25s;
+    transition-timing-function: ease-out-back, linear;
+}
+
+/* 画像で出す結果は、文字(「勝利」「敗北」)を残したまま見えなくする。文字は BattleResultView が入れる(Demo の窓と共通) */
+.battle-result__title--win,
+.battle-result__title--lose {
+    color: rgba(0, 0, 0, 0);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.battle-result__title--win {
+    width: 656px;
+    height: 231px;
+    background-image: url("project://database/Assets/Art/UI/BattleResult_v001/PNG/Result_Win@2x.png?fileID=2800000&guid=695936f580e1c47458628e8efe2f9243&type=3#Result_Win@2x");
+}
+
+.battle-result__title--lose {
+    width: 893px;
+    height: 237px;
+    background-image: url("project://database/Assets/Art/UI/BattleResult_v001/PNG/Result_Lose@2x.png?fileID=2800000&guid=7db2aaea214311a4595035fa5490bbfe&type=3#Result_Lose@2x");
+}
+
+/* 帯の上の一行 */
+.battle-result__detail {
+    margin-top: -12px;
+    font-size: 34px;
+    -unity-text-align: middle-center;
+    color: var(--color-text);
+    transition-property: opacity;
+    transition-duration: 0.25s;
+    transition-delay: 0.2s;
+}
+
+.battle-result__plates {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 72px;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s;
+    transition-delay: 0.3s;
+}
+
+.battle-result__plate {
+    flex-direction: row;
+    align-items: center;
+    width: 420px;
+    height: 72px;
+    margin-left: 24px;
+    margin-right: 24px;
+    padding-left: 28px;
+    padding-right: 28px;
+    justify-content: space-between;
+    background-color: var(--color-result-plate);
+    border-width: 3px;
+    border-radius: 36px;
+}
+
+.battle-result__plate--player {
+    border-color: var(--color-turn-player);
+}
+
+.battle-result__plate--enemy {
+    border-color: var(--color-turn-enemy);
+}
+
+.battle-result__plate-name {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+}
+
+.battle-result__plate-hp {
+    font-size: 30px;
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+}
+
+/* 丸いボタン(参考画像の OK) */
+/* ボタンの並び(11-03 に「ステージ選択へ」を足して横並びにした。前は「もう一度」だけで margin-top はボタンが持っていた) */
+.battle-result__buttons {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 56px;
+}
+
+.battle-result__button {
+    align-self: center;
+    margin-left: 16px;
+    margin-right: 16px;
+    width: 460px;
+    height: 72px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: var(--color-text);
+    background-color: var(--color-result-button);
+    border-width: 3px;
+    border-color: var(--color-result-button-rim);
+    border-radius: 36px;
+    transition-property: opacity, background-color;
+    transition-duration: 0.3s, 0.1s;
+    transition-delay: 0.4s, 0s;
+}
+
+.battle-result__button:hover {
+    background-color: var(--color-result-button-hover);
+}
+
+.battle-result__button:active {
+    background-color: var(--color-result-button-active);
+}
+
+/* 「ステージ選択へ」。縁を目立たせず、「もう一度」を主にする(仮) */
+.battle-result__button--sub {
+    border-color: var(--color-raised-edge-light);
+}
+
+/* 出る前の状態。BattleResultView が1フレームだけ付ける */
+.battle-result--enter .battle-result__title {
+    scale: 1.5 1.5;
+    opacity: 0;
+}
+
+.battle-result--enter .battle-result__band {
+    scale: 1 0;
+}
+
+.battle-result--enter .battle-result__detail,
+.battle-result--enter .battle-result__button {
+    opacity: 0;
+}
+
+.battle-result--enter .battle-result__plates {
+    opacity: 0;
+    translate: 0 16px;
+}

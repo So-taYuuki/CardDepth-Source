@@ -1,0 +1,248 @@
+/* カード効果ウィンドウ(本人の素材 WindowParts v004 の CardEffect / 2026-10-16)。BattleHud_Main.uxml の _cardEffectWindow に当てる。
+ * 10-15 の v002 版(五角形の名前の帯・チップの段・凹んだ下地)から差し替えた。前の版は git の履歴にある。
+ *
+ * 置き場と縮尺(0.46)は窓の共通部品(WindowParts.uss の .wp-slot-left / .wp-body)。座標は素材の論理サイズ 840×1480 のまま書く。
+ * v004 の部品は外枠・紙・絵の欄・本文の欄のすべてが**角を切った形**なので、USS の四角では描けない。
+ * 素材の SVG を manifest の座標と大きさで重ねる(.wp-part)。帯の濃淡だけは SVG のグラデーションを避けて白 PNG。
+ *
+ * v004 に部品が無いもの(本人・10-16 の確認待ち。今は v002 の作りのまま残す):
+ * - 「使う」(本文の欄の右下)/ ×(絵の欄の右上)。「外側を押すと閉じる」(本文の欄の左下)は 11-01 に外した(本人)
+ * - チップの段(C4 の置き場)と「CARD DEPTH」は v004 に無いので隠す */
+
+/* 外枠は SVG で描く(角を切った形)ので、.wp-body の四角い地は消す */
+.wp-body.cew-body {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* ---- 素材の層(z_order の順に uxml で並べる) ---- */
+
+.cew-frame {
+    left: 0;
+    top: 0;
+    width: 840px;
+    height: 1480px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Frame.svg?fileID=7388822144124034973&guid=ffb4862ccc27b0e4c907706a4ccd0f71&type=3#Frame");
+    -unity-background-image-tint-color: var(--color-window-frame);
+}
+
+.cew-surface {
+    left: 12px;
+    top: 10px;
+    width: 818px;
+    height: 1457px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Surface.svg?fileID=7388822144124034973&guid=f2d2607d17472314cb33572380b64084&type=3#Surface");
+    -unity-background-image-tint-color: var(--color-window-paper);
+}
+
+.cew-artwork {
+    left: 14px;
+    top: 10px;
+    width: 816px;
+    height: 529px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Artwork_Surface.svg?fileID=7388822144124034973&guid=1c0a8a4ebf48ba645b0ab48a1603d76b&type=3#Artwork_Surface");
+    -unity-background-image-tint-color: var(--color-window-ink);
+}
+
+/* ⚠ 絵の欄は SVG の中で不透明度 0.9。このプロジェクトは Linear 色空間で、UI Toolkit は半透明を線形で混ぜるので、
+ * 紙の上に 90% の墨を重ねると素材の見本(sRGB で混ぜた暗い色)より 30 段ほど明るい灰色になった(10-16 に確認)。
+ * 素材の透明度は変えず、同じ形をもう1枚下に敷いてほぼ不透明にする。下の1枚は少し明るい色で、見本の暗さ(#3C383F 前後)に寄せた */
+.cew-artwork--under {
+    -unity-background-image-tint-color: var(--color-window-ink-light);
+}
+
+.cew-inner-contour {
+    left: 12px;
+    top: 10px;
+    width: 818px;
+    height: 1457px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Inner_Contour.svg?fileID=7388822144124034973&guid=fd353878d0ccc9d488ec89bd8961efc2&type=3#Inner_Contour");
+    -unity-background-image-tint-color: var(--color-window-frame);
+}
+
+.cew-head-base,
+.cew-head-ramp {
+    left: 13px;
+    top: 539px;
+    width: 814px;
+    height: 113px;
+}
+
+.cew-head-base {
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Header_Base.svg?fileID=7388822144124034973&guid=040c00e9bdc3ee844a14197897f52774&type=3#Header_Base");
+    -unity-background-image-tint-color: var(--color-window-ink);
+}
+
+.cew-head-ramp {
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/PNG/CardEffect/Header_TintRamp@2x.png?fileID=2800000&guid=62cc10979dd0f874599a5f855ff88c31&type=3#Header_TintRamp@2x");
+    -unity-background-image-tint-color: var(--color-window-ramp);
+}
+
+.cew-head-outline {
+    left: 12px;
+    top: 538px;
+    width: 816px;
+    height: 115px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Header_Outline.svg?fileID=7388822144124034973&guid=e4f9a21bccfa32b40aea927d794b1b16&type=3#Header_Outline");
+    -unity-background-image-tint-color: var(--color-window-line);
+}
+
+/* 本文の欄。右上は帯の切った角の下に入り込む形 */
+.cew-effect-surface {
+    left: 14px;
+    top: 607px;
+    width: 812px;
+    height: 862px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Effect_Surface.svg?fileID=7388822144124034973&guid=680dc247c7aa6184ead94883bc97c3d8&type=3#Effect_Surface");
+    -unity-background-image-tint-color: var(--color-window-paper);
+}
+
+.cew-effect-contour {
+    left: 12px;
+    top: 602px;
+    width: 816px;
+    height: 869px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Effect_Contour.svg?fileID=7388822144124034973&guid=7348d8e5a124fbb4da4d42136a358348&type=3#Effect_Contour");
+    -unity-background-image-tint-color: var(--color-window-line);
+}
+
+/* 細い横線(195本・不透明度 4% は SVG の中に入っている。要素側は 1 のまま) */
+/* 10-21(F7・本人の画面評価「後ろのラインが薄すぎて見えない」)から、素材の派生 Effect_FineLines_Every4_Op22.svg
+ * (4 本に 1 本だけ残し、不透明度 0.04 → 0.22)。元の Effect_FineLines.svg は触っていない */
+.cew-effect-lines {
+    left: 16px;
+    top: 652px;
+    width: 808px;
+    height: 815px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/CardEffect/Effect_FineLines_Every4_Op22.svg?fileID=7388822144124034973&guid=5df03e3bb4669546e9555b115705be39&type=3#Effect_FineLines_Every4_Op22");
+    -unity-background-image-tint-color: var(--color-window-fineline);
+}
+
+/* ---- 中身 ---- */
+
+/* カードの絵の置き場 = 絵の欄(14,10 816×529)。地は素材が描くので、ここは中央に寄せるだけ */
+.cew__image-bed {
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    width: 816px;
+    height: 529px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* カードの絵(CardPreview の RenderTexture を CardEffectWindow が貼る)。縦横比は CardPreview._size(118:174)に合わせる */
+.cew__art {
+    width: 298px;
+    height: 440px;
+}
+
+/* 閉じる(素材なし。文字の ×)。絵の欄の右上 */
+/* 大きさ 56 → 84(10-21・本人「× ボタンの大きさだけ大きく」。右の窓の × と揃える) */
+.cew__close {
+    position: absolute;
+    left: 724px;
+    top: 22px;
+    width: 84px;
+    height: 84px;
+    margin: 0;
+    padding: 0;
+    border-radius: 42px;
+    border-width: 3px;
+    border-color: var(--color-window-accent);
+    background-color: var(--color-window-ink);
+    color: var(--color-surface-white);
+    font-size: 46px;
+    -unity-text-align: middle-center;
+}
+.cew__close:hover {
+    background-color: var(--color-window-ink-light);
+    border-color: var(--color-window-accent);
+}
+
+/* v004 に無いので隠す(要素は C4 のために uxml に残す) */
+.cew__caption,
+.cew__tag-active,
+.cew__tag-idle-a,
+.cew__tag-idle-b,
+.cew__tag-text {
+    display: none;
+}
+
+/* 名前。帯(13,539 814×113)の左。素材の見本は x≈32・48px・白。
+ * 帯が横いっぱいになったので、v002 のように文字数で小さくする必要は無い(CardEffectWindow.cs は --m / --s / --xs を付け続けるが、ここでは同じ大きさ) */
+.cew__name {
+    position: absolute;
+    left: 13px;
+    top: 539px;
+    width: 760px;
+    height: 113px;
+    margin: 0;
+    padding: 0 0 0 22px;
+    color: var(--color-surface-white);
+    font-size: 56px;    /* 10-21(F7)に 48 → 56(本人)。本文を 52 にしたので名前を上に保つ */
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+/* 本文。本文の欄(上端 652)の中、「使う」の段(1330)の手前まで。素材の見本は x≈42・30px 前後 */
+.cew__effect-bed {
+    position: absolute;
+    left: 14px;
+    top: 652px;
+    width: 812px;
+    height: 660px;
+    padding: 40px 40px 20px 30px;
+}
+
+.cew__effect {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 52px;    /* 10-21(F7)に 32 → 52(本人「文字だけもっと大きく」・窓の大きさは変えない)。一番長い DamageShare で 4 行 */
+    white-space: normal;
+    -unity-paragraph-spacing: 8px;
+    color: var(--color-window-text);
+}
+
+/* キーワードの説明の段。中身が無いうちは高さを取らない */
+.cew__keywords {
+    flex-shrink: 0;
+}
+
+/* 「使う」(素材なし。v002 と同じ決定ボタンの作り)。本文の欄の下。左右の切った角(右下 798,1467)より内側。
+ * 11-04: 右下の 267×105 から、本文の欄の幅いっぱい(左右とも 54px 内側)に広げた(本人「パネルの幅に合わせて大きく・今のままだと存在感がない」)。文字 36 → 44 */
+.cew__submit {
+    position: absolute;
+    left: 54px;
+    top: 1328px;
+    width: 732px;
+    height: 112px;
+    margin: 0;
+    padding: 0;
+    font-size: 44px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-surface-white);
+    background-color: var(--color-window-ink);
+    border-radius: 0;
+    border-top-width: 5px;
+    border-left-width: 5px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-top-color: var(--color-window-ink-deep);
+    border-left-color: var(--color-window-ink-deep);
+    border-right-color: var(--color-window-ink-light);
+    border-bottom-color: var(--color-window-ink-light);
+}
+.cew__submit:hover {
+    background-color: var(--color-window-ink-light);
+}
+/* 押せないとき(このターン出せないカード)。素材に版が無いので仮の色 */
+.cew__submit:disabled {
+    background-color: var(--color-window-bed-shade);
+    color: var(--color-window-paper);
+    border-top-color: var(--color-window-bed-shade);
+    border-left-color: var(--color-window-bed-shade);
+    border-right-color: var(--color-window-bed-shade);
+    border-bottom-color: var(--color-window-bed-shade);
+}

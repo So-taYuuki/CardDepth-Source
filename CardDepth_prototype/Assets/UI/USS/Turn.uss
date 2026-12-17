@@ -1,0 +1,107 @@
+/* Turn の丸と手番の色(A2)。
+ *
+ * 丸の色は手番で替わる。どちらの手番かは BattleHud が turn--player / turn--enemy を付け替えて伝える。
+ * 色の値は Theme.uss(--color-turn-*)。ここには形だけを置く。
+ *
+ * いまは角丸の塗りで仮に作っている。SVG の素材が来たら、
+ * background-image に白の素材を置き、色は -unity-background-image-tint-color で当てる
+ * (Theme.uss 冒頭の「素材は白で書き出し、色は tint」に揃える)。
+ *
+ * 大きさ(2026-10-18・本人): 「i」ボタン(40px)の 2〜3 倍 → 110px(前は 200px)。
+ * 1行の「Turn: 10」が収まらないので、「Turn」を上に小さく、番号を下に大きく、の2段にした(ターンは 100 まで行く)。
+ */
+.turn {
+    width: 110px;
+    height: 110px;
+    border-radius: 55px;
+    border-width: 3px;
+    border-color: var(--color-surface-white);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+.turn--player {
+    background-color: var(--color-turn-player);
+}
+
+.turn--enemy {
+    background-color: var(--color-turn-enemy);
+}
+
+.turn__label {
+    font-size: 20px;
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+/* 番号は大きく。3桁(100)でも丸に収まる大きさ */
+.turn__number {
+    font-size: 40px;
+    margin-top: -6px;
+}
+
+/* 手番が変わったときの告知(2026-11-10・本人「ターンが変わるタイミングに深度のような演出がないと、え？終わったの？ってなる」)。
+ * 深度の告知(FloatingInfo.uss の .depth-announce--banner)と同じ横いっぱいの暗い帯。上下の細線だけ手番の色(藍 / 紅)。
+ * 文字は「Turn Change」だけ(11-10・本人)。誰の手番かは線の色と Turn の丸の色で伝える。.turn-announce__turn は添える口(既定は出さない)
+ * 置き場は FieldTop・Target の箱(パネル y 430〜602)と手札の間の1行。箱は帯より手前に描かれるので、箱に重ねると見づらかった(11-10 に撮って確認)。
+ * 深度の告知(top 268〜400 前後)は直前のカードで出て
+ * 2.6 秒残るので、同じ高さに置くと重なる。出し入れは TurnAnnouncer.cs がクラスを付け外すだけ */
+.turn-announce {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 612px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 6px 0 8px 0;
+    background-color: rgba(10, 8, 22, 0.82);
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-top-color: var(--color-raised-line);
+    border-bottom-color: var(--color-raised-line);
+    opacity: 0;
+    translate: 0 10px;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s, 0.3s;
+    transition-timing-function: ease-out-cubic, ease-out-cubic;
+}
+
+.turn-announce--visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.turn-announce--player {
+    border-top-color: var(--color-turn-player);
+    border-bottom-color: var(--color-turn-player);
+}
+
+.turn-announce--enemy {
+    border-top-color: var(--color-turn-enemy);
+    border-bottom-color: var(--color-turn-enemy);
+}
+
+.turn-announce__title {
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    letter-spacing: 4px;
+    text-shadow: 0 3px 12px rgba(6, 4, 20, 0.95);
+}
+
+.turn-announce__turn {
+    margin: 0 0 6px 20px;
+    padding: 0;
+    font-size: 22px;
+    color: rgb(237, 234, 255);
+    letter-spacing: 2px;
+}

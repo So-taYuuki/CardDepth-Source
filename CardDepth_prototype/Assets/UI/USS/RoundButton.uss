@@ -1,0 +1,37 @@
+/* 「i」「S」の丸ボタン(A3)。Turn の丸(Turn.uss)と同じ作り: 白の縁 + 塗り。
+ *
+ * 大きさは置く側(UXML)が決める。ここは形と状態だけ。
+ * 直径は width / height に同じ値を入れ、border-radius はその半分以上にしておく(大きめの値なら常に丸になる)。
+ *
+ * ⚠ 既定のテーマの .unity-button:hover などは「クラス + 擬似クラス」で、ここの .round-button より強い。
+ *    状態ごとに書き直さないと、触れたときに既定の灰色へ戻る。
+ *
+ * 素材(SVG)が来たら Turn.uss と同じく background-image + tint に替える。
+ */
+.round-button {
+    border-radius: 999px;
+    border-width: 3px;
+    border-color: var(--color-surface-white);
+    background-color: var(--color-round-button);
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+.round-button:hover {
+    background-color: var(--color-round-button-hover);
+    border-color: var(--color-surface-white);
+}
+
+.round-button:active {
+    background-color: var(--color-round-button-active);
+}
+
+/* 押せないとき(スキルの使用不可・相手の手番)。押せるかどうかは C# が SetEnabled で渡す */
+.round-button:disabled {
+    background-color: var(--color-surface-inactive);
+    border-color: var(--color-surface-inactive);
+    color: var(--color-surface-ink);
+}

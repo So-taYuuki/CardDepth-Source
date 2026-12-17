@@ -1,0 +1,77 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/CalculatingPanel.uss?fileID=7433441132597879392&amp;guid=66384d05b707636e5dfaf7432de0cdf8&amp;type=3#CalculatingPanel"/>
+    <!-- 式は1手で最大2本(3本同時の成立は構造上無い)。1本ごとに計算パネル1枚。FormulaView が上から1本ずつ乗せる -->
+    <ui:VisualElement picking-mode="Ignore" name="CalculationFormula" style="flex-direction: column; align-items: center; justify-content: flex-start;">
+        <ui:VisualElement name="_formulaRow0" picking-mode="Ignore" class="calc-panel">
+            <ui:VisualElement name="Base" picking-mode="Ignore" class="calc-panel__layer calc-panel__base" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_Base.svg?fileID=7388822144124034973&amp;guid=dd170bca13bfb4f6b53223790021d56e&amp;type=3#Calculation_Base&quot;);"/>
+            <ui:VisualElement name="RimOuter" picking-mode="Ignore" class="calc-panel__layer calc-panel__rim-outer" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_RimOuter.svg?fileID=7388822144124034973&amp;guid=44f84d0f4ecd0dafd8860d1bd9c1533b&amp;type=3#Calculation_RimOuter&quot;);"/>
+            <ui:VisualElement name="RimInner" picking-mode="Ignore" class="calc-panel__layer calc-panel__rim-inner" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_RimInner.svg?fileID=7388822144124034973&amp;guid=19a96d7acfb7ef2181e6b2b99ca91f1f&amp;type=3#Calculation_RimInner&quot;);"/>
+            <ui:VisualElement name="Accent" picking-mode="Ignore" class="calc-panel__layer calc-panel__accent" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_Accent.svg?fileID=7388822144124034973&amp;guid=52a14a7db2060b040a23a5d1aab501c7&amp;type=3#Calculation_Accent&quot;);"/>
+            <ui:VisualElement name="Content" picking-mode="Ignore" class="calc-panel__content">
+                <ui:Label text="|" name="AbsOpen" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="2" name="Field" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="+" name="Op" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="3" name="Card" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="|" name="AbsClose" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="=" name="Eq" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:VisualElement name="Result" picking-mode="Ignore" style="flex-direction: row; align-items: center;">
+                    <ui:Label text="8" name="Raw" picking-mode="Ignore" class="calc-panel__text"/>
+                    <ui:Label text="→" name="Arrow" picking-mode="Ignore" class="calc-panel__text"/>
+                    <ui:Label text="3" name="Value" picking-mode="Ignore" class="calc-panel__text"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Fold" picking-mode="Ignore" class="calc-fold">
+                <ui:VisualElement picking-mode="Ignore" class="calc-fold__line calc-fold__line--upper"/>
+                <ui:VisualElement picking-mode="Ignore" class="calc-fold__line calc-fold__line--lower"/>
+                <ui:Label text="5–9 の段" name="UpperTier" picking-mode="Ignore" class="calc-fold__tier calc-fold__tier--upper"/>
+                <ui:Label text="0–4 の段" name="LowerTier" picking-mode="Ignore" class="calc-fold__tier calc-fold__tier--lower"/>
+                <ui:Label text="6" name="FoldRaw" picking-mode="Ignore" class="calc-fold__num calc-fold__raw"/>
+                <ui:Label text="−5" name="FoldTag" picking-mode="Ignore" class="calc-fold__tag"/>
+                <ui:VisualElement name="FoldArrow" picking-mode="Ignore" class="calc-fold__arrow">
+                    <ui:VisualElement name="FoldArrowLine" picking-mode="Ignore" class="calc-fold__arrow-line"/>
+                    <ui:VisualElement name="FoldArrowHead" picking-mode="Ignore" class="calc-fold__arrow-head">
+                        <ui:VisualElement picking-mode="Ignore" class="calc-fold__arrow-wing calc-fold__arrow-wing--up"/>
+                        <ui:VisualElement picking-mode="Ignore" class="calc-fold__arrow-wing calc-fold__arrow-wing--down"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="1" name="FoldDrop" picking-mode="Ignore" class="calc-fold__num calc-fold__drop"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="_formulaRow1" picking-mode="Ignore" class="calc-panel">
+            <ui:VisualElement name="Base" picking-mode="Ignore" class="calc-panel__layer calc-panel__base" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_Base.svg?fileID=7388822144124034973&amp;guid=dd170bca13bfb4f6b53223790021d56e&amp;type=3#Calculation_Base&quot;);"/>
+            <ui:VisualElement name="RimOuter" picking-mode="Ignore" class="calc-panel__layer calc-panel__rim-outer" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_RimOuter.svg?fileID=7388822144124034973&amp;guid=44f84d0f4ecd0dafd8860d1bd9c1533b&amp;type=3#Calculation_RimOuter&quot;);"/>
+            <ui:VisualElement name="RimInner" picking-mode="Ignore" class="calc-panel__layer calc-panel__rim-inner" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_RimInner.svg?fileID=7388822144124034973&amp;guid=19a96d7acfb7ef2181e6b2b99ca91f1f&amp;type=3#Calculation_RimInner&quot;);"/>
+            <ui:VisualElement name="Accent" picking-mode="Ignore" class="calc-panel__layer calc-panel__accent" style="background-image: url(&quot;project://database/Assets/UI/Images/SVG/Calculation_Accent.svg?fileID=7388822144124034973&amp;guid=52a14a7db2060b040a23a5d1aab501c7&amp;type=3#Calculation_Accent&quot;);"/>
+            <ui:VisualElement name="Content" picking-mode="Ignore" class="calc-panel__content">
+                <ui:Label text="|" name="AbsOpen" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="2" name="Field" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="+" name="Op" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="3" name="Card" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="|" name="AbsClose" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:Label text="=" name="Eq" picking-mode="Ignore" class="calc-panel__text"/>
+                <ui:VisualElement name="Result" picking-mode="Ignore" style="flex-direction: row; align-items: center;">
+                    <ui:Label text="8" name="Raw" picking-mode="Ignore" class="calc-panel__text"/>
+                    <ui:Label text="→" name="Arrow" picking-mode="Ignore" class="calc-panel__text"/>
+                    <ui:Label text="3" name="Value" picking-mode="Ignore" class="calc-panel__text"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Fold" picking-mode="Ignore" class="calc-fold">
+                <ui:VisualElement picking-mode="Ignore" class="calc-fold__line calc-fold__line--upper"/>
+                <ui:VisualElement picking-mode="Ignore" class="calc-fold__line calc-fold__line--lower"/>
+                <ui:Label text="5–9 の段" name="UpperTier" picking-mode="Ignore" class="calc-fold__tier calc-fold__tier--upper"/>
+                <ui:Label text="0–4 の段" name="LowerTier" picking-mode="Ignore" class="calc-fold__tier calc-fold__tier--lower"/>
+                <ui:Label text="6" name="FoldRaw" picking-mode="Ignore" class="calc-fold__num calc-fold__raw"/>
+                <ui:Label text="−5" name="FoldTag" picking-mode="Ignore" class="calc-fold__tag"/>
+                <ui:VisualElement name="FoldArrow" picking-mode="Ignore" class="calc-fold__arrow">
+                    <ui:VisualElement name="FoldArrowLine" picking-mode="Ignore" class="calc-fold__arrow-line"/>
+                    <ui:VisualElement name="FoldArrowHead" picking-mode="Ignore" class="calc-fold__arrow-head">
+                        <ui:VisualElement picking-mode="Ignore" class="calc-fold__arrow-wing calc-fold__arrow-wing--up"/>
+                        <ui:VisualElement picking-mode="Ignore" class="calc-fold__arrow-wing calc-fold__arrow-wing--down"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="1" name="FoldDrop" picking-mode="Ignore" class="calc-fold__num calc-fold__drop"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

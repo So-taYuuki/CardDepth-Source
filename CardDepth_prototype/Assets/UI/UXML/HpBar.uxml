@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/HpBar.uss?fileID=7433441132597879392&amp;guid=37f4ab607674aed479775181deb18b81&amp;type=3#HpBar"/>
+    <ui:VisualElement name="HpBarRoot" style="flex-grow: 1; width: 100%; height: 60px; flex-basis: 0; flex-shrink: 1; align-items: stretch; align-content: flex-start; align-self: auto; justify-content: flex-start; position: absolute; top: 3px; left: 4px; right: 7px; bottom: 7px;">
+        <ui:VisualElement name="BackGround" class="hpbar__background" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
+            <ui:VisualElement name="Clip" class="hpbar__clip" style="position: absolute; top: 0; bottom: 0; left: 0; width: 100%; overflow: hidden;">
+                <ui:VisualElement name="Fill" class="hpbar__fill" style="position: absolute; top: 0; left: 0; height: 60px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="Frame" class="hpbar__frame" style="flex-grow: 1; width: auto; position: absolute; top: 0; left: -2px; bottom: 0; right: -2px;"/>
+        <ui:Label text="Label" name="Text" style="-unity-text-align: middle-center; position: absolute; top: 0; left: 0; right: 0; bottom: 0; font-size: 20px; color: rgb(255, 255, 255);"/>
+        <ui:Label text="−5" name="Popup" picking-mode="Ignore" class="hpbar__popup"/>
+    </ui:VisualElement>
+</ui:UXML>

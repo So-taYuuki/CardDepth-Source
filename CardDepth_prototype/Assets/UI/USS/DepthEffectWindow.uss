@@ -1,0 +1,229 @@
+/* 深度の効果の窓(本人の素材 WindowParts v004 の DepthEffects / 2026-10-16)。BattleHud_Main.uxml の _depthRulePanel に当てる。
+ * 10-15 の v002 版(五角形の見出し・行の間 40・左のメーター)から差し替えた。前の版は git の履歴にある。
+ *
+ * 素材の論理サイズ 840×900 のまま書き、.dew-body の scale 0.46 で縮める(パネル上で 386×414。左の置き場の幅は v002 と同じ)。
+ * 四角と線は USS で描く(v002 と同じ判断・行の高さを中身に合わせて伸ばせるように)。
+ * 形のある部品 = 見出しの帯(右下の角を切った形)と、その濃淡だけ素材の SVG を置く(.wp-part・manifest の座標と大きさ)。
+ *
+ * 1行の器(.depth-rule__*)は DepthRuleWindow.cs が作り、Demo v001 と共有している。
+ * Demo 用の見た目は Depth.uss。ここでは .dew__list の中に限って上書きし、Demo には効かせない。
+ *
+ * 左の棒は**到達した段のメーター**(本人・10-16。素材の README では Scroll_Track / Scroll_Thumb だが、スクロールではない)。
+ * 塗りは深度1〜いまの深度の行を覆い、行の境目で切る(v002 と同じ)。⚠ 素材の見本は塗りが深度4の行に 80 はみ出しているが、境目に合わせた。 */
+
+/* 置き場の高さを窓に合わせる(900 × 0.46)。中を押しても閉じない判定(PanelHitTest)はこの大きさで効く */
+.dew-slot {
+    height: 414px;
+}
+
+/* 外枠(Frame: 0,0 840×900) */
+.dew-body {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 840px;
+    height: 900px;
+    transform-origin: 0 0;
+    scale: 0.46 0.46;
+    background-color: var(--color-window-frame);
+}
+
+/* 紙(Surface: 11,11 818×877)+ 内側の線(Inner_Contour: 幅 4) */
+.dew-surface {
+    position: absolute;
+    left: 11px;
+    top: 11px;
+    width: 818px;
+    height: 877px;
+    background-color: var(--color-window-paper);
+    border-width: 4px;
+    border-color: var(--color-window-frame);
+}
+
+/* 見出しの帯(Header_Base / Header_TintRamp: 15,11 814×113、Header_Outline: 14,10 816×115) */
+.dew-head-base,
+.dew-head-ramp {
+    left: 15px;
+    top: 11px;
+    width: 814px;
+    height: 113px;
+}
+
+.dew-head-base {
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/DepthEffects/Header_Base.svg?fileID=7388822144124034973&guid=9aa40660975d829428c8c7b34784ff6e&type=3#Header_Base");
+    -unity-background-image-tint-color: var(--color-window-ink);
+}
+
+/* 濃淡は白 → 白で不透明度だけ 0 → 1。SVG のグラデーションを取り込めるかは未確認なので、素材に同梱の白 PNG(2倍)を使う */
+.dew-head-ramp {
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/PNG/DepthEffects/Header_TintRamp@2x.png?fileID=2800000&guid=25aa6a1a46bc01040907d8ef7d888728&type=3#Header_TintRamp@2x");
+    -unity-background-image-tint-color: var(--color-window-ramp);
+}
+
+.dew-head-outline {
+    left: 14px;
+    top: 10px;
+    width: 816px;
+    height: 115px;
+    background-image: url("project://database/Assets/Art/UI/WindowParts_v004/SVG/DepthEffects/Header_Outline.svg?fileID=7388822144124034973&guid=752ee8415ee567c47a7fa6d2b3490965&type=3#Header_Outline");
+    -unity-background-image-tint-color: var(--color-window-line);
+}
+
+/* 見出しの文字(x=52・48px・白) */
+.dew-head-text {
+    position: absolute;
+    left: 15px;
+    top: 11px;
+    width: 760px;
+    height: 113px;
+    margin: 0;
+    padding: 0 0 0 37px;
+    font-size: 48px;
+    color: var(--color-surface-white);
+    -unity-text-align: middle-left;
+}
+
+/* 「到達した段:深度 1〜3」。見出しの帯(下端 124)と一覧(207)の間。ラベル x=50・24px、値 x=205・44px */
+.dew__range {
+    position: absolute;
+    left: 50px;
+    top: 124px;
+    height: 76px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+/* 素材はラベル 24px・値 44px。本文に合わせて 28px・48px に上げた(本人・10-16) */
+.dew__range-label {
+    margin: 0 14px 6px 0;
+    padding: 0;
+    font-size: 28px;
+    color: var(--color-window-text-sub);
+}
+
+.dew__range-value {
+    margin: 0;
+    padding: 0;
+    font-size: 48px;
+    color: var(--color-window-line);
+}
+
+/* 一覧。メーターの左端(35)から行の右端(824)まで、下端は素材の 880 に 3 足して 883(紙の内側の線 884 の手前)。
+ * 4行 × 168 = 672 だが、0.46 に縮めたときの端数で 673 を少し超え、スクロールの棒が出たため(10-16) */
+.dew__list {
+    position: absolute;
+    left: 35px;
+    top: 207px;
+    width: 789px;
+    height: 676px;
+}
+
+/* 1行 = メーターの区切り + 行の箱。行どうしは間を空けずに積む(v004) */
+.dew__list .depth-rule__line {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+/* メーターの区切り(Scroll_Track: 35,207 26×673・線 2)。上下の端は最初と最後の行だけ */
+.dew__list .depth-rule__meter {
+    display: flex;
+    flex-direction: column;
+    width: 26px;
+    margin-right: 0;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-color: var(--color-window-line);
+}
+.dew__list .depth-rule__line--first .depth-rule__meter {
+    border-top-width: 2px;
+}
+.dew__list .depth-rule__line--last .depth-rule__meter {
+    border-bottom-width: 2px;
+}
+
+.dew__list .depth-rule__meter-row {
+    flex-grow: 1;
+}
+.dew__list .depth-rule__meter-gap {
+    height: 0;
+}
+
+/* 塗り(Scroll_Thumb: 白)。範囲内の行の分 */
+.dew__list .depth-rule__line--fill-row .depth-rule__meter-row {
+    background-color: var(--color-surface-white);
+}
+
+/* 行の箱(Depth_0N_Face: 765×168 + Depth_0N_Contour: 線 1)。範囲内 = 紫がかった濃い面 */
+.dew__list .depth-rule__row {
+    flex-grow: 1;
+    min-height: 168px;
+    margin: 0;
+    padding: 4px 24px 14px 46px;
+    background-color: var(--color-window-row);
+    border-width: 1px;
+    border-color: var(--color-window-line);
+}
+
+/* いまの深度の行(Depth_03_Face: #2B2733) */
+.dew__list .depth-rule__row--current {
+    background-color: var(--color-window-ink);
+}
+
+/* 範囲外の行(Depth_04_Face: #CFCAC0・線 #EFEADC) */
+.dew__list .depth-rule__row--outside {
+    background-color: var(--color-window-bed);
+    border-color: var(--color-window-text-on-ink);
+}
+
+.dew__list .depth-rule__head {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* 「深度 N」。素材は 40px、画面で読みやすいよう 46px に上げた(本人・10-16)。札をすぐ右に並べるので伸ばさない */
+.dew__list .depth-rule__depth {
+    flex-grow: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 46px;
+    color: var(--color-window-text-on-ink);
+}
+
+/* 「(いまの深度)」は札で出すので、本番では出さない */
+.dew__list .depth-rule__note {
+    display: none;
+}
+
+/* 札(Current_Badge: 98×54)。いまの深度の行だけに出す。
+ * 素材では行の右下だが、「深度 N」のすぐ右に並べた(本人・10-16)。右下だと2行のルールの2行目に掛かったため */
+.dew__list .depth-rule__badge {
+    display: none;
+    width: 98px;
+    height: 54px;
+    margin: 0 0 0 22px;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+.dew__list .depth-rule__row--current .depth-rule__badge {
+    display: flex;
+    font-size: 24px;
+    background-color: var(--color-window-tag);
+    color: var(--color-window-text-on-ink);
+}
+/* 範囲外の札(OutOfRange_Badge_Outline)は 11-01 に外した(本人「範囲外はいらない」)。範囲外は行の色だけで分ける */
+
+/* ルールの文。素材は 24px、30px に上げた(本人・10-16)。今のルールは 30px でも2行に収まり、行は 168 のまま */
+.dew__list .depth-rule__text,
+.dew__list .depth-rule__none {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 30px;
+    white-space: normal;
+    color: var(--color-window-text-on-ink);
+}
+
+.dew__list .depth-rule__row--outside .depth-rule__depth,
+.dew__list .depth-rule__row--outside .depth-rule__text,
+.dew__list .depth-rule__row--outside .depth-rule__none {
+    color: var(--color-window-text-sub);
+}

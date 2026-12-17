@@ -1,0 +1,41 @@
+/* 決着の画面(仮の見た目・2026-10-06)。色は Theme.uss の変数から取る。
+ * 窓の地(墨・角丸)は Window.uss の .window をそのまま使う。デザインが来たらここと BattleResultWindow.uxml を差し替える。 */
+
+.battle-result__window {
+    min-width: 600px;
+    align-items: center;
+    padding-top: 36px;
+    padding-right: 56px;
+    padding-bottom: 36px;
+    padding-left: 56px;
+}
+
+.battle-result__title {
+    font-size: 110px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text);
+}
+
+.battle-result__title--win {
+    color: var(--color-surface-mint);
+}
+
+.battle-result__title--lose {
+    color: var(--color-damage);
+}
+
+.battle-result__detail {
+    margin-top: 12px;
+    font-size: 34px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: var(--color-text);
+}
+
+.battle-result__button {
+    margin-top: 32px;
+    width: 340px;
+    height: 84px;
+    font-size: 38px;
+}

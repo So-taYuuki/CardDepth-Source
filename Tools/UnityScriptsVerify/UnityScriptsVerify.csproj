@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Unity を開かずに Assets/ のスクリプトを型チェックする。
+       UnityEngine は UnityStub.cs の最小スタブで代用する。
+       netstandard2.1 + C#9 は Unity 6 に合わせてある(実機と同じ条件で弾く)。 -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>UnityScriptsVerify</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- [SerializeField] はインスペクタが代入するので「未代入」警告は無意味 -->
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="UnityStub.cs" />
+    <Compile Include="..\..\CardDepth_prototype\Assets\Scripts\Battle\*.cs" />
+    <!-- キャラクターのアニメーション(配布物)。EnemyCharacter が参照する。Editor/ は UnityEditor が要るので入れない
+         2026-10-13 のアセット整理で v022 / v004 は _Archive/Art/Character/ へ、v005 の Runtime は Scripts/Character/ へ移った -->
+    <Compile Include="..\..\CardDepth_prototype\Assets\_Archive\Art\Character\No8_v022\Runtime\*.cs" />
+    <!-- 戦闘用の動き(配布物 No8_Combat_v004 / v005)。EnemyCharacter は v005 を参照する(2026-10-05) -->
+    <Compile Include="..\..\CardDepth_prototype\Assets\_Archive\Art\Character\No8_Combat_v004\Runtime\*.cs" />
+    <Compile Include="..\..\CardDepth_prototype\Assets\Scripts\Character\No8_Combat_v005\*.cs" />
+    <!-- 表情(Face レイヤー)。配布物ではなく Claude が書いた部品(2026-10-30) -->
+    <Compile Include="..\..\CardDepth_prototype\Assets\Scripts\Character\*.cs" />
+    <!-- 画面遷移(タイトル → ステージ選択 → 戦闘)。BattleDriver が BattleSelection / SceneFlow を参照する(2026-11-03) -->
+    <Compile Include="..\..\CardDepth_prototype\Assets\Scripts\Flow\*.cs" />
+    <Compile Include="..\..\CardDepth_prototype\Assets\Scripts\Menu\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BattleLogic.Core\BattleLogic.Core.csproj" />
+  </ItemGroup>
+
+</Project>

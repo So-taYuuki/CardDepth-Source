@@ -1,0 +1,171 @@
+/* 計算の手がかり(2026-10-18)。BattleHud_Main.uxml(本番)と BattleHud_Test.uxml(検証用)が読む。Demo v001 には効かない。
+ * 本人の下書き: 左の箱に「FieldTop ＋−× 手札」、離れた右の暗い箱に Target。答えは出さない。
+ * 位置は卓の 3D の数字(検証用シーンでは隠した)があった場所(1920×1080 で x 680〜1265 / y 570〜770 = パネル座標 x 582〜1083 / y 488〜660)。
+ * 色はすべて仮。演算の丸は相手の色(紅)と被らないよう、金寄りにした。 */
+
+/* 置き場(10-21・F6・本人の画面評価): 「FieldTop ＋−× 手札」の箱は場の積み(捨て場)の真上、Target の箱はダイヤルの上。
+ * 場の積みの中心は画面 x≈735(1920×1080)= パネル x≈629 なので、箱(幅 330)の左を 464 に置く。
+ * 前は塊全体を画面の中央に寄せていた(left 50% / translate -50%)。
+ * ⚠ 場の積み・ダイヤル・カメラを動かしたら、left と .formula-hint__target の margin-left も合わせ直す */
+.formula-hint {
+    position: absolute;
+    left: 464px;
+    top: 430px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+/* 高さと上下の余白は、内側の金の線と字が触れないように取る(11-02・本人「Target とかの追加したのはちょっとつぶれてる」。
+ * 150px・余白なしでは「Target」の字が上の線に重なっていた)。箱の下端を前と同じ位置(パネル y 602)に保つため、
+ * 高くした 22px ぶん .formula-hint の top を上げた(452 → 430) */
+.formula-hint__pair,
+.formula-hint__target {
+    flex-direction: row;
+    align-items: center;
+    height: 172px;
+    padding-top: 16px;
+    padding-bottom: 8px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+/* 左: FieldTop と手札をつなぐ箱 */
+.formula-hint__pair {
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+/* 右: 目標。左と離して、別の箱にする(本人)。間 169 = Target の箱の左がパネル x≈963(ダイヤルの上・前と同じ位置)になる値 */
+.formula-hint__target {
+    margin-left: 169px;
+    padding-left: 30px;
+    padding-right: 30px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 箱の見た目は説明の板(FloatingInfo.uss)と同じ「浮き出た板」(11-02・本人「ただの透明度のある板だから、継続効果のパネルみたいに」)。
+ * 前は半透明の藍 rgba(52,46,78,0.92)。色は Theme.uss の --color-raised-*。
+ * **影だけは付けない**(同じ日・本人「影だけいらないかも」。説明の板の影は残す)。
+ * 箱そのものは地を持たず、中に 面 → 内側の線 を重ねてから数字を置く(数字の並びは今のまま) */
+.formula-hint__face,
+.formula-hint__line {
+    position: absolute;
+}
+
+.formula-hint__face {
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 10px;
+    background-color: var(--color-raised-face);
+    border-width: 3px;
+    border-top-color: var(--color-raised-edge-light);
+    border-left-color: var(--color-raised-edge-light);
+    border-right-color: var(--color-raised-edge-dark);
+    border-bottom-color: var(--color-raised-edge-dark);
+}
+
+.formula-hint__line {
+    left: 6px;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: var(--color-raised-line);
+}
+
+.formula-hint__cell {
+    flex-direction: column;
+    align-items: center;
+    min-width: 96px;
+}
+
+/* 見出し(FieldTop / Hand / Target)と数字の字体は Cinzel(11-10・本人が Google Fonts から選んだ・OFL)。
+ * 英字と数字しか持たない字体なので、見出しの「手札」は「Hand」にした(本人)。日本語を入れると豆腐になる。
+ * 字体はテーマ(Noto Sans JP)をここだけ上書きする。ttf を直に指すので、実行時に動的な字体資産が作られる。
+ * Cinzel に斜体は無い(前の italic は合成の斜めになるので外した) */
+.formula-hint__caption {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Cinzel/Cinzel-Regular.ttf?fileID=12800000&guid=657bbe7baf8dd7948b3b1963aad051fa&type=3#Cinzel-Regular");
+    margin-top: 0;
+    margin-bottom: -6px;
+    padding-top: 0;
+    padding-bottom: 0;
+    -unity-text-align: middle-center;
+}
+
+.formula-hint__number {
+    font-size: 104px;
+    color: rgb(255, 255, 255);
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Cinzel/Cinzel-Bold.ttf?fileID=12800000&guid=94dfdadc8842fe849909c0aeb2013491&type=3#Cinzel-Bold");
+    -unity-text-align: middle-center;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* 手札をまだ選んでいない(「?」)ときも同じ大きさ。数字が入ると白、? は少し暗く見せたいが今は同じ(仮) */
+.formula-hint__number--hand {
+    color: rgb(255, 255, 255);
+}
+
+/* 演算の丸。縦に3つ(本人の下書き)。マウスを乗せると明るくなり、下に説明が出る */
+.formula-hint__ops {
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 26px;
+    margin-right: 26px;
+}
+
+.formula-hint__op {
+    width: 36px;
+    height: 36px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-right-radius: 18px;
+    border-bottom-left-radius: 18px;
+    background-color: var(--color-gold-deep);
+    color: rgb(255, 255, 255);
+    font-size: 26px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding-top: 0;
+    padding-bottom: 2px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.formula-hint__op:hover {
+    background-color: var(--color-gold);
+}
+
+/* 説明。行の下に出す(マウスを乗せている間だけ・表示は FormulaHintView)。
+ * 行の幅だと2行に折り返して選んだカードに掛かったので、左右に広げて1行に収める */
+.formula-hint__tip {
+    position: absolute;
+    top: 184px;     /* 箱の下(172px)から少し空ける */
+    left: -80px;
+    right: -80px;
+    font-size: 19px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(18, 17, 24, 0.94);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}

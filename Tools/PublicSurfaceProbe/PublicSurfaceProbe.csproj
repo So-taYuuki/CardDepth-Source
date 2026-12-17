@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- BattleLogic.Core は InternalsVisibleTo("BattleLogic_sandbox") を持っているので、
+       sandbox のビルドが緑でも「Unity から使えるか」の証明にならない。
+       このプロジェクトは IVT を持たない名前にしてあるので、公開面だけで通るかを確かめられる。
+       **アセンブリ名を BattleLogic_sandbox に変えないこと。** -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AssemblyName>PublicSurfaceProbe</AssemblyName>
+    <RootNamespace>PublicSurfaceProbe</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BattleLogic.Core\BattleLogic.Core.csproj" />
+  </ItemGroup>
+
+</Project>

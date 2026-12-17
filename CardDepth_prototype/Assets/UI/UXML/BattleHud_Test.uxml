@@ -1,0 +1,249 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="FormulaWindow" src="project://database/Assets/UI/UXML/FormulaWindow.uxml?fileID=9197481963319205126&amp;guid=7444a3c86769c694295ab01f158224d7&amp;type=3#FormulaWindow"/>
+    <ui:Template name="HpBar" src="project://database/Assets/UI/UXML/HpBar.uxml?fileID=9197481963319205126&amp;guid=0d7f8fbf9ff947647835f0ee8cc5866b&amp;type=3#HpBar"/>
+    <ui:Template name="BattleResultScreen" src="project://database/Assets/UI/UXML/BattleResultScreen.uxml?fileID=9197481963319205126&amp;guid=86c161b8a1c536b43acc0a54bea74248&amp;type=3#BattleResultScreen"/>
+    <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
+    <Style src="project://database/Assets/UI/USS/Window.uss?fileID=7433441132597879392&amp;guid=d2087f81621fa20489b025b968acdbb1&amp;type=3#Window"/>
+    <Style src="project://database/Assets/UI/USS/ActiveEffect.uss?fileID=7433441132597879392&amp;guid=f1508a30ce061b842b2f2e5580e2b988&amp;type=3#ActiveEffect"/>
+    <Style src="project://database/Assets/UI/USS/Depth.uss?fileID=7433441132597879392&amp;guid=e11b808fdf5b4a0f8ff20d9c3ce54293&amp;type=3#Depth"/>
+    <Style src="project://database/Assets/UI/USS/CardEffectWindow.uss?fileID=7433441132597879392&amp;guid=54acb127241971848b648772d25cf1b0&amp;type=3#CardEffectWindow"/>
+    <Style src="project://database/Assets/UI/USS/Turn.uss?fileID=7433441132597879392&amp;guid=61d8176611b9a7141b363e115133a0a8&amp;type=3#Turn"/>
+    <Style src="project://database/Assets/UI/USS/RoundButton.uss?fileID=7433441132597879392&amp;guid=00f6c9b7d86a70d42817be67daecdf49&amp;type=3#RoundButton"/>
+    <Style src="project://database/Assets/UI/USS/InfoBalloon.uss?fileID=7433441132597879392&amp;guid=506d37aed98727d48ba9a298b00a4fb7&amp;type=3#InfoBalloon"/>
+    <Style src="project://database/Assets/UI/USS/WindowParts.uss?fileID=7433441132597879392&amp;guid=d5941c8e0ca82d549bb44af2e81822b3&amp;type=3#WindowParts"/>
+    <Style src="project://database/Assets/UI/USS/ActiveEffectWindow.uss?fileID=7433441132597879392&amp;guid=1ce3f9645a0a99146a472557a3513325&amp;type=3#ActiveEffectWindow"/>
+    <Style src="project://database/Assets/UI/USS/DepthEffectWindow.uss?fileID=7433441132597879392&amp;guid=15559ccae965e744fa218d6d8d1a8566&amp;type=3#DepthEffectWindow"/>
+    <Style src="../USS/ChoiceWindow.uss"/>
+    <Style src="../USS/FormulaHint.uss"/>
+    <Style src="../USS/TealHud.uss"/>
+    <ui:VisualElement name="EnemyHudArea" style="position: absolute; top: 19px; right: 20px; flex-direction: column; align-items: flex-end; height: 303px;">
+        <ui:Instance template="HpBar" name="EnemyHpBar" class="hpbar--260" style="width: 260px; height: 60px;"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="ActiveEffectArea" picking-mode="Ignore" style="position: absolute; right: 20px; bottom: 70px; align-items: flex-end;"/>
+    <ui:VisualElement name="PlayerHudArea" style="position: absolute; bottom: 19px; left: 20px; flex-direction: column;">
+        <ui:Instance template="HpBar" name="PlayerHpBar" class="hpbar--260" style="width: 260px; height: 60px; left: auto; bottom: auto; position: relative;"/>
+    </ui:VisualElement>
+    <ui:Button name="_depthFunnel" text="" class="depth-funnel depth-funnel--v004" style="position: absolute; left: 20px; top: 20px;"/>
+    <!-- 計算の手がかり(検証用・2026-10-18・このレイアウトだけ)。卓の 3D の数字の代わりに、
+         「FieldTop ＋−× 手札」の箱と Target の箱を並べる。答えは出さない。値は FormulaHintView が名前で探して書く。
+         窓より先に置く(後の窓が上に重なる)。演算の丸だけ押せる(マウスを乗せると説明) -->
+    <ui:VisualElement name="_formulaHint" class="formula-hint" picking-mode="Ignore">
+        <ui:VisualElement class="formula-hint__pair" picking-mode="Ignore">
+            <ui:VisualElement class="formula-hint__face" picking-mode="Ignore"/>
+            <ui:VisualElement class="formula-hint__line" picking-mode="Ignore"/>
+            <ui:VisualElement class="formula-hint__cell" picking-mode="Ignore">
+                <ui:Label text="FieldTop" class="formula-hint__caption" picking-mode="Ignore"/>
+                <ui:Label name="_formulaHintFieldTop" text="1" class="formula-hint__number" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="formula-hint__ops" picking-mode="Ignore">
+                <ui:Label name="_formulaOpSum" text="+" class="formula-hint__op"/>
+                <ui:Label name="_formulaOpSub" text="−" class="formula-hint__op"/>
+                <ui:Label name="_formulaOpMul" text="×" class="formula-hint__op"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="formula-hint__cell" picking-mode="Ignore">
+                <ui:Label text="Hand" class="formula-hint__caption" picking-mode="Ignore"/>
+                <ui:Label name="_formulaHintHand" text="?" class="formula-hint__number formula-hint__number--hand" picking-mode="Ignore"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="formula-hint__target" picking-mode="Ignore">
+            <ui:VisualElement class="formula-hint__face" picking-mode="Ignore"/>
+            <ui:VisualElement class="formula-hint__line" picking-mode="Ignore"/>
+            <ui:Label text="Target" class="formula-hint__caption" picking-mode="Ignore"/>
+            <ui:Label name="_formulaHintTarget" text="1" class="formula-hint__number" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:Label name="_formulaHintTip" text="" class="formula-hint__tip" picking-mode="Ignore"/>
+    </ui:VisualElement>
+    <!-- カード効果ウィンドウ(WindowParts v004 の CardEffect・10-16。前は v002)。見た目は CardEffectWindow.uss、中身は CardEffectWindow.cs が名前で探して書く。
+         素材の層は manifest の z_order の順。「使う」・× は v004 に無いので v002 の作りのまま(「外側を押すと閉じる」は 11-01 に外した・本人) -->
+    <ui:VisualElement name="_cardEffectWindow" class="wp-slot-left" style="display: none;">
+        <ui:VisualElement name="CardEffectWindowBody" class="wp-body cew-body" picking-mode="Position">
+            <ui:VisualElement class="wp-part cew-frame" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-surface" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-artwork cew-artwork--under" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-artwork" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-inner-contour" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-head-base" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-head-ramp" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-head-outline" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-effect-surface" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-effect-contour" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew-effect-lines" picking-mode="Ignore"/>
+            <ui:VisualElement class="cew__image-bed" picking-mode="Ignore">
+                <ui:VisualElement name="_cardEffectArt" class="cew__art" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Button text="×" name="_cardEffectClose" class="cew__close"/>
+            <ui:Label text="CARD DEPTH" class="cew__caption" picking-mode="Ignore"/>
+            <ui:Label text="Name" name="_cardEffectName" class="cew__name" picking-mode="Ignore"/>
+            <!-- チップの段。中身は余裕があれば(チェックリスト §3 C4)。それまで素材のまま「Sample」で置く -->
+            <ui:VisualElement class="wp-part cew__tag-active" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew__tag-idle-a" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part cew__tag-idle-b" picking-mode="Ignore"/>
+            <ui:Label text="Sample" class="cew__tag-text cew__tag-text--1" picking-mode="Ignore"/>
+            <ui:Label text="Sample" class="cew__tag-text cew__tag-text--2" picking-mode="Ignore"/>
+            <ui:Label text="Sample" class="cew__tag-text cew__tag-text--3" picking-mode="Ignore"/>
+            <ui:VisualElement class="cew__effect-bed" picking-mode="Ignore">
+                <ui:Label text="Effect" name="_cardEffectText" class="cew__effect" picking-mode="Ignore"/>
+                <!-- キーワードの説明。効果の文にキーワードの印が無いので、今は空けておく -->
+                <ui:VisualElement name="_cardEffectKeywords" class="cew__keywords" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Button text="使う" name="_submitButton" class="cew__submit"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ActionButtons" style="position: absolute; bottom: 20px; right: 20px; flex-direction: row; align-items: flex-end;">
+        <!-- スキル(素材 TealUI v002・10-20)。100×100(素材の大きさ) -->
+        <ui:Button text="" name="_skillButton" class="teal-button teal-skill" style="width: 100px; height: 100px; margin-right: 12px;">
+            <ui:VisualElement class="teal-part round__rim-base" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part round__rim-mid" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part round__rim-dark" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part round__edge-light" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part round__edge-dark" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part round__face" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part round__contour" picking-mode="Ignore"/>
+            <ui:Label text="S" class="round__label" picking-mode="Ignore"/>
+        </ui:Button>
+        <!-- ターン終了の印章(素材 TealUI v002・10-20)。外枠と中央は固定、_endTurnRing だけ回る。下の3つの枠は残りのカード(EndTurnSeal) -->
+        <ui:Button text="" name="_endTurnButton" class="teal-button seal" style="width: 172px; height: 172px;">
+            <ui:VisualElement class="teal-part seal__shadow" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__frame-base" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__frame-mid" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__frame-dark" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__bevel-light" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__bevel-dark" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__face" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__face-outline" picking-mode="Ignore"/>
+            <ui:VisualElement class="teal-part seal__corner" picking-mode="Ignore"/>
+            <ui:VisualElement name="_endTurnRing" class="seal__ring" picking-mode="Ignore">
+                <ui:VisualElement class="teal-part seal__ring-lines" picking-mode="Ignore"/>
+                <ui:VisualElement class="teal-part seal__ring-formula" picking-mode="Ignore"/>
+                <ui:VisualElement class="teal-part seal__ring-marks" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="teal-part seal__label" picking-mode="Ignore"/>
+            <ui:VisualElement name="_endTurnPlay1" class="seal__play seal__play--1" picking-mode="Ignore"/>
+            <ui:VisualElement name="_endTurnPlay2" class="seal__play seal__play--2" picking-mode="Ignore"/>
+            <ui:VisualElement name="_endTurnPlay3" class="seal__play seal__play--3" picking-mode="Ignore"/>
+        </ui:Button>
+    </ui:VisualElement>
+    <!-- i(素材 TealUI v002・10-20)。60×60(10-21・本人の画面評価「i ボタンはもっと大きく」・前は 46)。縦の中心は HP バーと同じ・バーとの間 22px(right = 20 + 260 + 22) -->
+    <ui:Button text="" name="_informationButton" class="teal-button teal-info" style="position: absolute; top: 19px; right: 302px; width: 60px; height: 60px;">
+        <ui:VisualElement class="teal-part round__rim-base" picking-mode="Ignore"/>
+        <ui:VisualElement class="teal-part round__rim-mid" picking-mode="Ignore"/>
+        <ui:VisualElement class="teal-part round__rim-dark" picking-mode="Ignore"/>
+        <ui:VisualElement class="teal-part round__edge-light" picking-mode="Ignore"/>
+        <ui:VisualElement class="teal-part round__edge-dark" picking-mode="Ignore"/>
+        <ui:VisualElement class="teal-part round__face" picking-mode="Ignore"/>
+        <ui:VisualElement class="teal-part round__contour" picking-mode="Ignore"/>
+        <ui:Label text="i" class="round__label" picking-mode="Ignore"/>
+    </ui:Button>
+    <ui:VisualElement name="_informationPanel" picking-mode="Ignore" class="info-layer" style="display: none;">
+        <ui:VisualElement name="_balloonEnemyHand" picking-mode="Ignore" class="balloon">
+            <ui:VisualElement picking-mode="Ignore" class="balloon__box">
+                <ui:Label text="0" name="_enemyHandCount" picking-mode="Ignore" class="balloon__value"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="_balloonDeck" picking-mode="Ignore" class="balloon">
+            <ui:VisualElement picking-mode="Ignore" class="balloon__box">
+                <ui:Label text="0" name="_deckCount" picking-mode="Ignore" class="balloon__value"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="_balloonField" picking-mode="Ignore" class="balloon">
+            <ui:VisualElement picking-mode="Ignore" class="balloon__box">
+                <ui:Label text="0" name="_fieldCardsCount" picking-mode="Ignore" class="balloon__value"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="_balloonActiveEffects" picking-mode="Ignore" class="balloon">
+            <ui:VisualElement picking-mode="Ignore" class="balloon__box">
+                <ui:Label text="0" name="_activeEffectCount" picking-mode="Ignore" class="balloon__value"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="TurnInformation" style="position: absolute; top: 93px; right: 20px;">
+        <ui:VisualElement name="_turnBadge" class="turn turn--player">
+            <ui:Label text="Turn" class="turn__label"/>
+            <ui:Label text="1" name="_turn" class="turn__label turn__number"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <!-- 場の効果(継続効果)の窓(WindowParts v002 の共通部品・10-15)。黒い穴を押すと開く(もう一度押すと閉じる)。10-21 から右の置き場(F2)。行は ActiveEffectWindow.cs が作る。
+         各行に中身まで出すので詳細の欄(_activeEffectDetail)は置かない(本人の A) -->
+    <ui:VisualElement name="_activeEffectPanel" class="wp-slot-right" style="display: none;">
+        <ui:VisualElement class="wp-body" picking-mode="Position">
+            <ui:VisualElement class="wp-paper" picking-mode="Ignore">
+                <ui:VisualElement class="wp-paper-bevel" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="wp-part wp-heading-fill" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part wp-heading-stroke" picking-mode="Ignore"/>
+            <ui:Label text="場の効果" name="_activeEffectTitle" class="wp-heading-text" picking-mode="Ignore"/>
+            <ui:ScrollView name="_activeEffectWindow" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" class="aew__list"/>
+            <ui:Label text="かかっている効果はありません" name="_activeEffectEmpty" class="aew__empty" picking-mode="Ignore"/>
+            <ui:Button text="×" name="_activeEffectClose" class="wp-close aew__close"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <!-- 深度の効果の窓(WindowParts v004 の DepthEffects・10-16。前は v002)。深度ファネルを押すと開く(もう一度押すと閉じる)。場の効果の窓と同じ右の置き場(10-21・F2。高さだけ窓に合わせる)。
+         行とメーターは DepthRuleWindow.cs が作る -->
+    <ui:VisualElement name="_depthRulePanel" class="wp-slot-right dew-slot" style="display: none;">
+        <ui:VisualElement class="dew-body" picking-mode="Position">
+            <ui:VisualElement class="dew-surface" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part dew-head-base" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part dew-head-ramp" picking-mode="Ignore"/>
+            <ui:VisualElement class="wp-part dew-head-outline" picking-mode="Ignore"/>
+            <ui:Label text="深度の効果" name="_depthRuleTitle" class="dew-head-text" picking-mode="Ignore"/>
+            <ui:VisualElement class="dew__range" picking-mode="Ignore">
+                <ui:Label text="到達した段:" class="dew__range-label" picking-mode="Ignore"/>
+                <ui:Label text="深度 1" name="_depthRuleRange" class="dew__range-value" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:ScrollView name="_depthRuleList" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" class="dew__list"/>
+            <ui:Button text="×" name="_depthRuleClose" class="wp-close dew__close"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="_formulaWindow" picking-mode="Ignore" style="flex-grow: 1; position: absolute; align-items: center; justify-content: flex-start; align-self: center; align-content: flex-start; flex-direction: column; display: none; left: 0; right: 0; top: 444px; bottom: 0;">
+        <ui:Instance template="FormulaWindow"/>
+    </ui:VisualElement>
+    <!-- 選ぶ窓(B3・WindowParts v004 の CardSelection / DepthDirection・10-16)。「使う」を押した後、カードが選択を必要とするときだけ開く。
+         見た目は ChoiceWindow.uss、動きは DiscardWindow.cs / DepthDirectionWindow.cs、開くのは HandInputController.Ask。
+         決着の画面(_battleResult)より下に置く(決着が上に来るように) -->
+    <ui:VisualElement name="_discardWindow" class="choice-overlay" picking-mode="Position" style="display: none;">
+        <ui:VisualElement class="choice">
+            <ui:VisualElement class="choice__surface" picking-mode="Ignore"/>
+            <ui:VisualElement class="choice__head" picking-mode="Ignore">
+                <ui:VisualElement class="choice__head-ramp" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Label text="捨てるカードの選択" class="choice__title" picking-mode="Ignore"/>
+            <ui:Label text="2枚選んでください" name="_discardPrompt" class="discard__prompt" picking-mode="Ignore"/>
+            <ui:Label text="0 / 2" name="_discardCounter" class="discard__counter" picking-mode="Ignore"/>
+            <ui:ScrollView name="_discardList" mode="Horizontal" horizontal-scroller-visibility="Auto" vertical-scroller-visibility="Hidden" class="discard__list"/>
+            <ui:VisualElement class="choice__separator" picking-mode="Ignore"/>
+            <ui:Button text="戻る" name="_discardBack" class="choice__button choice__button--back"/>
+            <ui:Button text="決定" name="_discardConfirm" class="choice__button choice__button--confirm"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="_depthDirectionWindow" class="choice-overlay" picking-mode="Position" style="display: none;">
+        <ui:VisualElement class="choice">
+            <ui:VisualElement class="choice__surface" picking-mode="Ignore"/>
+            <ui:VisualElement class="choice__head" picking-mode="Ignore">
+                <ui:VisualElement class="choice__head-ramp" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Label text="深度の向きを選択" class="choice__title" picking-mode="Ignore"/>
+            <ui:Button name="_depthChoiceSurface" class="depth-choice depth-choice--surface">
+                <ui:VisualElement class="depth-choice__face" picking-mode="Ignore"/>
+                <ui:VisualElement class="depth-choice__outline" picking-mode="Ignore"/>
+                <ui:VisualElement class="choice-badge" picking-mode="Ignore">
+                    <ui:VisualElement class="choice-badge__check" picking-mode="Ignore"/>
+                </ui:VisualElement>
+                <ui:Label text="浮上↑" class="depth-choice__label" picking-mode="Ignore"/>
+            </ui:Button>
+            <ui:Button name="_depthChoiceDive" class="depth-choice depth-choice--dive">
+                <ui:VisualElement class="depth-choice__face" picking-mode="Ignore"/>
+                <ui:VisualElement class="depth-choice__outline" picking-mode="Ignore"/>
+                <ui:VisualElement class="choice-badge" picking-mode="Ignore">
+                    <ui:VisualElement class="choice-badge__check" picking-mode="Ignore"/>
+                </ui:VisualElement>
+                <ui:Label text="潜行↓" class="depth-choice__label" picking-mode="Ignore"/>
+            </ui:Button>
+            <ui:VisualElement class="choice__separator" picking-mode="Ignore"/>
+            <ui:Button text="戻る" name="_depthDirectionBack" class="choice__button choice__button--back"/>
+            <ui:Button text="決定" name="_depthDirectionConfirm" class="choice__button choice__button--confirm"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="_battleResult" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(17, 15, 24, 0.85); display: none;">
+        <ui:Instance template="BattleResultScreen" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0;"/>
+    </ui:VisualElement>
+</ui:UXML>
