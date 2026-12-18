@@ -50,13 +50,13 @@ namespace BattleLogic_sandbox.Bench
               "tune:DepthBreakThrough=5",
               // 深度別の重み。実効重みの経路が土台と別なので、こちらも通しておく。
               "tune:DepthBreakThrough3=-8,DepthBreakThrough4=8",
-              // ターン内を全部読む試験用の口(2026-10-16)。ターン内で引いたカードは
+              // ターン内を全部読む試験用の口。ターン内で引いたカードは
               // 切り直した山から来るので、隠された並びを変えても手が変わってはいけない。
               "search:turns=1,samples=8,inturn=2000",
-              // 相手の手番と深い自分の手番の読み方の試験用の口(2026-11-12)。相手は切り直した手札で読むので、
+              // 相手の手番と深い自分の手番の読み方の試験用の口。相手は切り直した手札で読むので、
               // 隠された並びを変えても手が変わってはいけない。
               "search:turns=3,samples=8,opp=1,sort=1",
-              // 深度6版の支配の項(2026-11-01)。材料は深度と印だけ。
+              // 深度6版の支配の項。材料は深度と印だけ。
               // 既定のエンカウント(最大深度4)では項が 0 になるので、--encounter depth6_001 でも回すこと。
               "deep6", "pimc3d6", "pimc5d6" };
         private static readonly string[] ExpectedToPeek = { "search3", "search5" };

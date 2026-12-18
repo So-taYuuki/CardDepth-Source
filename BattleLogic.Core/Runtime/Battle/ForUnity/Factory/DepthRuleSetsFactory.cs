@@ -43,7 +43,7 @@ namespace BattleLogic.Core.Battle.ForUnity.Factory
         }
 
         /// <summary>
-        /// 001 から深度4(3倍)を抜いた、最大深度3のセット。Web 版のステージ1(易しい入口)用(2026-12-01・本人の「任せる」で Claude)。
+        /// 001 から深度4(3倍)を抜いた、最大深度3のセット。Web 版のステージ1(易しい入口)用。
         /// 深度1〜3の中身は 001 をそのまま使う(数値をここで二重に持たない)。
         /// 最大深度は <see cref="DepthRuleSets.MaxDepthLevel"/> が最も深いルールから決めるので、これで 3 になる。
         /// </summary>

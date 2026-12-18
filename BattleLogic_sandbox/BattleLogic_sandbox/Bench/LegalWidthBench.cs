@@ -98,7 +98,7 @@ namespace BattleLogic_sandbox.Bench
         /// 内部実装と食い違ったら <see cref="Tally.Mismatches"/> に出るので、黙ってズレない。
         ///
         /// ⚠ **正本は <c>BattleLogic.Core/Runtime/CardUse/Establishment.cs</c>。**
-        ///    向こうを変えたらここも変える。実際 2026-08-27 に和と積へ法5の畳みが入ったとき、
+        ///    向こうを変えたらここも変える。実際、和と積へ法5の畳みが入ったとき、
         ///    ここが古いままで矛盾 1937 件が出た(= 警告が正しく働いた)。
         ///    差は値域が 0〜5 に収まるので畳んでいない。向こうも同じ。
         /// </summary>

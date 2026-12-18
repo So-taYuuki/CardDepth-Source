@@ -8,7 +8,7 @@ using BattleLogic.Core.Cards;
 using BattleLogic.Core.Cards.Effects.PlayerChoice;
 
 /// <summary>
-/// 捨てるカードの選択(B3・2026-10-16)。<see cref="DiscardRequest"/> の候補を並べ、決まった枚数を選ばせる。
+/// 捨てるカードの選択(B3)。<see cref="DiscardRequest"/> の候補を並べ、決まった枚数を選ばせる。
 ///
 /// <para>
 /// **選ぶだけ。**答えが正しいか(枚数・重複・候補の中か)は Core の <see cref="DiscardRequest.Accepts"/> が決める。

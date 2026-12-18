@@ -1,4 +1,4 @@
-/* 試作: 本人の Figma 版カード効果ウィンドウ v001(480×800)を UI Toolkit で組んだもの。
+/* 試作: 自作の Figma 版カード効果ウィンドウ v001(480×800)を UI Toolkit で組んだもの。
  * 層は白 SVG を同じ 480×800 のキャンバスで重ね、色は -unity-background-image-tint-color で付ける。
  * 色は Assets/package/manifest.json の palette から取った。座標は Figma の 480×800 のまま。 */
 

@@ -46,7 +46,7 @@ namespace BattleLogic.Core.Battle
         public LegalActionProvideResult CurrentAction => _currentAction;
 
         /// <summary>
-        /// どちらかの HP が 0 か。エンドフェイズの効果を途中で打ち切る条件(2026-11-03・C1(b))。
+        /// どちらかの HP が 0 か。エンドフェイズの効果を途中で打ち切る条件(C1(b))。
         /// 勝敗そのものは WinJudge が決める。ここは「もう流さない」の判定だけ
         /// </summary>
         public bool HasDefeatedActor => _playerState.CurrentHp <= 0 || _enemyState.CurrentHp <= 0;

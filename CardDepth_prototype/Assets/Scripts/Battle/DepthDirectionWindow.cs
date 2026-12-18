@@ -7,7 +7,7 @@ using BattleLogic.Core.CardUse.ValueObjects;
 using BattleLogic.Core.Cards.Effects.PlayerChoice;
 
 /// <summary>
-/// 深度の向きの選択(B3・2026-10-16)。<see cref="DepthDirectionRequest"/> に「浮上 / 潜行」のどちらかで答えさせる。
+/// 深度の向きの選択(B3)。<see cref="DepthDirectionRequest"/> に「浮上 / 潜行」のどちらかで答えさせる。
 ///
 /// <para>
 /// **選ぶだけ。**どちらを選んでも深度がどう動くか(上限・下限で止まるかなど)は Core が決める。
@@ -70,7 +70,7 @@ public sealed class DepthDirectionWindow
 
     /// <summary>
     /// 窓を開き、決定か戻るまで待つ。<paramref name="done"/> には選んだ向き(戻るなら null)を渡す。
-    /// **最初はどちらも選んでいない**(前は潜る固定だったが、本人に選ばせる)。
+    /// **最初はどちらも選んでいない**(前は潜る固定だったが、プレイヤーに選ばせる)。
     /// </summary>
     public IEnumerator Ask(DepthDirectionRequest request, Action<DepthDirection?> done)
     {

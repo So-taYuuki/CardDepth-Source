@@ -46,9 +46,9 @@ namespace BattleLogic.Core.CPU
         /// <summary>
         /// 評価関数に渡す唯一の材料。**情報ポリシーの門はここ1箇所。**
         ///
-        /// 2026-09-02 まで、ここには BattleView に載っていない材料を読む
+        /// 以前は、ここに BattleView に載っていない材料を読む
         /// `IDeepStateReader`(実装は sandbox のリフレクション仮設)を挿す口があった。
-        /// 2026-08-23 に評価項目が全部 BattleView + 効果テキストの IR から取れるように
+        /// 評価項目が全部 BattleView + 効果テキストの IR から取れるように
         /// なって以降、誰も挿していなかったので撤去した。
         /// </summary>
         public CpuKnowledge Knowledge() => CpuKnowledge.From(View, Me);

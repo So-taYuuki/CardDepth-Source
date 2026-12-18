@@ -13,7 +13,7 @@ using static BattleLogic.Core.Battle.ForUnity.BattleFlowResult;
 namespace BattleLogic_sandbox.Bench
 {
     /// <summary>
-    /// **評価値と勝率の対応表**(2026-11-12)。「今のゲームは深く読んでも得しない性質なのか」を切り分ける物差しの1つ。
+    /// **評価値と勝率の対応表**。「今のゲームは深く読んでも得しない性質なのか」を切り分ける物差しの1つ。
     ///
     /// 自己対戦(既定 pimc3 同士)の各ターンの終わり(ターンを閉じた局面)で、そのターンを打った側(手番側)の視点の
     /// 評価値を記録し、最終の勝敗と突き合わせる。評価はすべて <see cref="CpuKnowledge"/> から作る(= 手番側が画面で見られるものだけ)。

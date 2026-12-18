@@ -4,7 +4,7 @@ using System.Diagnostics;
 namespace BattleLogic_sandbox.Runner
 {
     /// <summary>
-    /// sandbox を **「通常以下」の優先度**で動かす(2026-11-13)。
+    /// sandbox を **「通常以下」の優先度**で動かす。
     ///
     /// 動機: `--jobs` で並列に回すと CPU が 100% に張り付き、同じ PC で他の作業ができなくなる。
     /// 優先度を下げておけば、空いている CPU は全部使い、人の操作が来たときはそちらが先に回る。

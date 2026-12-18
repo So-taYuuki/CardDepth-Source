@@ -5,14 +5,14 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// 継続効果を、黒い穴の縁に浮かぶクレストで見せる(2026-11-01・本人が選んだ試し。場の効果の窓の代わり)。
+/// 継続効果を、黒い穴の縁に浮かぶクレストで見せる(場の効果の窓の代わり)。
 ///
 /// <para>
 /// **誰の効果かは色と置く側の両方で分ける**(色だけに頼らない): 自分の効果は手前(カメラ側)、相手の効果は奥。
-/// 穴が画面の右端に近いので、どちらも穴の左半分に寄せる(右に置くと画面からはみ出した・11-01 に撮って確かめた)。
+/// 穴が画面の右端に近いので、どちらも穴の左半分に寄せる(右に置くと画面からはみ出した。撮って確かめた)。
 /// </para>
 /// <para>
-/// **形は効果の種類(<c>Key</c>)で分ける**(11-02・本人が選んだ B): 台は全部同じ結晶(本人の造形)で、種類は結晶の前に浮かぶ印で出す。
+/// **形は効果の種類(<c>Key</c>)で分ける**: 台は全部同じ結晶で、種類は結晶の前に浮かぶ印で出す。
 /// Key と印の対応は <see cref="EffectEmblems"/> が持ち、ここは引くだけ。**表に無い Key は警告を1度出して仮の形で出す**
 /// (起こる(Reaction)= 球 / 数が変わる(Modifier)= ひし形 / 縛る(Filter)= 円盤)。新しい効果を足して表を忘れても、黙って消えないように。
 /// </para>
@@ -99,7 +99,7 @@ public sealed class EffectCrests : MonoBehaviour
 		}
 
 		// 作った当たり判定を、置いた位置で今すぐ拾えるようにする(自動の同期は切ってあるので、次の物理の更新まで元の位置に残る)。
-		// これが無いと、作り直した直後の1フレームはマウスの下にクレストが無いことになり、文が一瞬消えた(11-02 に Play で測った)
+		// これが無いと、作り直した直後の1フレームはマウスの下にクレストが無いことになり、文が一瞬消えた(Play で確かめた)
 		Physics.SyncTransforms();
 	}
 
@@ -154,7 +154,7 @@ public sealed class EffectCrests : MonoBehaviour
 		return Finish(root, renderer, sprite, effect, mine, rest, facing, phase, numberOffset: _crystalHeight * 0.5f + 0.02f, tiltDegrees: 3f);
 	}
 
-	/// <summary>表に無い効果の仮の形(11-01 の形のまま)。</summary>
+	/// <summary>表に無い効果の仮の形。</summary>
 	private GameObject CreatePlaceholder(ActiveEffectStatusView effect, bool mine, Vector3 rest, float phase)
 	{
 		var shape = effect.HasModifier ? PrimitiveType.Cube : effect.HasFilter ? PrimitiveType.Cylinder : PrimitiveType.Sphere;

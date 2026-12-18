@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 /// この環境で lilToon が動かないとき(WebGL)だけ、キャラの材質を WebGL 用のトゥーンに付け替える。
 ///
 /// lilToon 2.4.1 は WebGL(gles3)で「All subshaders removed」になり、URP/Unlit(真っ白)に落ちる。
-/// 上流にも未解決の報告がある(lilToon #257 #258 #303)→ Unity接続メモ §12。
+/// 上流にも未解決の報告がある(lilToon #257 #258 #303)。
 /// そこで lilToon と同じプロパティ名を持つ <c>CardDepth/Web/Toon</c> と <c>CardDepth/Web/ToonOutline</c> を用意し、
 /// 材質を「複製してシェーダーだけ替える」。プロパティ名が同じなので、材質の値はそのまま効く。
 ///
@@ -28,7 +28,7 @@ public static class WebToonFallback
 
     /// <summary>
     /// WebGL だけの見た目の調整: 材質名に含まれる語 → ハイライトの倍率(<c>_WebSpecularScale</c>)。
-    /// 髪は WebGL で lilToon よりつやが強く見えた(11-04 本人。エディタで同じ瞬間を並べると差は無く、原因は未特定)。
+    /// 髪は WebGL で lilToon よりつやが強く見えた(エディタで同じ瞬間を並べると差は無く、原因は未特定)。
     /// </summary>
     static readonly (string nameContains, float specularScale)[] WebLookTweaks =
     {
@@ -60,7 +60,7 @@ public static class WebToonFallback
         if (m.shader == toonShader || m.shader == outlineShader) return false;
         if (!IsLilToon(m.shader)) return false;
 #if UNITY_WEBGL && !UNITY_EDITOR
-        // WebGL のプレイヤーでは isSupported に頼らない。11-04 のビルドで、lilToon は白く描かれているのに
+        // WebGL のプレイヤーでは isSupported に頼らない。以前のビルドで、lilToon は白く描かれているのに
         // 差し替えが起きなかった(フォールバックで描けるので「対応している」と返ると読んでいる・未確認)
         return true;
 #else

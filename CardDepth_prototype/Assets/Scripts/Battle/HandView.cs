@@ -120,7 +120,7 @@ public sealed class HandView : MonoBehaviour
 
         // 1枚が見えている幅(カード幅に対する割合)。半径は固定なので、上限で角度を詰めた比率だけ狭くなる。
         // 下限を割るなら、**隣との間隔はそのままカードだけ小さくする** = 見えている割合が下限に戻り、
-        // 扇の幅も広がらない(HUD に掛からない)。数字が隠れないことを、カードの大きさより優先した(本人・10-19 の A)
+        // 扇の幅も広がらない(HUD に掛からない)。数字が隠れないことを、カードの大きさより優先した
         float visible = _spacingRatio * anglePerCard / Mathf.Max(_anglePerCard, 0.01f);
         _shrink = _minVisibleRatio > 0f && visible < _minVisibleRatio ? visible / _minVisibleRatio : 1f;
 

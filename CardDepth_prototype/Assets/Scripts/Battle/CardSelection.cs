@@ -75,7 +75,7 @@ public sealed class CardSelection : MonoBehaviour
 		if (_window.IsOpen && _window.ContainsScreenPoint(Input.mousePosition)) { return; }
 
 		// 右の窓(深度の効果・場の効果)とそのきっかけ(ファネル・置き場)を押しても閉じない。
-		// 並べて見比べるため(2026-10-21・F2)。どれが名乗るかはここでは知らない(→ WindowClickGuard)
+		// 並べて見比べるため。どれが名乗るかはここでは知らない(→ WindowClickGuard)
 		if (WindowClickGuard.IsClaimed(Input.mousePosition)) { return; }
 
 		Clear();

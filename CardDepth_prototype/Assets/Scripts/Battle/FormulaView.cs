@@ -12,8 +12,8 @@ using BattleLogic.Core.CardUse;
 /// </para>
 /// <para>
 /// <b>値は受け取るだけ。</b>畳む前 / 後は Core のイベント(FormationTerm)が持っている。
-/// ここで計算し直さない(決定ノート「式の材料はCoreがイベントに載せる」)。
-/// 見せ方は 2026-09-28 に決めた形: 畳んだら「8 → 3」、差は絶対値の記号「|3 − 4|」。
+/// ここで計算し直さない(docs/式の材料はCoreがイベントに載せる.md)。
+/// 見せ方: 畳んだら「8 → 3」、差は絶対値の記号「|3 − 4|」。
 /// </para>
 /// </summary>
 public sealed class FormulaView

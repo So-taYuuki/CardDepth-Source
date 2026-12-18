@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 /// (<c>BattleHud</c> が毎 Present で更新する)。
 /// </para>
 /// <para>
-/// 窓は深度の効果の窓と**同じ右の置き場**に出る(2026-10-21・F2)。カード効果の窓と並べて見比べられるように、
+/// 窓は深度の効果の窓と**同じ右の置き場**に出る。カード効果の窓と並べて見比べられるように、
 /// **外を押しても閉じない。**閉じるのは置き場をもう一度押したときと、深度の効果の窓が開いたとき(<see cref="SideWindowSlot"/>)。
 /// 置き場と窓の中の押下は <see cref="WindowClickGuard"/> に名乗り、カード効果の窓がそこで閉じないようにする。
 /// 名乗りは今の状態で判定するだけなので、同じフレームでどの Update が先に走っても結果は変わらない。
@@ -77,7 +77,7 @@ public sealed class ActiveEffectSelection : MonoBehaviour
 			return false;
 		}
 
-		// 外を押しても閉じないので、窓の中に × を置く(10-21・F2)。無いレイアウト(Demo)では置き場だけで開け閉めする
+		// 外を押しても閉じないので、窓の中に × を置く。無いレイアウト(Demo)では置き場だけで開け閉めする
 		var close = root.Q<Button>("_activeEffectClose");
 		if (close != null) { close.clicked += Close; }
 
@@ -91,7 +91,7 @@ public sealed class ActiveEffectSelection : MonoBehaviour
 		if (!Input.GetMouseButtonDown(0)) { return; }
 
 		// 置き場を押すたびに開け閉めする。外を押しても閉じない(カード効果の窓と並べるため)。
-		// 窓の中(チップの Button)を押しても何もしない = 離した時の clicked まで窓が残る(→ Unity接続メモ §3-11)
+		// 窓の中(チップの Button)を押しても何もしない = 離した時の clicked まで窓が残る
 		if (_picker.Pick<ActiveEffectObject>(Input.mousePosition) == null) { return; }
 		if (IsOpen) { Close(); } else { Open(); }
 	}

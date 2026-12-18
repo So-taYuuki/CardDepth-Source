@@ -1,5 +1,5 @@
-/* 深度の効果の窓(本人の素材 WindowParts v004 の DepthEffects / 2026-10-16)。BattleHud_Main.uxml の _depthRulePanel に当てる。
- * 10-15 の v002 版(五角形の見出し・行の間 40・左のメーター)から差し替えた。前の版は git の履歴にある。
+/* 深度の効果の窓(自作の素材 WindowParts v004 の DepthEffects)。BattleHud_Main.uxml の _depthRulePanel に当てる。
+ * v002 版(五角形の見出し・行の間 40・左のメーター)から差し替えた。前の版は git の履歴にある。
  *
  * 素材の論理サイズ 840×900 のまま書き、.dew-body の scale 0.46 で縮める(パネル上で 386×414。左の置き場の幅は v002 と同じ)。
  * 四角と線は USS で描く(v002 と同じ判断・行の高さを中身に合わせて伸ばせるように)。
@@ -8,7 +8,7 @@
  * 1行の器(.depth-rule__*)は DepthRuleWindow.cs が作り、Demo v001 と共有している。
  * Demo 用の見た目は Depth.uss。ここでは .dew__list の中に限って上書きし、Demo には効かせない。
  *
- * 左の棒は**到達した段のメーター**(本人・10-16。素材の README では Scroll_Track / Scroll_Thumb だが、スクロールではない)。
+ * 左の棒は**到達した段のメーター**(素材の README では Scroll_Track / Scroll_Thumb だが、スクロールではない)。
  * 塗りは深度1〜いまの深度の行を覆い、行の境目で切る(v002 と同じ)。⚠ 素材の見本は塗りが深度4の行に 80 はみ出しているが、境目に合わせた。 */
 
 /* 置き場の高さを窓に合わせる(900 × 0.46)。中を押しても閉じない判定(PanelHitTest)はこの大きさで効く */
@@ -93,7 +93,7 @@
     align-items: flex-end;
 }
 
-/* 素材はラベル 24px・値 44px。本文に合わせて 28px・48px に上げた(本人・10-16) */
+/* 素材はラベル 24px・値 44px。本文に合わせて 28px・48px に上げた */
 .dew__range-label {
     margin: 0 14px 6px 0;
     padding: 0;
@@ -109,7 +109,7 @@
 }
 
 /* 一覧。メーターの左端(35)から行の右端(824)まで、下端は素材の 880 に 3 足して 883(紙の内側の線 884 の手前)。
- * 4行 × 168 = 672 だが、0.46 に縮めたときの端数で 673 を少し超え、スクロールの棒が出たため(10-16) */
+ * 4行 × 168 = 672 だが、0.46 に縮めたときの端数で 673 を少し超え、スクロールの棒が出たため */
 .dew__list {
     position: absolute;
     left: 35px;
@@ -180,7 +180,7 @@
     align-items: center;
 }
 
-/* 「深度 N」。素材は 40px、画面で読みやすいよう 46px に上げた(本人・10-16)。札をすぐ右に並べるので伸ばさない */
+/* 「深度 N」。素材は 40px、画面で読みやすいよう 46px に上げた。札をすぐ右に並べるので伸ばさない */
 .dew__list .depth-rule__depth {
     flex-grow: 0;
     margin: 0;
@@ -195,7 +195,7 @@
 }
 
 /* 札(Current_Badge: 98×54)。いまの深度の行だけに出す。
- * 素材では行の右下だが、「深度 N」のすぐ右に並べた(本人・10-16)。右下だと2行のルールの2行目に掛かったため */
+ * 素材では行の右下だが、「深度 N」のすぐ右に並べた。右下だと2行のルールの2行目に掛かったため */
 .dew__list .depth-rule__badge {
     display: none;
     width: 98px;
@@ -210,9 +210,9 @@
     background-color: var(--color-window-tag);
     color: var(--color-window-text-on-ink);
 }
-/* 範囲外の札(OutOfRange_Badge_Outline)は 11-01 に外した(本人「範囲外はいらない」)。範囲外は行の色だけで分ける */
+/* 範囲外の札(OutOfRange_Badge_Outline)は外した。範囲外は行の色だけで分ける */
 
-/* ルールの文。素材は 24px、30px に上げた(本人・10-16)。今のルールは 30px でも2行に収まり、行は 168 のまま */
+/* ルールの文。素材は 24px、30px に上げた。今のルールは 30px でも2行に収まり、行は 168 のまま */
 .dew__list .depth-rule__text,
 .dew__list .depth-rule__none {
     margin: 2px 0 0 0;

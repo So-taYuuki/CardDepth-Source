@@ -10,10 +10,10 @@ using UnityEngine.SceneManagement;
 namespace CardDepth.TempleSample.Editor
 {
     /// <summary>
-    /// 開いているシーンの神殿(旧キットの TempleRuins)を、本人の神殿 TempleSelf_v002 と岩 AdobeRocks_v001 で組み直す(2026-10-31)。
+    /// 開いているシーンの神殿(旧キットの TempleRuins)を、自作の神殿 TempleSelf_v002 と岩 AdobeRocks_v001 で組み直す。
     ///
     /// <para>
-    /// **配置は旧の 24 部品の位置をそのまま引き継ぐ**(本人「ばらして散らす」)。柱は v002 の Piller(1 メッシュに柱 2・台座 2・柱頭 2)を
+    /// **配置は旧の 24 部品の位置をそのまま引き継ぐ**(ばらして散らす)。柱は v002 の Piller(1 メッシュに柱 2・台座 2・柱頭 2)を
     /// 塊ごとに切り出して使う。アーチは v002 に無いので、その位置には岩のセットを置く。かけら 5 つは小さな岩に。
     /// さらに**深さで増える瓦礫**の岩を足す(深度1では見えない)。
     /// </para>
@@ -43,7 +43,7 @@ namespace CardDepth.TempleSample.Editor
 
         // ── 役割ごとの動き。4 つの山(深度 1 / 2 / 3 / 4 の割合 0 / ⅓ / ⅔ / 1)。深度の数に合わせて間を補う ──
         // 位置: 横(side を掛ける)/ 上 / 奥(カメラから遠ざかる)。回転: 前後の傾き / 横の傾き(side を掛ける)
-        // 深度4(最後の山)の奥への移動は最初の値の約6割に抑えた(遠ざかりすぎて画面が空になったため。本人 10-31)
+        // 深度4(最後の山)の奥への移動は最初の値の約6割に抑えた(遠ざかりすぎて画面が空になったため)
         private sealed class Motion
         {
             public float[] dx, dy, dz, rx, rz;
@@ -64,18 +64,18 @@ namespace CardDepth.TempleSample.Editor
             { Role.Fragment,  new Motion(new[]{0f,.20f,.60f,1.2f}, new[]{0f,.30f,.90f,1.8f}, new[]{0f,.50f,1.8f,2.2f}, new[]{0f,15f,45f,90f},  new[]{0f,20f,60f,120f}) },
             // 瓦礫: 深度1では地面の下(見えない)。2で顔を出し、3で浮き上がり、4で散る
             { Role.Debris,    new Motion(new[]{0f,.10f,.40f,.90f}, new[]{-1.0f,-.20f,.70f,1.8f}, new[]{0f,.30f,1.2f,1.8f}, new[]{0f,10f,35f,70f}, new[]{0f,15f,45f,90f}) },
-            // 置かれた岩: 深度1から地面に見えている(本人「通常時が柱しかないから岩も映るように」10-31)。深くなると浮き上がって散る
+            // 置かれた岩: 深度1から地面に見えている(通常時に柱しか映らないのを避ける)。深くなると浮き上がって散る
             { Role.RestingRock, new Motion(new[]{0f,.05f,.30f,.80f}, new[]{0f,.15f,.80f,1.9f}, new[]{0f,.20f,1.0f,1.6f}, new[]{0f,4f,25f,60f}, new[]{0f,6f,35f,80f}) },
         };
 
         // 見え方 / 溶け込み。瓦礫だけ深度1で 0。
-        // 深度1〜3は旧と同じ値。**深度4は旧より残す**(旧は .58 / .10 まで薄れ、溶け込み .64 / .91 で、最大深度が吸い込まれすぎて寂しい — 本人 10-31)
+        // 深度1〜3は旧と同じ値。**深度4は旧より残す**(旧は .58 / .10 まで薄れ、溶け込み .64 / .91 で、最大深度が吸い込まれすぎて寂しかった)
         private static readonly float[] NearVisibility = { 1f, .98f, .88f, .82f };
         private static readonly float[] NearAtmosphere = { .20f, .26f, .36f, .46f };
         private static readonly float[] FarVisibility = { .62f, .52f, .42f, .38f };
         private static readonly float[] FarAtmosphere = { .58f, .64f, .70f, .76f };
         private static readonly float[] DebrisVisibility = { 0f, .60f, .90f, .95f };
-        // 画面の端の岩は深くなっても薄れさせない(深度4で端が空かないように。本人 10-31)
+        // 画面の端の岩は深くなっても薄れさせない(深度4で端が空かないように)
         private static readonly float[] EdgeVisibility = { .66f, .66f, .68f, .70f };
         private static readonly float[] EdgeAtmosphere = { .50f, .50f, .52f, .54f };
 
@@ -168,7 +168,7 @@ namespace CardDepth.TempleSample.Editor
                 pieces.Add(PlaceRock(root, "Fragment_" + i, small[i % small.Length], rockMat, o.center, Mathf.Max(o.size.x, o.size.y) / 1.8f, Role.Fragment, o.side, true, pieces.Count, depths, FarVisibility));
             }
             // 岩: 柱の外側の足元(深度1から置かれている)と、柱頭の外側の上(深さで増える瓦礫・深度1では見えない)。
-            // キャラクターの後ろ(画面の中央)には置かない。顔と手札の読みを邪魔しないため(2026-10-31 に撮って確かめた)
+            // キャラクターの後ろ(画面の中央)には置かない。顔と手札の読みを邪魔しないため(撮って確かめた)
             string[] debris = { "stylized_rock_06_large_WhiteStone_v001", "stylized_rock_17_large_WhiteStone_v001", "stylized_rock_09_WhiteStone_v001", "stylized_rock_10_WhiteStone_v001", "stylized_rock_11_WhiteStone_v001" };
             int d = 0;
             Vector3 right = root.transform.TransformDirection(Vector3.right);
@@ -179,14 +179,14 @@ namespace CardDepth.TempleSample.Editor
                 Vector3 outside = right * foot.side * (foot.far ? 3.2f : 1.9f);
                 pieces.Add(PlaceRock(root, "Debris_" + name + "_High", debris[d++ % debris.Length], rockMat, head.center + outside * .6f + Vector3.up * (foot.far ? 1.6f : 1.0f), scale * .75f, Role.Debris, foot.side, foot.far, pieces.Count, depths, DebrisVisibility));
 
-                // 地面に置いた岩は、足元が卓より上に見えている遠い柱の周りだけ(近い柱の足元は卓の陰で映らない。10-31 に撮って確かめた)。
+                // 地面に置いた岩は、足元が卓より上に見えている遠い柱の周りだけ(近い柱の足元は卓の陰で映らない。撮って確かめた)。
                 // 外側と内側に1つずつ。見え方は遠い柱と同じ
                 if (!foot.far) continue;
                 pieces.Add(PlaceRock(root, "Rock_" + name + "_GroundOut", debris[d++ % debris.Length], rockMat, foot.center + outside + Vector3.up * .5f, 1.0f, Role.RestingRock, foot.side, true, pieces.Count, depths, FarVisibility));
                 pieces.Add(PlaceRock(root, "Rock_" + name + "_GroundIn", debris[d++ % debris.Length], rockMat, foot.center - outside * .55f + Vector3.up * .4f + root.transform.TransformDirection(Vector3.forward) * 1.5f, .85f, Role.RestingRock, -foot.side, true, pieces.Count, depths, FarVisibility));
             }
 
-            // 画面の左右の端の岩(本人「画面の端が寂しい」10-31)。本番の画角(16:9)で端に映る位置をカメラから割り出す。
+            // 画面の左右の端の岩(画面の端が寂しくならないように)。本番の画角(16:9)で端に映る位置をカメラから割り出す。
             // 遠くの地面に置いた大きな岩(足元が卓より上に見える距離)と、高いところに浮いた岩。どちらも深度1から見える
             var camera = Camera.main;
             if (camera != null && old.TryGetValue("FarLeft_Base", out var farFoot))

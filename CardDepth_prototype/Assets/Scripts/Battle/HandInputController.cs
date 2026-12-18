@@ -17,7 +17,7 @@ using UnityEngine.UIElements;
 ///
 /// <para>
 /// カードが入力を必要とするとき(捨てる / 深度の向き)は、「使う」を押した後に
-/// 選ぶ窓(<see cref="DiscardWindow"/> / <see cref="DepthDirectionWindow"/>)を順に開いて答えを集める(B3・10-16)。
+/// 選ぶ窓(<see cref="DiscardWindow"/> / <see cref="DepthDirectionWindow"/>)を順に開いて答えを集める(B3)。
 /// 「戻る」ならカード選びに戻る。答えを Core に送るのは全部そろった後の1回だけなので、戻っても Core には何も起きない。
 /// </para>
 /// </summary>

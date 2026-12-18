@@ -6,7 +6,7 @@ using UnityEngine;
 /// ステージの表。**どのステージがどの遭遇・どの敵の思考で戦うかを持つだけ。**
 ///
 /// <para>
-/// ステージ = 使うデッキの単位(2026-11-03・本人)。デッキは Core の遭遇(<c>BattleStartRequest.EncounterId</c>)が選ぶので、
+/// ステージ = 使うデッキの単位。デッキは Core の遭遇(<c>BattleStartRequest.EncounterId</c>)が選ぶので、
 /// ここは遭遇の ID を持つ。遭遇を増やす / デッキの中身を変えるのは Core の担当で、ここは並べ方と見せ方だけ。
 /// 名前と説明は見た目の判断なので、コードではなくこのアセットに持たせる(<see cref="EffectEmblems"/> と同じ)。
 /// </para>

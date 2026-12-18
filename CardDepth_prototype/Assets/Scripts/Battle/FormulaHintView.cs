@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// 計算の手がかり(検証中・2026-10-18)。FieldTop と Target の数字を UI の行に出し、
+/// 計算の手がかり(検証中)。FieldTop と Target の数字を UI の行に出し、
 /// 間に「＋ − ×」と、選んでいる手札のカードの数字を並べる。
 ///
 /// <para>

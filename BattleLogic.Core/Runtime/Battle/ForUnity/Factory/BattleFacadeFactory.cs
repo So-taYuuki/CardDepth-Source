@@ -110,7 +110,7 @@ namespace BattleLogic.Core.Battle.ForUnity.Factory
         }
 
         /// <summary>
-        /// debug_001 の深度3版。Web 版のステージ1(易しい入口)用(2026-12-01・本人の「任せる」で Claude)。
+        /// debug_001 の深度3版。Web 版のステージ1(易しい入口)用。
         /// debug_001 との違いは2つだけ: 深度ルールが最大深度3(4の3倍なし)/ デッキの DeBind(4) が DeBind(3)。
         /// </summary>
         private EncounterDefinition CreateDepth3_001(ulong seedValue)

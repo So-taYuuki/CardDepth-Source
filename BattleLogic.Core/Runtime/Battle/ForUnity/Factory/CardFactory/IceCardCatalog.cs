@@ -28,7 +28,7 @@ namespace BattleLogic.Core.Battle.ForUnity.Factory.CardFactory
         public static IEnumerable<CardDefinition> CreateAll() => CreateAll(maxDepth: 4);
 
         /// <summary>
-        /// 最大深度が浅い遭遇用(2026-12-01・Web 版のステージ1・本人の「任せる」で Claude)。
+        /// 最大深度が浅い遭遇用(Web 版のステージ1)。
         /// DeBind は「深度を自分の数字にする」ので、最大深度を超える数字の札は、札は 4 なのに深度は切り詰められて 3 になる
         /// (<c>DepthAscendService</c>)。文面と動きがずれないよう、超える札を最大深度の札に替える。**枚数と並びは変えない。**
         /// </summary>

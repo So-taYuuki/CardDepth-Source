@@ -17,7 +17,7 @@ using BattleLogic.Core.Battle.ForUnity;
 /// 1件に名札・名前・残りの数・中身(<c>DetailText</c>)・単位付きの残り(<c>RemainingText</c>)を入れる。
 /// **どれを見せるかはレイアウト(USS)が決める**:
 /// Demo v001 は要約だけ見せて、中身は押して開く <see cref="ActiveEffectDetailWindow"/> が持つ。
-/// 本番(WindowParts v002・10-15)は各行に中身まで見せて、押す操作は無い(本人の A)。
+/// 本番(WindowParts v002)は各行に中身まで見せて、押す操作は無い。
 /// ⚠ ここで <c>RemainingLifetime</c> に「〜ターン」と付けないこと。
 /// **単位は寿命の型が持っていて View には出ていない**(付けたい場合は RemainingText を使う)。
 /// </para>
@@ -34,7 +34,7 @@ public sealed class ActiveEffectWindow
 	private const int Capacity = 8;
 
 	/// <summary>
-	/// 1件ぶんの器。**作り直さず使い回す**(→ Unity接続メモ §3-9)。
+	/// 1件ぶんの器。**作り直さず使い回す**。
 	/// 押せるので <c>Button</c>。VisualElement + ClickEvent でも同じだが、
 	/// **押せるものは押せる型で表す**方が、無効化(SetEnabled)もただで付いてくる。
 	/// </summary>

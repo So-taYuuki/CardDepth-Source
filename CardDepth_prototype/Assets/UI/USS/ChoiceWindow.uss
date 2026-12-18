@@ -1,5 +1,5 @@
-/* 選ぶ窓(B3・2026-10-16)。捨てるカードの選択 / 深度の向きの選択。BattleHud_Main.uxml の _discardWindow / _depthDirectionWindow に当てる。
- * 本人の素材 WindowParts v004 の CardSelection / DepthDirection。座標は素材の論理サイズ 1280×720 のまま書き、.choice の scale 0.72 で縮める
+/* 選ぶ窓(B3)。捨てるカードの選択 / 深度の向きの選択。BattleHud_Main.uxml の _discardWindow / _depthDirectionWindow に当てる。
+ * 自作の素材 WindowParts v004 の CardSelection / DepthDirection。座標は素材の論理サイズ 1280×720 のまま書き、.choice の scale 0.72 で縮める
  * (パネル上で 922×518。パネルは 1644×925 = 画面 1920×1080 ÷ 1.17)。
  *
  * 外枠・面・帯・カードの枠・ボタン・丸は四角と丸なので USS で描く。形のある部品(選択肢の帯の角を切った形・チェックの印)と、帯の濃淡だけ素材を置く。

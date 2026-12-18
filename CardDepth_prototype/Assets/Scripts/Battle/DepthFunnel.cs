@@ -4,10 +4,10 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// 深度ファネル(デザイン案 _1 p4)。**段数ぶんの板と破線を並べ、いまの段に色と矢印を付ける。**
+/// 深度ファネル。**段数ぶんの板と破線を並べ、いまの段に色と矢印を付ける。**
 ///
 /// <para>
-/// <b>段数は値から作る。</b>4段で決め打ちしない(→ Unity接続メモ §2-7)。
+/// <b>段数は値から作る。</b>4段で決め打ちしない。
 /// 最大深度は Core のデータ(深度ルールの最大 RequiredDepth)で決まるので、
 /// 呼ぶ側は <c>view.DepthReached.Length - 1</c> を渡す。
 /// </para>
@@ -21,10 +21,10 @@ using UnityEngine.UIElements;
 /// **縮小率や間隔を段ごとに変えると破線の端点が合わなくなる。**
 /// </para>
 /// <para>
-/// <b>改良2(A5・2026-10-18)。</b>入れ物に <c>depth-funnel--v004</c> が付いているとき(本番の HUD だけ)は、
+/// <b>改良2(A5)。</b>入れ物に <c>depth-funnel--v004</c> が付いているとき(本番の HUD だけ)は、
 /// 素材 v004 の ui-colors 見本の形にする: 段を状態で塗り分け(通った / いま / まだ)、輪郭を付け、
 /// 右に矢印・段の番号・踏破の印の点を並べる。付いていないとき(Demo v001)は前のまま。
-/// 右側の部品の位置は、本人が選んだ試作(Sessions/画像/2026-10-16_深度ファネル改良の試作.html の改良2)と同じ値。
+/// 右側の部品の位置は、比べて選んだ試作と同じ値。
 /// </para>
 /// </summary>
 public sealed class DepthFunnel
@@ -64,7 +64,7 @@ public sealed class DepthFunnel
 	private readonly List<VisualElement> _playerMarks = new List<VisualElement>();
 	private readonly List<VisualElement> _enemyMarks = new List<VisualElement>();
 
-	// いま並べてある段数。**段数が変わったときだけ作り直す**(→ Unity接続メモ §3-9)。
+	// いま並べてある段数。**段数が変わったときだけ作り直す**。
 	private int _builtCount = -1;
 
 	private DepthFunnel(Button root, float scale)

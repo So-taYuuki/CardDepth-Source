@@ -1,8 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <!-- タイトル・遊び方・ステージ選択(Menu のシーン・2026-11-03 の雛形 / 12-01 に遊び方を足した)。要素の名前 _menu* は MenuController が引く。
+    <!-- タイトル・遊び方・ステージ選択(Menu のシーン)。要素の名前 _menu* は MenuController が引く。
          ステージの札は MenuController が StageCatalog から作って _menuStageList に並べる(ここには書かない)。
          遊び方のページは _menuHowToPages の子を上から1枚ずつ見せる。**ページを足す・減らす・絵を入れるのはここだけで済む**(MenuController は枚数を数えるだけ)。
-         ページの文は下書き(12-01・Claude が 10-18 の画面ガイドの「30秒のルール」から書いた)。本人が直す。 -->
+         ページの文は画面ガイドの「30秒のルール」をもとにしている。 -->
     <Style src="project://database/Assets/UI/USS/Theme.uss?fileID=7433441132597879392&amp;guid=400f5d80386f9aa49bb66c97f0699785&amp;type=3#Theme"/>
     <Style src="project://database/Assets/UI/USS/Menu.uss?fileID=7433441132597879392&amp;guid=43d36df622ca7f24591cad492cbf5696&amp;type=3#Menu"/>
     <ui:VisualElement name="_menuRoot" class="menu">

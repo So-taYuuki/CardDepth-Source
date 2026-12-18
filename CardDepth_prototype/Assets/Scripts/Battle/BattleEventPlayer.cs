@@ -49,7 +49,7 @@ public sealed class BattleEventPlayer : MonoBehaviour
 
         foreach (var battleEvent in events)
         {
-            // 一番上のイベント1つ = 演出1つ。クリックで速めるのはこの間だけ(11-10・本人「アニメーション単位に」)
+            // 一番上のイベント1つ = 演出1つ。クリックで速めるのはこの間だけ(アニメーション単位で速める)
             if (_fastForward != null) { _fastForward.BeginUnit(); }
             yield return PlayOne(view, battleEvent, 0);
             if (_fastForward != null) { _fastForward.EndUnit(); }
@@ -73,11 +73,11 @@ public sealed class BattleEventPlayer : MonoBehaviour
         // 手番の切れ目。ドローなどの子より先に流す
         if (battleEvent is TurnStartedEvent turnStarted)
         {
-            // 自分の手番の始めに、相手の手番の最後のカードの結果(像2枚と計算パネル)を片付ける(11-10・本人「触った感じ見づらい」)。
+            // 自分の手番の始めに、相手の手番の最後のカードの結果(像2枚と計算パネル)を片付ける(残すと見づらい)。
             // 前は「相手が何をしたか読めるように」次に何か押すまで残していた。自分の結果はターン終了で消える(BattleDriver)
             if (turnStarted.Actor == BattleActor.Player && _cardPlay != null) { _cardPlay.ClearResult(); }
 
-            // 誰の手番になったかを告げる(11-10・本人「え？終わったの？ってなる」)
+            // 誰の手番になったかを告げる(告げないと、相手の手番が終わったことが伝わらない)
             if (_turnAnnounce != null) { yield return _turnAnnounce.Play(turnStarted.Actor, turnStarted.Turn); }
         }
 
@@ -130,8 +130,8 @@ public sealed class BattleEventPlayer : MonoBehaviour
 
         if (battleEvent is TurnStartedEvent started && started.Actor == BattleActor.Enemy)
         {
-            // 手番の始めのドロー(子の DrawAppliedEvent)で手札に入ったなら、先に引く動きを見せる(2026-10-30)。
-            // カードの効果で引いたときは流さない(相手の手番が1回あたり約2秒延びるため。本人が選んだ)
+            // 手番の始めのドロー(子の DrawAppliedEvent)で手札に入ったなら、先に引く動きを見せる。
+            // カードの効果で引いたときは流さない(相手の手番が1回あたり約2秒延びるため)
             if (EnemyDrewToHand(started)) { yield return _enemyCharacter.Draw(); }
 
             // 考える間。CPU の答えはこの再生の後に出る(BattleDriver が Present(start) の後に訊く)
@@ -147,7 +147,7 @@ public sealed class BattleEventPlayer : MonoBehaviour
         // 像が飛ぶかどうか(IsPlaying)は CardPlayPresenter と同じ条件で揃える
         else if (battleEvent is CardPlayedEvent played && played.Actor == BattleActor.Enemy && played.IsPlaying)
         {
-            // 前のカードの結果を先に片付ける。合流点はキャラクターの胸の前にあり、残すと押す動きが隠れる(2026-10-06)
+            // 前のカードの結果を先に片付ける。合流点はキャラクターの胸の前にあり、残すと押す動きが隠れる
             if (_cardPlay != null) { _cardPlay.ClearResult(); }
             yield return _enemyCharacter.PlayCard();
             _enemyLaunch = _enemyCharacter.LastLaunch;
@@ -194,7 +194,7 @@ public sealed class BattleEventPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// 同じ手番の2手目以降、相手の答えを訊く前の合図(2026-11-12。BattleDriver が WebGL でだけ、計算の直前に呼ぶ)。
+    /// 同じ手番の2手目以降、相手の答えを訊く前の合図(BattleDriver が WebGL でだけ、計算の直前に呼ぶ)。
     /// 1手目は手番の始め(TurnStartedEvent)で考える動きを流している。手番の切れ目を知っているのは BattleDriver なので、
     /// ここは相手キャラクターへ取り次ぐだけ(ClearCardResult と同じ形)。
     /// </summary>
@@ -276,7 +276,7 @@ public sealed class BattleEventPlayer : MonoBehaviour
             case BattleFinishedEvent e:
                 return $"[Finished] {e.ResultStatus}";
 
-            // 深度ルールの器(税・腐食など。ルールごとに1つ)。11-03 まで「未対応」と出ていた。
+            // 深度ルールの器(税・腐食など。ルールごとに1つ)。
             // この型だけ名前空間に Runtime が入っている(Core 側)ので、using を足さずに完全名で書く
             case BattleLogic.Core.Runtime.Battle.ForUnity.Event.DepthEffectPlayedEvent e:
                 return $"[DepthEffect] {e.Owner} {e.RuleName}";

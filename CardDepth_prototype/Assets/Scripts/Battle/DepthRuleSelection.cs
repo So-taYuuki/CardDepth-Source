@@ -15,7 +15,7 @@ using UnityEngine.UIElements;
 /// 他の窓と同じく押下のフレームで判定しないと、「外を押したら閉じる」と順番が食い違う。
 /// </para>
 /// <para>
-/// 窓は継続効果の窓と**同じ右の置き場**に出る(2026-10-21・F2)。カード効果の窓と並べて見比べられるように、
+/// 窓は継続効果の窓と**同じ右の置き場**に出る。カード効果の窓と並べて見比べられるように、
 /// **外を押しても閉じない。**閉じるのはファネルをもう一度押したときと、継続効果の窓が開いたとき(<see cref="SideWindowSlot"/>)。
 /// ファネルと窓の中の押下は <see cref="WindowClickGuard"/> に名乗り、カード効果の窓がそこで閉じないようにする。
 /// </para>
@@ -76,7 +76,7 @@ public sealed class DepthRuleSelection : MonoBehaviour
 		}
 
 		_panel = panel;
-		// 外を押しても閉じないので、窓の中に × を置く(10-21・F2)。無いレイアウト(Demo)ではファネルだけで開け閉めする
+		// 外を押しても閉じないので、窓の中に × を置く。無いレイアウト(Demo)ではファネルだけで開け閉めする
 		var close = root.Q<Button>("_depthRuleClose");
 		if (close != null) { close.clicked += Close; }
 		Close();    // uxml の初期値に依存しないよう、閉じた状態から始める

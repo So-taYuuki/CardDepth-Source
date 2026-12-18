@@ -14,7 +14,7 @@ namespace BattleLogic_sandbox.Bench
     /// <summary>
     /// **1ターンの中で打てる手順が全部で何通りあるか**を数える。
     ///
-    /// 動機(2026-10-16): CPU はターン内(カード最大3枚 + スキル)を貪欲に埋めている
+    /// 動機: CPU はターン内(カード最大3枚 + スキル)を貪欲に埋めている
     /// (<c>SearchCpuActionSelector.PlayOutTurn</c>)。ターン内の組み合わせを全部読む価値が
     /// あるかを決める前に、**全部読むと何通りになるか**を今のルールで測る。
     /// 1回の判断あたりの分岐(<see cref="AiFeasibilityBench"/>)は旧ルールの値しか無い。

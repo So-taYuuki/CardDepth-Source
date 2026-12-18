@@ -1,13 +1,13 @@
-/* HUD の部品(素材 CardDepth_TealUI_v002・2026-10-20)。ターン終了の印章 / スキル(S)/ i(どれも紫寄り・下の :root。印章は 11-02 まで青緑)。
+/* HUD の部品(素材 CardDepth_TealUI_v002)。ターン終了の印章 / スキル(S)/ i(どれも紫寄り・下の :root)。
  * 素材は白の PNG(Art/UI/TealUI_v002/)で、色は -unity-background-image-tint-color で当てる。印章の色は素材の Palette.json。
  * 位置と大きさは manifest の percent(部品ごとの外接の箱)。親の大きさは UXML が決める(押せる箱 = 親)。
- * Turn の丸はまだ前のまま(本人・手番の色をどう見せるか未決)。
+ * Turn の丸はまだ前のまま(手番の色をどう見せるか未決)。
  * ⚠ 色は sRGB の見本の値。このプロジェクトは Linear なので、半透明の層(Ramp・影)は見本より明るく混ざる */
 
 :root {
     /* ターン終了 */
-    /* 11-02: 青緑と紙色をやめ、下のスキル(S)と同じ紫に揃えた(本人「ターン終了の色味を他のものと合わせたい」。
-     * 10-20 の「ターン終了だけ色で区別する」を覆した)。区別は大きさと形(印章)に任せる。
+    /* 青緑と紙色をやめ、下のスキル(S)と同じ紫に揃えた(以前は「ターン終了だけ色で区別する」形だった)。
+     *区別は大きさと形(印章)に任せる。
      * 元の値(青緑): frame #C4DBCD / #72A897 / #315E54・face #D9D5CA・label #2B4037 */
     --seal-frame-base: #CEC6DE;      /* = --teal-skill-rim-base */
     --seal-frame-mid: #9F84BF;       /* = --teal-skill-rim-mid */
@@ -17,14 +17,14 @@
     --seal-shadow: #0B0A10;
     --seal-face: #433A66;            /* = --teal-skill-face */
     --seal-face-hover: #574C80;      /* = --teal-skill-face-hover */
-    --seal-face-outline: #B5A6D6;    /* = --teal-skill-contour (11-03 案B・前 #A78FC4) */
+    --seal-face-outline: #B5A6D6;    /* = --teal-skill-contour */
     --seal-corner: #CEC6DE;
     --seal-ring-lines: #8E86A0;      /* 濃い面の上で目立ちすぎない線(i の縁 --teal-info-rim-mid) */
     --seal-ring-formula: #7D7594;
     --seal-label: #EFEADC;           /* = --teal-skill-text(濃い面の上の文字) */
-    --seal-play-off: #2A2538;        /* = --teal-info-face(消えている枠は面より沈める) (11-03 案B・前 #2B2733) */
-    --seal-play-on: #EFEADC;         /* 残りのカードの枠を点けた色。濃い面の上なので明るく(前は外枠の濃い青緑・本人) */
-    --seal-play-outline: #B5A6D6;      /* (11-03 案B・前 #A78FC4) */
+    --seal-play-off: #2A2538;        /* = --teal-info-face(消えている枠は面より沈める) */
+    --seal-play-on: #EFEADC;         /* 残りのカードの枠を点けた色。濃い面の上なので明るく(前は外枠の濃い青緑) */
+    --seal-play-outline: #B5A6D6;
     /* 押せないとき(相手の手番など)。スキル(S)の押せないときと同じ灰 */
     --seal-off-frame-base: #C9CBCA;
     --seal-off-frame-mid: #9DA19F;
@@ -33,7 +33,7 @@
     --seal-off-line: #9DA19F;
     --seal-off-label: #C9CBCA;       /* = --teal-skill-off-text */
 
-    /* スキル(S)と i は青緑ではなく、窓・計算の箱と同じ紫寄りの色(本人・10-20「ターン終了だけ色で区別する」)。
+    /* スキル(S)と i は青緑ではなく、窓・計算の箱と同じ紫寄りの色。
      * 素材の部品はそのまま、色だけ Theme.uss の --color-window-* / --color-calc-* / --color-choice-* から取った。
      * クラス名の teal- は素材の名前(TealUI v002)で、色の名前ではない */
 
@@ -45,19 +45,19 @@
     --teal-skill-edge-dark: #1A1820;    /* 窓の濃い面の影 --color-window-ink-deep */
     --teal-skill-face: #433A66;
     --teal-skill-face-hover: #574C80;
-    --teal-skill-contour: #B5A6D6;      /* 計算の箱の内側の縁 --color-calc-rim-inner (11-03 案B・前 #A78FC4) */
+    --teal-skill-contour: #B5A6D6;      /* 計算の箱の内側の縁 --color-calc-rim-inner */
     --teal-skill-text: #EFEADC;         /* 濃い面の上の文字 --color-window-text-on-ink */
     --teal-skill-off-face: #6E7371;
     --teal-skill-off-text: #C9CBCA;
 
     /* i。窓の外枠と濃い面に寄せた落ち着いた紫 */
-    --teal-info-rim-base: #CEC6DE;      /* (11-03 案B・前 #CBC7D2) */
+    --teal-info-rim-base: #CEC6DE;
     --teal-info-rim-mid: #8E86A0;
-    --teal-info-rim-dark: #4C4371;     /* --color-window-ink-light (11-03 案B・前 #4A4560) */
+    --teal-info-rim-dark: #4C4371;     /* --color-window-ink-light */
     --teal-info-edge-light: #E9E6EE;
     --teal-info-edge-dark: #1A1820;
-    --teal-info-face: #2A2538;         /* --color-window-ink (11-03 案B・前 #2B2733) */
-    --teal-info-face-hover: #3A3350;      /* (11-03 案B・前 #3B3547) */
+    --teal-info-face: #2A2538;         /* --color-window-ink */
+    --teal-info-face-hover: #3A3350;
     --teal-info-contour: #8E86A0;
     --teal-info-text: #EFEADC;
 }

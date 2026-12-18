@@ -15,7 +15,7 @@ public sealed class CardObject : MonoBehaviour
     [SerializeField] private TextMeshPro _number;
     [SerializeField] private TextMeshPro _name;
     [SerializeField] private Color[] _numberColors = new Color[6];
-    // 数字ごとの飾り(2026-10-21・Face_v007。刃の本数 = 数字)。空の要素は材質の _OverlayTexture のまま
+    // 数字ごとの飾り(Face_v007。刃の本数 = 数字)。空の要素は材質の _OverlayTexture のまま
     [SerializeField] private Texture2D[] _numberOverlays = new Texture2D[6];
     private MaterialPropertyBlock _brock;
 

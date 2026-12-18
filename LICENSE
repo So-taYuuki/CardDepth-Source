@@ -1,0 +1,22 @@
+Copyright (c) 2026 Souta Yuuki. All rights reserved.
+
+このリポジトリは、作品を見ていただくため(採用選考・ポートフォリオとしての閲覧)に公開しています。
+
+- できること: ソースコードを読むこと。手元に取得し、ビルド・実行して確かめること。
+- しないでください: 上の目的を超える複製・改変・再配布、ほかの作品やサービスへの流用。
+  必要な場合は、作者にご連絡ください。
+
+ゲームで使っているサードパーティの素材・ライブラリ(3D 素材・テクスチャ・フォント・
+DOTween・lilToon など)は、このリポジトリには含めていません。それぞれのライセンスに従います。
+クレジットは README と、Windows 版に同梱の Credits_CardDepth_YuukiSouta.txt にあります。
+
+------------------------------------------------------------------------
+
+This repository is published for viewing purposes only (e.g. portfolio and recruitment review).
+
+- You may: read the source code, and clone, build and run it locally to evaluate it.
+- You may not: copy, modify, redistribute, or reuse it in other works or services
+  beyond that purpose without the author's permission.
+
+Third-party assets and libraries used by the game (3D assets, textures, fonts,
+DOTween, lilToon, etc.) are not included in this repository and remain under their own licenses.

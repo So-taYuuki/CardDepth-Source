@@ -51,7 +51,7 @@
     margin-left: 8px;
 }
 
-/* 名札・名前・残りの1行(10-15 に器の中を「1行 + 中身」に分けた)。 */
+/* 名札・名前・残りの1行(器の中は「1行 + 中身」に分ける)。 */
 .aeff__head {
     flex-direction: row;
     align-items: center;

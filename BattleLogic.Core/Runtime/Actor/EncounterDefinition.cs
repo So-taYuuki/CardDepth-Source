@@ -17,7 +17,7 @@ namespace BattleLogic.Core.Actor
     /// <summary>
     /// エンカウント1種類ぶんの**不変**な定義。
     ///
-    /// 2026-08-24: BattleContext(乱数) をここから外した。
+    /// BattleContext(乱数) はここに置かない。
     /// 乱数は局面の一部なので BattleState が持つ。ここに置いたままだと、
     /// 複製した局面からも encounterDefinition 経由で本番の乱数に手が届いてしまい、
     /// 「複製したのに本番の山札の並びが変わる」という壊れ方をする。

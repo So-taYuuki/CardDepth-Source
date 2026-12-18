@@ -14,8 +14,8 @@ using BattleLogic.Core.Battle.ForUnity;
 /// カメラは開いている間だけ回す(閉じている間は描かない)。
 /// </para>
 /// <para>
-/// 試作(CardEffectWindowSkin・2026-10-12)は窓のラベルの文字から数字と名前を読んでいた。
-/// 本番へ移すときに <see cref="CardView"/> から受け取る形に直した(2026-10-13)。
+/// 試作(CardEffectWindowSkin)は窓のラベルの文字から数字と名前を読んでいた。
+/// 本番へ移すときに <see cref="CardView"/> から受け取る形に直した。
 /// </para>
 /// </summary>
 public sealed class CardPreview : MonoBehaviour

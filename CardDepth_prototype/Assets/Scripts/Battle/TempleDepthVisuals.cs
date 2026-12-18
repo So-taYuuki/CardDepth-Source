@@ -28,7 +28,7 @@ using UnityEngine;
         [SerializeField] private Color _tint = new Color(0.15f, 0.09f, 0.48f, 1);
         [SerializeField] private Piece[] _pieces = Array.Empty<Piece>();
 
-        // ぷかぷか(2026-11-02・本人「柱と岩もぷかぷか浮いている感じに」)。下の漂い(周期 20 秒ほど・幅は drift)は
+        // ぷかぷか(柱と岩も浮いている感じに)。下の漂い(周期 20 秒ほど・幅は drift)は
         // ゆっくりすぎて止まって見えたので、それとは別に数秒の上下を重ねる。幅は drift の倍数なので、手前ほど大きく揺れる
         // (drift は手前 0.05 / 奥 0.035。組み立てツールが決める)。深度の石・クレスト(Bobbing)より遅く大きくして、重さを出す。
         // **同じ柱の部品(土台・胴・柱頭)は一緒に揺らす。**深度1では組み上がっているので、別々に揺らすと継ぎ目が食い込む。
@@ -72,7 +72,7 @@ using UnityEngine;
             foreach (Piece piece in _pieces)
             {
                 // 姿勢は深度の数だけ([0] = 深度1)。殻の _Depth(0..1)を姿勢の並びに割り当てる。
-                // 以前は 4 つ固定だった(深度6版に合わせて 2026-10-31 に数を問わない形にした)
+                // 以前は 4 つ固定だった(深度6版に合わせて数を問わない形にした)
                 if (piece == null || piece.target == null || piece.poses == null || piece.poses.Length < 2) continue;
                 int last = piece.poses.Length - 1;
                 float stage = VisualDepth * last;

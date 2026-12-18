@@ -1,11 +1,11 @@
-/* 場の効果(継続効果)の窓(WindowParts v002 の共通部品・2026-10-15)。BattleHud_Main.uxml の _activeEffectPanel に当てる。
+/* 場の効果(継続効果)の窓(WindowParts v002 の共通部品)。BattleHud_Main.uxml の _activeEffectPanel に当てる。
  *
- * 置き場・外枠・紙・見出しの帯は WindowParts.uss の .wp-*(閉じ方の文は 11-01 に外した・本人)。
+ * 置き場・外枠・紙・見出しの帯は WindowParts.uss の .wp-*(閉じ方の文は外した)。
  * 1件の器(.aeff__*)は ActiveEffectWindow.cs が作り、Demo v001 と共有している。
  * Demo 用の見た目は ActiveEffect.uss。ここでは .aew__list の中に限って上書きし、Demo には効かせない。
  *
  * 行は素材の「深度の効果」の行(DepthRow_Normal: 675×168・上・左 5 が明るく、右・下 4 が暗い浮き出し)を借りた。
- * 素材にこの窓は無いので、並べ方は本人の A(各行に中身まで出す・10-15)から決めた。
+ * 素材にこの窓は無いので、並べ方は「各行に中身まで出す」形にした。
  * 座標は素材の論理サイズ 840×1480 のまま書く(.wp-body が 0.46 に縮める)。 */
 
 /* 一覧。見出しの帯(下端 135)の下から、前に閉じ方の文があった位置(1362)の手前まで */

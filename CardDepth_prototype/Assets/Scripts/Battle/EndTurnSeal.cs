@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// ターン終了の印章(素材 TealUI v002・2026-10-20)の動き。**輪を回すことと、残りのカードの枠を点けることだけ**を持つ。
+/// ターン終了の印章(素材 TealUI v002)の動き。**輪を回すことと、残りのカードの枠を点けることだけ**を持つ。
 ///
 /// <para>
 /// 押したときの処理は今まで通り <see cref="HandInputController"/>(<c>_endTurnButton.clicked</c>)。

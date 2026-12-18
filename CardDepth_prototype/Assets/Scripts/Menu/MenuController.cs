@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 /// 戦闘のことは知らない: 選んだ行を <see cref="SceneFlow.StartStage"/> に渡すまで。
 /// </para>
 /// <para>
-/// 2026-12-01(本人: 遊び方 + 勝ち抜き): 遊び方のページは uxml の <c>_menuHowToPages</c> の子を1枚ずつ見せる(中身は uxml に書く = 見た目の側)。
+/// 遊び方 + 勝ち抜き: 遊び方のページは uxml の <c>_menuHowToPages</c> の子を1枚ずつ見せる(中身は uxml に書く = 見た目の側)。
 /// 初めて「はじめる」を押したときだけ、遊び方を挟んでからステージ選択へ行く(見たかどうかは <see cref="StageProgress"/>)。
 /// まだ開いていないステージは鍵付きで押せない(開いているかの判断は <see cref="StageProgress.IsOpen"/>)。
 /// </para>

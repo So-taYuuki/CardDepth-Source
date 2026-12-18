@@ -9,9 +9,9 @@ namespace BattleLogic.Core.CPU
     /// **効果テキストの IR(EffectFact)= 自分の手札から読める情報**に限る。
     /// 情報ポリシー上ここに入ってよいのは「プレイヤーが画面から見てよい」ものだけ。
     ///
-    /// ⚠ このファイルは 2026-09-02 まで `DeepKnowledge.cs` だった。
+    /// ⚠ このファイルは以前 `DeepKnowledge.cs` だった。
     /// `DeepKnowledge` / `ActiveEffectView` / `IDeepStateReader` / `CardInstanceIdBox` は
-    /// **BattleView に載っていない材料を読む仮設**で、その仕事が 2026-08-23 に
+    /// **BattleView に載っていない材料を読む仮設**で、その仕事が
     /// BattleView 拡張と IR へ移ったあと誰も使っていなかったので撤去した。
     /// 残ったのはこの型だけ。
     /// </summary>

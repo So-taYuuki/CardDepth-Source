@@ -2,12 +2,11 @@
  *
  * いまの値はコンセプトアートと素材からの実測で、
  * ミント / 深緑 は PowerPoint テンプレート由来のものが残っている(置き換え予定)。
- * → CardDepth_Note/10_Reference/UI素材の書き出し方針.md
  *
  * 素材は白で書き出し、色は -unity-background-image-tint-color で当てる。
  * 素材に色を焼くと、変更点が画像側へ散る。
  *
- * 2026-11-03 に本人が案 B「紫の石」を選んだ(比較画 → CardDepth_Note/10_Reference/配色の棚卸し.md)。
+ * 配色は「紫の石」の案(いくつかの案を画で比べて選んだ)。
  * 暗い面は紫の1系統・自分 / 相手は UI と 3D で1組・朱は1つ・金は2段に揃えた。
  * 3D 側(クレスト・深度の石)の同じ色はシーンの FloatingInfo_Proto の欄が持つ。ここを変えたらそちらも揃える。
  * ⚠ 印章・S・i の色はまだ TealHud.uss が持っている(ここに移すかは未決)
@@ -26,94 +25,94 @@
 
     /* ゲージ */
     --color-gauge-empty: rgb(38, 38, 38);       /* #262626 */
-    --color-hp-fill: rgb(232, 85, 59);              /* #E8553B(11-03 案B・前 #FF3300) */
+    --color-hp-fill: rgb(232, 85, 59);              /* #E8553B */
 
     /* 深度ファネル。デザイン案 _1 p4 の画素から取った値(pdftoppm で描画して多い色を数えた) */
     --color-depth-panel: rgb(131, 203, 235);    /* 水色 #83CBEB */
     --color-depth-current: rgb(160, 43, 147);   /* 紫 #A02B93  いまの段 */
     --color-depth-connector: rgb(48, 94, 115);  /* 破線 #305E73 */
 
-    /* 深度ファネル(A5・改良2・本番だけ)。素材 CardDepth_6depth_v004 の ui-colors 見本の色(本人が意味を確認・2026-10-18)。
+    /* 深度ファネル(A5・改良2・本番だけ)。素材 CardDepth_6depth_v004 の ui-colors 見本の色。
      * 踏破の印の点は手番の色と同じ値を直に書いている(手番の色が仮なので、決まったら片方だけ変えられるように) */
     --color-depth-v004-passed: rgb(194, 241, 200);  /* ミント #C2F1C8  通った段 */
     --color-depth-v004-current: rgb(255, 255, 255); /* 白 #FFFFFF  いまの段 */
-    --color-depth-v004-deeper: rgb(100, 100, 106);  /* 濃いグレー #64646A  まだの段(10-21・本人「白と薄いグレーは分かりにくい」。前は #CDCDCD) */
+    --color-depth-v004-deeper: rgb(100, 100, 106);  /* 濃いグレー #64646A  まだの段(白と薄いグレーは見分けにくかった。前は #CDCDCD) */
     --color-depth-v004-line: rgb(4, 36, 51);        /* 濃紺 #042433  板と矢印の輪郭 */
-    --color-depth-v004-mark-player: rgb(75, 95, 214); /* 藍 #4B5FD6  自分の印(11-03 案B・前 #2E3B8F) */
-    --color-depth-v004-mark-enemy: rgb(208, 56, 110); /* 紫寄りの赤 #D0386E  相手の印(11-03 案B・前 #B5245E) */
+    --color-depth-v004-mark-player: rgb(75, 95, 214); /* 藍 #4B5FD6  自分の印 */
+    --color-depth-v004-mark-enemy: rgb(208, 56, 110); /* 紫寄りの赤 #D0386E  相手の印 */
 
-    /* 手番の色(Turn の丸)。本人のイメージ「自分 = 藍 / 相手 = 紫寄りの赤」から置いた(2026-10-13)。
-     * 11-03 に 3D のクレストと同じ値にした(案B)。相手の色は --color-depth-current(紫)と並ぶので、赤側に寄せてある */
-    --color-turn-player: rgb(75, 95, 214);          /* 藍 #4B5FD6(11-03 案B・前 #2E3B8F) */
-    --color-turn-enemy: rgb(208, 56, 110);          /* 紫寄りの赤 #D0386E(11-03 案B・前 #B5245E) */
+    /* 手番の色(Turn の丸)。「自分 = 藍 / 相手 = 紫寄りの赤」で置いた。
+     * 3D のクレストと同じ値。相手の色は --color-depth-current(紫)と並ぶので、赤側に寄せてある */
+    --color-turn-player: rgb(75, 95, 214);          /* 藍 #4B5FD6 */
+    --color-turn-enemy: rgb(208, 56, 110);          /* 紫寄りの赤 #D0386E */
 
-    /* 丸ボタン(「i」「S」)。**仮の値**: 自分が押すものなので自分の手番の藍に揃えた(2026-10-13)。
-     * 11-03 の時点で .round-button を使う UXML / C# は無い(i と S は TealHud.uss の色)。案B でも値は変えていない */
+    /* 丸ボタン(「i」「S」)。**仮の値**: 自分が押すものなので自分の手番の藍に揃えた。
+     * .round-button を使う UXML / C# は今は無い(i と S は TealHud.uss の色) */
     --color-round-button: rgb(46, 59, 143);         /* 藍 #2E3B8F */
     --color-round-button-hover: rgb(68, 82, 176);   /* 明るい藍 #4452B0 */
     --color-round-button-active: rgb(31, 40, 99);   /* 暗い藍 #1F2863 */
 
-    /* 窓(カード効果 / 捨てるカード / 深度の向き / 深度の効果)。本人の Figma 素材 WindowParts v002 の manifest の値(2026-10-15)。
+    /* 窓(カード効果 / 捨てるカード / 深度の向き / 深度の効果)。自作の Figma 素材 WindowParts v002 の manifest の値。
      * 縁の段差は素材では 25% の半透明だったので、紙の色に重ねた結果の不透明色にしてある(-bevel-light / -bevel-shade) */
-    --color-window-frame: rgb(138, 127, 176);       /* 外枠・内側の線 #8A7FB0(11-03 案B・前 #6E6878) */
+    --color-window-frame: rgb(138, 127, 176);       /* 外枠・内側の線 #8A7FB0 */
     --color-window-paper: rgb(217, 213, 202);       /* 紙 #D9D5CA */
     --color-window-paper-light: rgb(222, 218, 208); /* 紙の上・左の段差 #ECE9E1 25% を重ねた色 */
     --color-window-paper-shade: rgb(205, 201, 196); /* 紙の右・下の段差 #A9A4B0 25% を重ねた色 */
-    --color-window-ink: rgb(42, 37, 56);            /* 濃い面・名前の帯・決定 #2A2538(11-03 案B・前 #2B2733) */
-    --color-window-ink-deep: rgb(30, 26, 41);       /* 濃い面の上・左の影 #1E1A29(11-03 案B・前 #1A1820) */
-    --color-window-ink-light: rgb(58, 51, 80);      /* 濃い面の右・下 #3A3350(11-03 案B・前 #4A4560) */
+    --color-window-ink: rgb(42, 37, 56);            /* 濃い面・名前の帯・決定 #2A2538 */
+    --color-window-ink-deep: rgb(30, 26, 41);       /* 濃い面の上・左の影 #1E1A29 */
+    --color-window-ink-light: rgb(58, 51, 80);      /* 濃い面の右・下 #3A3350 */
     --color-window-bed: rgb(207, 202, 192);         /* 本文の下地 #CFCAC0 */
     --color-window-bed-shade: rgb(179, 174, 162);   /* 本文の下地の上・左の影 #B3AEA2 */
     --color-window-bed-light: rgb(236, 233, 225);   /* 本文の下地の右・下 #ECE9E1 */
-    --color-window-accent: rgb(159, 132, 191);      /* 選択・チェックの縁 #9F84BF(11-03 案B・前 #6C5EAA) */
+    --color-window-accent: rgb(159, 132, 191);      /* 選択・チェックの縁 #9F84BF */
     --color-window-tag: rgb(76, 67, 113);           /* チップ(有効) #4C4371 */
     --color-window-text: rgb(42, 38, 48);           /* 紙の上の文字 */
     --color-window-text-sub: rgb(110, 104, 120);    /* 紙の上の小さい文字 */
     --color-window-line: rgb(0, 0, 0);              /* 帯・チップの細い線(素材の stroke: black) */
 
-    /* WindowParts v004 で増えた色(manifest の tint・2026-10-16)。深度の効果の窓から使い始めた */
-    --color-window-row: rgb(58, 51, 80);            /* 範囲内の段の面 #3A3350(11-03 案B・前 #494157) */
-    --color-window-ramp: rgb(58, 51, 80);           /* 見出しの帯の濃淡(左が透明 → 右がこの色) #3A3350(11-03 案B・前 #504560) */
+    /* WindowParts v004 で増えた色(manifest の tint)。深度の効果の窓から使い始めた */
+    --color-window-row: rgb(58, 51, 80);            /* 範囲内の段の面 #3A3350 */
+    --color-window-ramp: rgb(58, 51, 80);           /* 見出しの帯の濃淡(左が透明 → 右がこの色) #3A3350 */
     --color-window-text-on-ink: rgb(239, 234, 220); /* 濃い面の上の文字・範囲外の段の線 #EFEADC */
     --color-window-fineline: rgb(69, 60, 80);       /* 本文の欄の細い横線(素材の不透明度 4%)#453C50 */
 
-    /* 選ぶ窓(捨てるカード / 深度の向き・WindowParts v004 の CardSelection / DepthDirection・2026-10-16)。
+    /* 選ぶ窓(捨てるカード / 深度の向き・WindowParts v004 の CardSelection / DepthDirection)。
      * 素材の面と区切り線は半透明だが、Linear 色空間では明るく混ざるので、外枠に重ねた結果を sRGB で計算した不透明色にしてある */
-    --color-choice-surface: rgb(58, 51, 80);        /* 面 #3A3350(11-03 案B で直に置いた。前は面 #423651 の 90% を外枠 #6E6878 に重ねた #463B55) */
+    --color-choice-surface: rgb(58, 51, 80);        /* 面 #3A3350 */
     --color-choice-head: rgb(159, 132, 191);        /* 見出しの帯 #9F84BF */
-    --color-choice-head-ramp: rgb(42, 37, 56);      /* 見出しの帯の濃淡(左が透明 → 右がこの色)#2A2538(11-03 案B・前 #4A3E59) */
+    --color-choice-head-ramp: rgb(42, 37, 56);      /* 見出しの帯の濃淡(左が透明 → 右がこの色)#2A2538 */
     --color-choice-light: rgb(201, 197, 255);       /* 選択肢の面・選んだカードの枠 #C9C5FF */
     --color-choice-separator: rgb(100, 91, 124);    /* 下の区切り線 #C9C5FF の 23% を面に重ねた色 */
 
-    /* 朱は1つ(11-03 案B)。HP の塗り・ダメージの数・計算の札が同じ値。前は #FF3300 / #EB4E32 / #D77A68 の3つ */
-    --color-damage: rgb(232, 85, 59);               /* #E8553B(11-03 案B・前 #EB4E32) */
+    /* 朱は1つ。HP の塗り・ダメージの数・計算の札が同じ値。前は #FF3300 / #EB4E32 / #D77A68 の3つ */
+    --color-damage: rgb(232, 85, 59);               /* #E8553B */
 
     /* 計算パネル(CardDepth_CalculatingPanel_v002 の manifest の配色) */
-    --color-calc-base: rgb(30, 26, 41);             /* #1E1A29(11-03 案B・前 #151E32) */
-    --color-calc-rim-outer: rgb(138, 127, 176);     /* #8A7FB0(11-03 案B・前 #746285) */
-    --color-calc-rim-inner: rgb(181, 166, 214);     /* #B5A6D6(11-03 案B・前 #A78FC4) */
-    --color-calc-accent: rgb(232, 85, 59);          /* #E8553B(11-03 案B・前 #D77A68) */
+    --color-calc-base: rgb(30, 26, 41);             /* #1E1A29 */
+    --color-calc-rim-outer: rgb(138, 127, 176);     /* #8A7FB0 */
+    --color-calc-rim-inner: rgb(181, 166, 214);     /* #B5A6D6 */
+    --color-calc-accent: rgb(232, 85, 59);          /* #E8553B */
 
-    /* 浮き出た板(11-02・本人「枠を足して立体感」→「FieldTop・Target の箱も継続効果のパネルみたいに」)。
+    /* 浮き出た板(説明の板と FieldTop・Target の箱で共通)。
      * 説明の板(FloatingInfo.uss)と、計算の手がかりの箱(FormulaHint.uss)が同じ値を使う。
-     * 地は不透明、縁は上・左を明るく・右・下を暗く、内側に金の細い線。右下の影は説明の板だけ(箱には付けない・本人) */
-    --color-raised-face: rgb(42, 37, 56);           /* 地 #2A2538(11-03 案B・前 #1E212E) */
-    --color-raised-edge-light: rgb(138, 127, 176);  /* 上・左の縁 #8A7FB0(11-03 案B・前 #706A8C) */
-    --color-raised-edge-dark: rgb(17, 15, 24);      /* 右・下の縁 #110F18(11-03 案B・前 #0C0C14) */
+     * 地は不透明、縁は上・左を明るく・右・下を暗く、内側に金の細い線。右下の影は説明の板だけ(箱には付けない) */
+    --color-raised-face: rgb(42, 37, 56);           /* 地 #2A2538 */
+    --color-raised-edge-light: rgb(138, 127, 176);  /* 上・左の縁 #8A7FB0 */
+    --color-raised-edge-dark: rgb(17, 15, 24);      /* 右・下の縁 #110F18 */
     --color-raised-shadow: rgba(4, 3, 10, 0.55);    /* 右下の影 */
-    --color-raised-line: rgba(235, 199, 101, 0.35); /* 内側の線(--color-gold を 35%)(11-03 案B・前 #EFC851) */
+    --color-raised-line: rgba(235, 199, 101, 0.35); /* 内側の線(--color-gold を 35%) */
 
-    /* 金は2段(11-03 案B)。明るい = 説明の見出し・内側の線 / 濃い = 押せる演算の丸(乗せると明るい方)。
+    /* 金は2段。明るい = 説明の見出し・内側の線 / 濃い = 押せる演算の丸(乗せると明るい方)。
      * 前は5つの部品で5通り(#EFC851 / #B08834 / #DEBA68 / 石の光 #FFD173 / ダイヤル #F5E6BD)。
      * 深度の石の光はシーンの DepthStones の欄で同じ値にしてある。ダイヤルの数字はまだ前の値 */
     --color-gold: rgb(235, 199, 101);       /* #EBC765 */
     --color-gold-deep: rgb(185, 150, 63);   /* #B9963F */
 
-    /* 決着の画面(BattleResultScreen.uss)。11-04 に案B の紫と金に揃えた(本人)。
-     * 前(10-18 の仮)は本人の参考画像に寄せた紺の面・水色 #00E5FF の縁と光彩・黄緑 #D6E04A のボタンの縁。
+    /* 決着の画面(BattleResultScreen.uss)。紫と金に揃えた。
+     * 前(仮)は参考画像に寄せた紺の面・水色 #00E5FF の縁と光彩・黄緑 #D6E04A のボタンの縁。
      * ⚠ WIN / LOSE の画像の光彩は水色のまま PNG に焼いてある(素材の filter)。ここを変えても画像の光は変わらない。
      * 後ろの暗幕は BattleHud_Main / _Test.uxml の _battleResult の inline(黒 0.5 → #110F18 の 0.85)。
-     * Linear で混ざるので数字ほど暗くならない(0.75 で手札・HP バーが約 25%・0.85 で約 40% 暗くなった・11-04 の撮影で測った) */
+     * Linear で混ざるので数字ほど暗くならない(0.75 で手札・HP バーが約 25%・0.85 で約 40% 暗くなった・撮影で測った) */
     --color-result-band: rgba(30, 26, 41, 0.93);         /* #1E1A29 = --color-window-ink-deep(前 rgba(6, 8, 18)) */
     --color-result-band-edge: rgba(159, 132, 191, 0.6);  /* #9F84BF = --color-window-accent(前 水色 45%) */
     --color-result-glow: rgb(159, 132, 191);             /* 画像の無い結果(引き分け・ターン切れ)の文字の光。前 水色 */

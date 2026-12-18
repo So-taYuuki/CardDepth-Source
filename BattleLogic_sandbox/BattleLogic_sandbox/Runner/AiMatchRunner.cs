@@ -79,7 +79,7 @@ namespace BattleLogic_sandbox.Runner
         }
 
         /// <summary>
-        /// 確定した手を、決めたときの View と一緒に受け取る口(2026-11-04)。
+        /// 確定した手を、決めたときの View と一緒に受け取る口。
         /// イベントには「何を捨てたか・深度をどちらに動かしたか」の答えが出ないので、
         /// 手で打ち直す手順書(Bench/MatchShapeBench)はここから取る。差し替えは Observe と同じ。
         /// </summary>

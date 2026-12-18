@@ -8,7 +8,7 @@ using UnityEngine;
 /// DepthEnvironment の側に深度ごとの配列で持たせている。
 /// </para>
 /// <para>
-/// 方向(2026-06-09 のノート): 深いほど暗く・赤く・歪む。言葉なしで危険度を伝える。
+/// 方向: 深いほど暗く・赤く・歪む。言葉なしで危険度を伝える。
 /// </para>
 /// </summary>
 [CreateAssetMenu(fileName = "DepthEnvironment_D1", menuName = "CardDepth/Depth Environment Profile")]

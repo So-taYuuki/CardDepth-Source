@@ -1,4 +1,4 @@
-/* タイトルとステージ選択(Menu のシーン・2026-11-03 の雛形)。色は Theme.uss の変数だけを使う。
+/* タイトルとステージ選択(Menu のシーン)。色は Theme.uss の変数だけを使う。
  * 2つの画面は同じ UIDocument の中にあり、MenuController が menu__screen--shown を付け替えて切り替える。
  * 見た目は仮: 選ぶ札は説明の板と同じ「浮き出た板」(--color-raised-*)、見出しは金 */
 
@@ -114,7 +114,7 @@
     white-space: normal;
 }
 
-/* 小さいボタン(遊び方の送り・選択の画面の下)。2つを横に並べるので幅を詰める(12-01) */
+/* 小さいボタン(遊び方の送り・選択の画面の下)。2つを横に並べるので幅を詰める */
 .menu__button--small {
     width: 220px;
     height: 56px;
@@ -124,7 +124,7 @@
     border-radius: 28px;
 }
 
-/* 遊び方(12-01)。ページは _menuHowToPages の子を1枚ずつ。MenuController が menu-howto__page--shown を付け替える。
+/* 遊び方。ページは _menuHowToPages の子を1枚ずつ。MenuController が menu-howto__page--shown を付け替える。
  * 板は選ぶ札と同じ「浮き出た板」。文と絵は Menu.uxml に書く(見た目は仮) */
 .menu-howto {
     width: 1100px;
@@ -174,7 +174,7 @@
     justify-content: center;
 }
 
-/* ステージの札の状態(12-01): 鍵付き = 暗く押せない / クリア済み = 下に金の小さな文字 */
+/* ステージの札の状態: 鍵付き = 暗く押せない / クリア済み = 下に金の小さな文字 */
 .menu-stage__state {
     font-size: 20px;
     color: var(--color-gold-deep);

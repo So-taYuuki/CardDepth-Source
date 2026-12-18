@@ -53,7 +53,7 @@ public sealed class BattleHud : MonoBehaviour
 		}
 
         _turn = GetLabel(root, "_turn");
-        // 吹き出し(InfoBalloons)の画面では、深度・HP・自分の手札・CD は置いていない(10-13 に外した)。
+        // 吹き出し(InfoBalloons)の画面では、深度・HP・自分の手札・CD は置いていない。
         // 深度はファネル、HP はバーで見えているので、無くても警告にしない。Demo v001 の文字のパネルには残っている。
         _depth = GetLabel(root, "_depth", optional: true);
         _playerHp = GetLabel(root, "_playerHp", optional: true);
@@ -77,7 +77,7 @@ public sealed class BattleHud : MonoBehaviour
         _information = InformationPanel.Bind(root, "_informationButton", "_informationPanel");
         // 一覧は「押された」ことだけを知らせ、詳細の出し方は知らない。繋ぐのはここ。
         // 窓(_activeEffectPanel)を開く / 閉じるのは HUD ではなく、スフィアを押す側の担当。
-        // 詳細の欄は Demo v001 のレイアウトにだけある。本番は各行に中身まで出すので置いていない(10-15・本人の A)。
+        // 詳細の欄は Demo v001 のレイアウトにだけある。本番は各行に中身まで出すので置いていない。
         // 無ければ一覧の行は押せない作りになる(onPicked が null)。
         if (root.Q<VisualElement>("_activeEffectDetail") != null)
         {

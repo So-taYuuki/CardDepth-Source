@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 using UnityEngine.Experimental.Rendering;
 
 /// <summary>
-/// 3D を画面より低い解像度で描き、補間せずに拡大して UI の下に敷く(E2 の見た目・2026-10-29)。
+/// 3D を画面より低い解像度で描き、補間せずに拡大して UI の下に敷く(E2 の見た目)。
 ///
 /// <para>
 /// **元のカメラは動かさない。**子に描く用のカメラを足し、元のカメラは何も描かない(カリング 0・黒で塗る)。

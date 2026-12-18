@@ -8,7 +8,7 @@ namespace BattleLogic.Core.CPU
     /// 「試して戻す」の実装手段。現在の局面と同じ状態の Facade を新しく作って返す。
     ///
     /// **契約: 返ってくる Facade は WaitingAction フェイズ**(SubmitAction を呼べる状態)。
-    /// 2026-08-24 に TurnStart から変更した。理由は Clone 方式との統一で、
+    /// 以前は TurnStart だった。変えた理由は Clone 方式との統一で、
     /// 複製した局面は既に BeginTurn 済みなので、そこから BeginTurn を呼ぶと
     /// ターゲット解決を二重に走らせることになる。
     /// 呼ぶ側から見ると「打てる状態で返ってくる」で揃うので、実装を差し替えても

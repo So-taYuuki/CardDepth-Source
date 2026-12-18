@@ -17,7 +17,7 @@ namespace BattleLogic_sandbox
         //     カタログ全員の総当たり。
         //   --arena に --jobs N を足すと、seed を子プロセス N 本に配って並列に回す(既定 1 = 今までどおり直列)。
         //     結果は直列と1戦も変わらない。変わるのは所要だけ。例) --arena pimc3 simple --jobs 16
-        //     スレッドでなくプロセスなのは、作った当時 Core の static キャッシュがスレッド安全でなかったため(10-16 に直した)→ Runner/ArenaWorkers
+        //     スレッドでなくプロセスなのは、作った当時 Core の static キャッシュがスレッド安全でなかったため(今は直してある)→ Runner/ArenaWorkers
         //   dotnet run -- [baseSeed] [戦数] --bench
         //     探索の実現可能性の計測。
         //   dotnet run -- [baseSeed] [戦数] --policy-check
@@ -33,7 +33,7 @@ namespace BattleLogic_sandbox
         //     「潜った側はそのあと得をしているか」の計測。潜行ターンと非潜行ターンで
         //     HP差の動きを比べる。既定は pimc3 同士。
         //   dotnet run -- [baseSeed] [戦数] --shape [playerCpu] [enemyCpu]
-        //     1戦の形(ターン数 / 深度の推移 / 演出の長さの見積り)。既定は simple vs 出荷 CPU(Unity のステージ1と同じ相手。11-12 から pimc3)。
+        //     1戦の形(ターン数 / 深度の推移 / 演出の長さの見積り)。既定は simple vs 出荷 CPU(Unity のステージ1と同じ相手。pimc3)。
         //     戦数 1 ならターンごとの経過も出す。秒は見積り。
         //   dotnet run -- [baseSeed] [戦数] --clone-check
         //     局面の複製(Clone)が旧方式(Replay)と1手も違わないことの検証 + 速度比較。
@@ -43,24 +43,24 @@ namespace BattleLogic_sandbox
         //   dotnet run -- [baseSeed] [戦数] --cpu-profile [cpu]
         //     相手の CPU の1手の時間の内訳(複製・行動・展開・評価…)と、選んだ手の指紋。既定は出荷 CPU。
         //     Player は simple。速くする変更の前後で指紋が同じなら、同じ手を選んでいる。
-        //     最後に SubmitAction の中の段ごとの内訳も出す(2026-11-12)。
+        //     最後に SubmitAction の中の段ごとの内訳も出す。
         //   dotnet run -- [baseSeed] [seed数] --distill-data <out.csv> [先生の cpu]
         //     蒸留の実験のデータ。先生(既定 pimc5。出荷 CPU を pimc3 にした後も、強い方を先生にする)同士の対戦で、判断ごとの候補と評価項目の値(1手読み)と先生の手を書く。
         //   dotnet run -- 0 0 --distill-train <確かめに回す最初の seed> <csv...>
         //     集めたデータで1手読みの重みを学習し、先生と同じ手を選ぶ割合と、--arena に渡せる tune: の名前を出す。
         //   dotnet run -- [baseSeed] [seed数] --agree <driver> <cpu> [cpu...]
         //     同じ局面で CPU 同士が同じ手を選ぶ割合(一致率)。対戦は driver 同士で進め、判断ごとに全員に聞く。
-        //     最後の AGREE 行は seed 帯を分けて回したときに足し合わせる用(2026-11-12)。
+        //     最後の AGREE 行は seed 帯を分けて回したときに足し合わせる用。
         //   dotnet run -- [baseSeed] [seed数] --calib [cpu] [cpu2] [--jobs N]
         //     評価値と勝率の対応表。自己対戦(既定 pimc3 同士)のターンの終わりごとに Deep の評価値を記録し、勝敗と突き合わせる。
         //     ターン別 / 評価値の帯別 / 決着まで何ターン前か別 / 葉の深さ別(探索の葉の点は深いほど当たらないか)。
-        //     --jobs はスレッド数(既定 1)。--encounter を付ければルールの案ごとに同じ物差しで測れる(2026-11-12)。
+        //     --jobs はスレッド数(既定 1)。--encounter を付ければルールの案ごとに同じ物差しで測れる。
         //   --encounter <id> はどのモードにも付けられる。既定は debug_001(今の深度4)。深度6版のエンカウントを Core に足したら、これで切り替える。
-        //   --normal-priority もどのモードにも付けられる。既定では自分の優先度を「通常以下」に落とす(子プロセスも引き継ぐ。2026-11-13)。
+        //   --normal-priority もどのモードにも付けられる。既定では自分の優先度を「通常以下」に落とす(子プロセスも引き継ぐ)。
         //   seed は baseSeed + i。落ちた試合はその seed で単発再実行できる。
         static void Main(string[] args)
         {
-            // 優先度を「通常以下」に落とす(子プロセスも引き継ぐ)。他の作業を止めないため。--normal-priority で外す(2026-11-13)
+            // 優先度を「通常以下」に落とす(子プロセスも引き継ぐ)。他の作業を止めないため。--normal-priority で外す
             args = HostPriority.Apply(args);
 
             // どのモードより先に抜く(CPU 名などの位置引数に混ざらないように)。既定は debug_001。
@@ -98,7 +98,7 @@ namespace BattleLogic_sandbox
                 return;
             }
 
-            // 蒸留の実験(2026-11-12): 重い探索の判断を1手読みの重みに写せるか
+            // 蒸留の実験: 重い探索の判断を1手読みの重みに写せるか
             int distillDataAt = Array.IndexOf(args, "--distill-data");
             if (distillDataAt >= 0)
             {
@@ -119,7 +119,7 @@ namespace BattleLogic_sandbox
                 return;
             }
 
-            // 同じ局面で CPU 同士が同じ手を選ぶ割合(2026-11-12)
+            // 同じ局面で CPU 同士が同じ手を選ぶ割合
             int agreeAt = Array.IndexOf(args, "--agree");
             if (agreeAt >= 0)
             {
@@ -129,7 +129,7 @@ namespace BattleLogic_sandbox
                 return;
             }
 
-            // 評価値と勝率の対応表(2026-11-12)。深く読んで得するゲームかを切り分ける物差し
+            // 評価値と勝率の対応表。深く読んで得するゲームかを切り分ける物差し
             int calibAt = Array.IndexOf(args, "--calib");
             if (calibAt >= 0)
             {

@@ -13,7 +13,7 @@ using static BattleLogic.Core.Battle.ForUnity.BattleFlowResult;
 namespace BattleLogic_sandbox.Bench
 {
     /// <summary>
-    /// **同じ局面で、複数の CPU が同じ手を選ぶ割合**(一致率。2026-11-12)。
+    /// **同じ局面で、複数の CPU が同じ手を選ぶ割合**(一致率)。
     ///
     /// 動機: 今のルールで pimc3 と pimc5 の勝率に差が見えない。勝率は「強さの差」しか見ないので、
     /// 「ほぼ同じ手を選んでいる」のか「違う手を選ぶが結果が同じくらい」なのかが分からない。

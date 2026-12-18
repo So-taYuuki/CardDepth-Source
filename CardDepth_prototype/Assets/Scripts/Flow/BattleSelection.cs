@@ -37,7 +37,7 @@ public sealed class BattleSetup
     public string EnemyCpuName { get; }
 
     /// <summary>
-    /// 配りの乱数の種。ステージを選んだときに1回だけ決める(11-03・本人の判断: 選ぶたびに乱数・ログに出す)。
+    /// 配りの乱数の種。ステージを選んだときに1回だけ決める(選ぶたびに乱数・ログに出す)。
     /// 「もう一度」は同じ値を読むので、同じ配りで戦い直す。BattleDriver の開始ログに出るので、その値で同じ戦闘を再現できる。
     /// </summary>
     public ulong Seed { get; }

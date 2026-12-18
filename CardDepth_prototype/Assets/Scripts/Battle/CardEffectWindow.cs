@@ -45,7 +45,7 @@ public sealed class CardEffectWindow
 			return null;
 		}
 
-		// 番号の欄は無くてもよい。WindowParts v002(10-15)ではカードの絵に数字が見えるので置いていない。
+		// 番号の欄は無くてもよい。WindowParts v002ではカードの絵に数字が見えるので置いていない。
 		var number = window.Q<Label>("_cardEffectNumber");
 		var name = window.Q<Label>("_cardEffectName");
 		var effect = window.Q<Label>("_cardEffectText");
@@ -96,7 +96,7 @@ public sealed class CardEffectWindow
 	}
 
 	/// <summary>
-	/// 名前の帯は素材の SVG で幅が固定(10-15)なので、長い名前は文字を小さくする。
+	/// 名前の帯は素材の SVG で幅が固定なので、長い名前は文字を小さくする。
 	/// **大きさの値は USS(cew__name--m / --s / --xs)が持つ。**ここは文字数で段を選ぶだけ。
 	/// 段の境目は 1920×1080 で帯に収まるかを見て決めた(最長はいま16文字: DamageReflection など)。
 	/// レイアウトに段のクラスが無ければ(Demo)、付けても何も変わらない。

@@ -35,10 +35,10 @@ namespace BattleLogic.Core.CPU
                 case "deep":
                     return Lookahead(CpuWeights.Deep(), explain, "deep");
 
-                // ⚠ **2026-09-02 以降 "deep" と完全に同じもの。**
+                // ⚠ **今は "deep" と完全に同じもの。**
                 // もとは「reader を挿さない deep」= BattleView だけで戦わせる比較用だったが、
                 // reader(IDeepStateReader / ReflectionStateReader)を撤去したので差が無い。
-                // 名前を残してあるのは CLAUDE.md の CPU 一覧と過去の実測ログが参照しているため。
+                // 名前を残してあるのは過去の実測ログが参照しているため。
                 // **新しい比較には使わないこと**(同じものを2回回すだけになる)。
                 case "viewdeep":
                     return Lookahead(CpuWeights.Deep(), explain, "viewdeep");

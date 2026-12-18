@@ -129,10 +129,10 @@ namespace BattleLogic.Core.CPU
         /// <summary>
         /// もともと「BattleView に載っていない材料」だった項。
         ///
-        /// **2026-08-23: 全部 BattleView 経由で取れるようになった。**
+        /// **今は全部 BattleView 経由で取れる。**
         /// 手札の実質値は効果テキストの IR から、スキルCD / 山札 / 深度到達 /
         /// ActiveEffect の残り寿命は BattleView 拡張から読む。
-        /// 仮設だった読み取り役は 2026-09-02 に撤去済みで、材料の経路は
+        /// 仮設だった読み取り役は撤去済みで、材料の経路は
         /// **CpuKnowledge の1本だけ**。
         /// </summary>
         private int Deep(
@@ -143,7 +143,7 @@ namespace BattleLogic.Core.CPU
             // ---- 手札に残ったカードの実質値(IR から見積もる) ----
             //
             // **見るのは retained(行動前から持っていたカード)だけ。**
-            // 2026-08-24 修正: ここは after.SelfHandPotential() = 行動後の手札全部を見ていて、
+            // 修正済み: 以前ここは after.SelfHandPotential() = 行動後の手札全部を見ていて、
             // **この行動で引いたカードの中身まで評価に入っていた** = 山札の覗き見。
             // 上の HandKeep / DrawValue / HandVariety には既知/新規の切り分けがあったのに、
             // 後から足したこの項だけ素通しになっていた。

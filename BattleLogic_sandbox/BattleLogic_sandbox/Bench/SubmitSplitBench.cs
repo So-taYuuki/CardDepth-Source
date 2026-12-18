@@ -14,9 +14,9 @@ using BattleLogic.Core.Runtime.Battle.Turn.LegalAction;
 namespace BattleLogic_sandbox.Bench
 {
     /// <summary>
-    /// 探索の中の <c>BattleFacade.SubmitAction</c> の内訳(2026-11-12)。<c>--cpu-profile</c> の最後に回す。
+    /// 探索の中の <c>BattleFacade.SubmitAction</c> の内訳。<c>--cpu-profile</c> の最後に回す。
     ///
-    /// 動機: SubmitAction が CPU の1手の時間の 69%・確保の 73%(11-11)。どこを直せば効くかを、
+    /// 動機: SubmitAction が CPU の1手の時間の 69%・確保の 73%。どこを直せば効くかを、
     /// **Core を変えずに**数字で見る。
     ///
     /// やり方:
@@ -25,7 +25,7 @@ namespace BattleLogic_sandbox.Bench
     ///    - 片方で SubmitAction をそのまま打つ(全体)
     ///    - もう片方で <c>TurnFlow.SubmitAction</c> の中身を**同じ順で1段ずつ**呼んで、段ごとに測る
     ///      (答えの照合 → 行動の実行 → 勝敗 → 次の合法手の組み立て)
-    ///      11-13 に本人が ① を入れた: 照合は BeginTurn / 前の SubmitAction が作って <c>BattleState.CurrentAction</c> に置いた合法手を使い、
+    ///      ① を入れた後の形: 照合は BeginTurn / 前の SubmitAction が作って <c>BattleState.CurrentAction</c> に置いた合法手を使い、
     ///      SubmitAction の頭の組み立て(照合用)は無くなった。写しもそれに合わせた
     /// 3. 段の合計と全体が揃っていれば、再現が正しい
     ///

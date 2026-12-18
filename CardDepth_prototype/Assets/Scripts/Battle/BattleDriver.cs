@@ -26,7 +26,7 @@ public sealed class BattleDriver : MonoBehaviour
     /// <summary>深度ごとの環境。任意(未設定なら周りは変わらない)。</summary>
     [SerializeField] private DepthEnvironment _environment;
 
-    /// <summary>深度の石・継続効果のクレスト(2026-11-01 の試し)。任意(未設定なら出さない)。</summary>
+    /// <summary>深度の石・継続効果のクレスト(試作)。任意(未設定なら出さない)。</summary>
     [SerializeField] private FloatingBoardInfo _floatingInfo;
 
     private BattleView _view;
@@ -51,7 +51,7 @@ public sealed class BattleDriver : MonoBehaviour
             yield break;
         }
 
-        // メニューで選んだステージがあれば、その遭遇(= デッキ)・敵の思考・配りの種で始める(11-03)。
+        // メニューで選んだステージがあれば、その遭遇(= デッキ)・敵の思考・配りの種で始める。
         // 無い(エディタで Battle_Main を直接 Play した)ときは、上の欄の値のまま(seed も固定のまま)
         if (BattleSelection.TryGet(out var selected))
         {
@@ -112,7 +112,7 @@ public sealed class BattleDriver : MonoBehaviour
                 {
                     // CpuAgent は局面を複製して先読みする。**本番の Facade は変わらない。**
                     // 計算は前の演出の間に始めてある。終わっていなければ、ここで終わるのを待つ
-                    // WebGL は計算の間その場が止まる。2手目以降は、止まる前に考える合図を出しておく(2026-11-12)
+                    // WebGL は計算の間その場が止まる。2手目以降は、止まる前に考える合図を出しておく
                     if (!PrestartCpu && !firstAsk) { yield return _player.EnemyThinksAgain(); }
                     yield return WaitCpu(pending ?? StartCpu(request, _view), a => answer = a);
                     pending = null;
@@ -149,7 +149,7 @@ public sealed class BattleDriver : MonoBehaviour
             {
                 // キャラクターの勝利 / 敗北の決めを待ってから、決着の画面を出す
                 yield return _player.ShowResult(finished.Winner);
-                // 勝ち抜き(12-01): 勝てば今のステージのクリアを覚える。「次のステージへ」を出すかがクリアで決まるので、画面より先に呼ぶ
+                // 勝ち抜き: 勝てば今のステージのクリアを覚える。「次のステージへ」を出すかがクリアで決まるので、画面より先に呼ぶ
                 SceneFlow.FinishStage(finished.Winner);
                 _hud.ShowBattleResult(finished.Winner, _view, Restart, SceneFlow.ToStageSelect,
                     SceneFlow.HasNextStage ? SceneFlow.ToNextStage : (System.Action)null);
@@ -186,7 +186,7 @@ public sealed class BattleDriver : MonoBehaviour
     /// <summary>
     /// 相手の手の計算を、演出の前に先に始めるか。別スレッドがあれば演出の裏に隠れる。
     /// WebGL はその場で計算して画面が止まるので、先に始めると止まりが演出の前に来る
-    /// (ターン終了 → 止まる → 相手が引く)。WebGL では考える動きの後(WaitCpu の所)で計算する(2026-11-11・本人の A)。
+    /// (ターン終了 → 止まる → 相手が引く)。WebGL では考える動きの後(WaitCpu の所)で計算する。
     /// どちらでも計算に渡す盤面は同じ(Present が _view = view を入れる)なので、選ぶ手は変わらない。
     /// </summary>
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -199,7 +199,7 @@ public sealed class BattleDriver : MonoBehaviour
     /// CPU に1手の計算を始めさせる。**別のスレッドで計算する。**答えは <see cref="WaitCpu"/> で受け取る。
     ///
     /// <para>
-    /// 出荷の CPU(pimc5)は1手に 0.6〜3.0 秒かかる(2026-10-06 実測)。画面と同じスレッドで待つと、
+    /// 出荷の CPU(pimc5)は1手に 0.6〜3.0 秒かかる(実測)。画面と同じスレッドで待つと、
     /// その間キャラクターのアニメーションも含めて画面全体が止まり、カクついて見えた。
     /// さらに、前の手の演出を流す**前**に始めることで、計算を演出の裏に隠す(RunBattle)。
     /// </para>

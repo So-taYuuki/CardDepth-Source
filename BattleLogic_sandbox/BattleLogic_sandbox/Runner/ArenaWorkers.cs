@@ -10,7 +10,7 @@ namespace BattleLogic_sandbox.Runner
     /// <summary>
     /// --arena の seed を**子プロセス**に配って並列に回す。--jobs N のときだけ使われる。
     ///
-    /// スレッドではなくプロセスにしたのは、作った当時(10-16)Core に**スレッド安全でない static キャッシュ**があったから:
+    /// スレッドではなくプロセスにしたのは、作った当時Core に**スレッド安全でない static キャッシュ**があったから:
     ///   CardViewFactory.FactCache / TextCache、CardPotentialEstimator.Cache(どれも素の Dictionary だった)。
     /// 場の初期カード("Hello World!")の CardDefinition が試合ごとに new されるので、
     /// これらには**毎試合書き込みが入る**。先に温めて読み取り専用にする手が使えない。

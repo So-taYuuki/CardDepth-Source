@@ -8,7 +8,7 @@ namespace BattleLogic_sandbox.Runner
 {
     /// <summary>
     /// 1試合分の集計。ログと同じイベント列から作るので、状態を二重に追わない。
-    /// 項目は [[未解決事項]] の「メカニクス要検証」に対応させている。
+    /// 項目はメカニクスの検証項目に対応させている。
     /// </summary>
     internal sealed class MatchStats
     {
@@ -47,7 +47,7 @@ namespace BattleLogic_sandbox.Runner
 
         /// <summary>
         /// エンカウントの最大深度。深度別の配列はこの長さ + 1(添字がそのまま深度)。
-        /// 以前は 4 の決め打ちで、深度5以上の集計は黙って捨てられていた(2026-10-21 に直した)。
+        /// 以前は 4 の決め打ちで、深度5以上の集計は黙って捨てられていた(直した)。
         /// </summary>
         public int MaxDepth { get; }
 

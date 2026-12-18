@@ -19,7 +19,7 @@ namespace No8.CombatV005
             "Think_Normal_Enter", "Think_Normal_Loop", "Think_Normal_Exit",
             "Think_Pressured_Enter", "Think_Pressured_Loop", "Think_Pressured_Exit",
             "Think_Confident_Enter", "Think_Confident_Loop", "Think_Confident_Exit",
-            DrawState   // Added 2026-10-30 (AllInOne v005): draw from the deck. Returns to the HP-band idle like Damage_Empty.
+            DrawState   // AllInOne v005: draw from the deck. Returns to the HP-band idle like Damage_Empty.
         };
         const string DrawState = "Draw_Beckon_v002", DrawnCardName = "Performance_Card_01";
         static readonly int HpBandHash = Animator.StringToHash("HpBand");
@@ -96,7 +96,7 @@ namespace No8.CombatV005
             return Request(state);
         }
         /// <summary>
-        /// Blend instead of snapping, only between the HP-band idle and a thinking Loop (2026-11-11, WebGL 2nd+ enemy action).
+        /// Blend instead of snapping, only between the HP-band idle and a thinking Loop (WebGL 2nd+ enemy action).
         /// Idle -> Think_*_Loop skips the Enter clip; Think_*_Loop/Enter -> idle skips the Exit clip.
         /// Any other pair returns false so callers fall back to Play.
         /// </summary>

@@ -15,23 +15,23 @@ namespace BattleLogic_sandbox.Bench
     /// <summary>
     /// **1戦が画面でどういう形になるか**を出す。強さではなく「見せる1戦」の下見。
     ///
-    /// 動機: ポートフォリオで1戦を通して見せる。何ターンで終わるか、深度はどこまで降りるか、
+    /// 動機: 1戦を通して見せたときの長さを知りたい。何ターンで終わるか、深度はどこまで降りるか、
     /// 相手の手番がどれだけ続くかを、Unity を回さずに seed ごとに見たい。
-    /// Unity の Battle シーンは seed 1112・相手は出荷 CPU(11-12 から pimc3)なので、既定はそれに合わせる。
+    /// Unity の Battle シーンは seed 1112・相手は出荷 CPU(pimc3)なので、既定はそれに合わせる。
     /// Player は人間の代わり。人間の手の速さは入らない。
     ///
     /// ⚠ **秒数はすべて見積り。**演出の1手の長さ・キャラクターの動き・HP の変化は
-    /// ノートの実測値/設定値(下の定数)を足し合わせただけで、重なりや待ちは入っていない。
+    /// 実測値/設定値(下の定数)を足し合わせただけで、重なりや待ちは入っていない。
     /// 実測の正本は Unity の「計測/1手の長さ」と Play Mode の測定。
     /// </summary>
     internal static class MatchShapeBench
     {
-        // カード使用演出(式)の1手の長さ。2026-09-29 の実測 → Sessions/2026-09-29_式をイベントにつなぎ…
+        // カード使用演出(式)の1手の長さ(Play Mode の実測)
         private const double OneTerm = 1.15, OneTermFold = 3.15;
         private const double TwoTerms = 1.85, TwoTermsOneFold = 3.85, TwoTermsTwoFolds = 5.85;
         // HP の変化1回(設定値の合計。計測ではない)
         private const double HpChange = 0.85;
-        // 相手キャラクターの動き。2026-10-05 の Play Mode 実測(1.5 倍速の前)→ Unity接続メモ §2-20
+        // 相手キャラクターの動き。Play Mode の実測(1.5 倍速の前)
         private const double Think = 2.94, FirstCard = 3.94, NextCard = 2.47, PutAway = 1.97, Skill = 3.23;
 
         private sealed class TurnRow
@@ -82,7 +82,7 @@ namespace BattleLogic_sandbox.Bench
                         string ops = card.FormationTerms.Count == 0
                             ? "不成立"
                             : string.Join("", card.FormationTerms.Select(t => t.Raw != t.Value ? $"{t.Op}*" : $"{t.Op}"));
-                        // 名前も出す(2026-11-04)。撮る seed を本人が手で打ち直すときの手順書になる
+                        // 名前も出す。撮る seed を手で打ち直すときの手順書になる
                         _current.Acts.Add($"{card.CardName}[{card.CardNumber}]({ops}){TakePendingAnswers()}");
                         break;
                     case SkillPlayedEvent skill when _current != null:
@@ -111,7 +111,7 @@ namespace BattleLogic_sandbox.Bench
             }
 
             /// <summary>
-            /// 自分の手の答え(捨てる札・深度の向き)を、次に出るカード / スキルの欄に付ける(2026-11-04)。
+            /// 自分の手の答え(捨てる札・深度の向き)を、次に出るカード / スキルの欄に付ける。
             /// 答えはイベントに出ないので AiMatchRunner.ObserveActions から受け取る。
             /// 手順書は人が打つ自分の側だけでよいので、相手の答えは見ない(相手の手札の中身も引かない)。
             /// </summary>

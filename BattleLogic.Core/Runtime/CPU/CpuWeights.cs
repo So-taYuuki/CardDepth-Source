@@ -49,7 +49,7 @@ namespace BattleLogic.Core.CPU
 
         // ------------------------------------------------------------------
         // ここから下は Deep() 系(deep プリセットだけが 0 でない値を入れる)の項目。
-        // 材料は 2026-08-23 以降すべて BattleView + 効果テキストの IR から取れるので、
+        // 材料はすべて BattleView + 効果テキストの IR から取れるので、
         // **Unity 実機でもそのまま効く**。重みが 0 のプリセットでは項ごと無視される。
         // ------------------------------------------------------------------
 
@@ -95,7 +95,7 @@ namespace BattleLogic.Core.CPU
         /// <summary>深度4の印だけに足す点。</summary>
         public int DepthBreakThrough4 { get; set; } = 0;
 
-        /// <summary>深度5の印だけに足す点。深度6版(2026-11-01)で足した。</summary>
+        /// <summary>深度5の印だけに足す点。深度6版で足した。</summary>
         public int DepthBreakThrough5 { get; set; } = 0;
 
         /// <summary>深度6の印だけに足す点。支配の勝ちの鍵になる印。</summary>
@@ -188,7 +188,7 @@ namespace BattleLogic.Core.CPU
         /// 深度6版(支配の勝ちがあるルール)向け。Deep に支配の項だけを足したもの。
         /// **Deep は変えない** = 深度4版の CPU と過去の実測をそのまま残すため、別のプリセットにした。
         ///
-        /// 実測(2026-11-01・depth6_001・vs deep・200 seed・引き分けほぼ 0 でパリティ ≒ 50%):
+        /// 実測(depth6_001・vs deep・200 seed・引き分けほぼ 0 でパリティ ≒ 50%):
         ///   DominionSelf 100 → 69.5% / 300 以上 → 77〜77.5%(頭打ち)/ 別の seed 帯で 75.0%
         ///   DominionOpponent だけ 300 → 53.5%(差なし)。Self 1000 同士で Opponent 1000 / 0 → 50.5%(差なし)
         /// </summary>

@@ -1,4 +1,4 @@
-/* 決着の画面(仮の見た目・2026-10-06)。色は Theme.uss の変数から取る。
+/* 決着の画面(仮の見た目)。色は Theme.uss の変数から取る。
  * 窓の地(墨・角丸)は Window.uss の .window をそのまま使う。デザインが来たらここと BattleResultWindow.uxml を差し替える。 */
 
 .battle-result__window {

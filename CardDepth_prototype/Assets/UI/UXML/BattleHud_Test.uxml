@@ -24,7 +24,7 @@
         <ui:Instance template="HpBar" name="PlayerHpBar" class="hpbar--260" style="width: 260px; height: 60px; left: auto; bottom: auto; position: relative;"/>
     </ui:VisualElement>
     <ui:Button name="_depthFunnel" text="" class="depth-funnel depth-funnel--v004" style="position: absolute; left: 20px; top: 20px;"/>
-    <!-- 計算の手がかり(検証用・2026-10-18・このレイアウトだけ)。卓の 3D の数字の代わりに、
+    <!-- 計算の手がかり(検証用・このレイアウトだけ)。卓の 3D の数字の代わりに、
          「FieldTop ＋−× 手札」の箱と Target の箱を並べる。答えは出さない。値は FormulaHintView が名前で探して書く。
          窓より先に置く(後の窓が上に重なる)。演算の丸だけ押せる(マウスを乗せると説明) -->
     <ui:VisualElement name="_formulaHint" class="formula-hint" picking-mode="Ignore">
@@ -53,8 +53,8 @@
         </ui:VisualElement>
         <ui:Label name="_formulaHintTip" text="" class="formula-hint__tip" picking-mode="Ignore"/>
     </ui:VisualElement>
-    <!-- カード効果ウィンドウ(WindowParts v004 の CardEffect・10-16。前は v002)。見た目は CardEffectWindow.uss、中身は CardEffectWindow.cs が名前で探して書く。
-         素材の層は manifest の z_order の順。「使う」・× は v004 に無いので v002 の作りのまま(「外側を押すと閉じる」は 11-01 に外した・本人) -->
+    <!-- カード効果ウィンドウ(WindowParts v004 の CardEffect。前は v002)。見た目は CardEffectWindow.uss、中身は CardEffectWindow.cs が名前で探して書く。
+         素材の層は manifest の z_order の順。「使う」・× は v004 に無いので v002 の作りのまま(「外側を押すと閉じる」は外した) -->
     <ui:VisualElement name="_cardEffectWindow" class="wp-slot-left" style="display: none;">
         <ui:VisualElement name="CardEffectWindowBody" class="wp-body cew-body" picking-mode="Position">
             <ui:VisualElement class="wp-part cew-frame" picking-mode="Ignore"/>
@@ -90,7 +90,7 @@
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="ActionButtons" style="position: absolute; bottom: 20px; right: 20px; flex-direction: row; align-items: flex-end;">
-        <!-- スキル(素材 TealUI v002・10-20)。100×100(素材の大きさ) -->
+        <!-- スキル(素材 TealUI v002)。100×100(素材の大きさ) -->
         <ui:Button text="" name="_skillButton" class="teal-button teal-skill" style="width: 100px; height: 100px; margin-right: 12px;">
             <ui:VisualElement class="teal-part round__rim-base" picking-mode="Ignore"/>
             <ui:VisualElement class="teal-part round__rim-mid" picking-mode="Ignore"/>
@@ -101,7 +101,7 @@
             <ui:VisualElement class="teal-part round__contour" picking-mode="Ignore"/>
             <ui:Label text="S" class="round__label" picking-mode="Ignore"/>
         </ui:Button>
-        <!-- ターン終了の印章(素材 TealUI v002・10-20)。外枠と中央は固定、_endTurnRing だけ回る。下の3つの枠は残りのカード(EndTurnSeal) -->
+        <!-- ターン終了の印章(素材 TealUI v002)。外枠と中央は固定、_endTurnRing だけ回る。下の3つの枠は残りのカード(EndTurnSeal) -->
         <ui:Button text="" name="_endTurnButton" class="teal-button seal" style="width: 172px; height: 172px;">
             <ui:VisualElement class="teal-part seal__shadow" picking-mode="Ignore"/>
             <ui:VisualElement class="teal-part seal__frame-base" picking-mode="Ignore"/>
@@ -123,7 +123,7 @@
             <ui:VisualElement name="_endTurnPlay3" class="seal__play seal__play--3" picking-mode="Ignore"/>
         </ui:Button>
     </ui:VisualElement>
-    <!-- i(素材 TealUI v002・10-20)。60×60(10-21・本人の画面評価「i ボタンはもっと大きく」・前は 46)。縦の中心は HP バーと同じ・バーとの間 22px(right = 20 + 260 + 22) -->
+    <!-- i(素材 TealUI v002)。60×60(前は 46)。縦の中心は HP バーと同じ・バーとの間 22px(right = 20 + 260 + 22) -->
     <ui:Button text="" name="_informationButton" class="teal-button teal-info" style="position: absolute; top: 19px; right: 302px; width: 60px; height: 60px;">
         <ui:VisualElement class="teal-part round__rim-base" picking-mode="Ignore"/>
         <ui:VisualElement class="teal-part round__rim-mid" picking-mode="Ignore"/>
@@ -162,8 +162,8 @@
             <ui:Label text="1" name="_turn" class="turn__label turn__number"/>
         </ui:VisualElement>
     </ui:VisualElement>
-    <!-- 場の効果(継続効果)の窓(WindowParts v002 の共通部品・10-15)。黒い穴を押すと開く(もう一度押すと閉じる)。10-21 から右の置き場(F2)。行は ActiveEffectWindow.cs が作る。
-         各行に中身まで出すので詳細の欄(_activeEffectDetail)は置かない(本人の A) -->
+    <!-- 場の効果(継続効果)の窓(WindowParts v002 の共通部品)。黒い穴を押すと開く(もう一度押すと閉じる)。右の置き場に置く。行は ActiveEffectWindow.cs が作る。
+         各行に中身まで出すので詳細の欄(_activeEffectDetail)は置かない -->
     <ui:VisualElement name="_activeEffectPanel" class="wp-slot-right" style="display: none;">
         <ui:VisualElement class="wp-body" picking-mode="Position">
             <ui:VisualElement class="wp-paper" picking-mode="Ignore">
@@ -177,7 +177,7 @@
             <ui:Button text="×" name="_activeEffectClose" class="wp-close aew__close"/>
         </ui:VisualElement>
     </ui:VisualElement>
-    <!-- 深度の効果の窓(WindowParts v004 の DepthEffects・10-16。前は v002)。深度ファネルを押すと開く(もう一度押すと閉じる)。場の効果の窓と同じ右の置き場(10-21・F2。高さだけ窓に合わせる)。
+    <!-- 深度の効果の窓(WindowParts v004 の DepthEffects。前は v002)。深度ファネルを押すと開く(もう一度押すと閉じる)。場の効果の窓と同じ右の置き場(高さだけ窓に合わせる)。
          行とメーターは DepthRuleWindow.cs が作る -->
     <ui:VisualElement name="_depthRulePanel" class="wp-slot-right dew-slot" style="display: none;">
         <ui:VisualElement class="dew-body" picking-mode="Position">
@@ -197,7 +197,7 @@
     <ui:VisualElement name="_formulaWindow" picking-mode="Ignore" style="flex-grow: 1; position: absolute; align-items: center; justify-content: flex-start; align-self: center; align-content: flex-start; flex-direction: column; display: none; left: 0; right: 0; top: 444px; bottom: 0;">
         <ui:Instance template="FormulaWindow"/>
     </ui:VisualElement>
-    <!-- 選ぶ窓(B3・WindowParts v004 の CardSelection / DepthDirection・10-16)。「使う」を押した後、カードが選択を必要とするときだけ開く。
+    <!-- 選ぶ窓(B3・WindowParts v004 の CardSelection / DepthDirection)。「使う」を押した後、カードが選択を必要とするときだけ開く。
          見た目は ChoiceWindow.uss、動きは DiscardWindow.cs / DepthDirectionWindow.cs、開くのは HandInputController.Ask。
          決着の画面(_battleResult)より下に置く(決着が上に来るように) -->
     <ui:VisualElement name="_discardWindow" class="choice-overlay" picking-mode="Position" style="display: none;">

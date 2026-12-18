@@ -15,15 +15,14 @@ namespace BattleLogic.Core.CPU
     /// 情報ポリシーの門は今までどおり <see cref="CpuTurnContext.Knowledge"/> にある。
     /// ここは <see cref="BattleView"/> を Context に詰めるだけで、評価関数には渡していない。
     /// **この口が増えたことでポリシーの線は動いていない。**
-    /// → CardDepth_Note/10_Reference/CPU設計メモ.md
     /// </summary>
     public sealed class CpuAgent
     {
         /// <summary>
         /// 出荷候補の CPU 名。determinization 入りで情報ポリシーを満たす。
-        /// **強さの正本はノート側**なので、ここを変えるときは CPU設計メモ も一緒に直すこと。
+        /// 変えるときは sandbox の --arena で強さを測り直すこと。
         /// </summary>
-        // 2026-11-12 に pimc5 → pimc3(vs pimc5 で 600 seed 差なし・1手 約 1/4。WebGL の止まりを減らすため)。
+        // pimc5 から pimc3 に替えた(vs pimc5 で 600 seed 差なし・1手 約 1/4。WebGL の止まりを減らすため)。
         public const string ShippingName = "pimc3";
 
         /// <summary>
@@ -94,9 +93,9 @@ namespace BattleLogic.Core.CPU
             }
 
             // "deep" 系の評価項目はすべて BattleView と効果テキストの IR から取れる。
-            // 2026-08-23 まで sandbox のリフレクション仮設(IDeepStateReader)を挿す口が
+            // 以前は sandbox のリフレクション仮設(IDeepStateReader)を挿す口が
             // あったが、reader あり "deep" と なし "viewdeep" が 600戦で完全一致したため
-            // 2026-09-02 に撤去した。**Unity 実機でも強さはそのまま出る。**
+            // 撤去した。**Unity 実機でも強さはそのまま出る。**
             return _selector.Play(new CpuTurnContext(
                 request,
                 view,

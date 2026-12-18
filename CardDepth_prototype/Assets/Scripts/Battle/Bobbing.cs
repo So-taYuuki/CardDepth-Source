@@ -5,7 +5,7 @@ using UnityEngine;
 ///
 /// <para>
 /// 中心は <see cref="SetRest"/> で決める(置き直すときも同じ口)。揺れの位相は物ごとにずらして、
-/// 並んだ物が一斉に上下しないようにする。深度の石・継続効果のクレストが使う(2026-11-01・本人「どっちもぷかぷか」)。
+/// 並んだ物が一斉に上下しないようにする。深度の石・継続効果のクレストが使う。
 /// </para>
 /// </summary>
 public sealed class Bobbing : MonoBehaviour

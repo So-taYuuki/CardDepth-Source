@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// マウスの下の <see cref="FloatingInfoTarget"/> の説明を、その物の左に飾りのない板で出す(2026-11-01・本人「窓を出さずに、乗せたら文が浮かぶ」
+/// マウスの下の <see cref="FloatingInfoTarget"/> の説明を、その物の左に飾りのない板で出す(窓を出さずに、乗せたら文が浮かぶ
 /// → 同じ日に「ものすごくシンプルなパネル・不透明」へ。板の見た目は FloatingInfo.uss だけが持つ)。
 ///
 /// <para>
@@ -12,10 +12,10 @@ using UnityEngine.UIElements;
 /// <para>
 /// 文の右端を物の左の縁に寄せる(石もクレストも画面の右側にあるので、文は左へ伸ばす)。
 /// 画面の外にはみ出す分は内側へ押し戻す。
-/// **FieldTop・Target の箱(<c>_keepClear</c> の要素)に重なるときは、上か下へ逃がす**(2026-11-10・穴の左のクレストで Target の箱が隠れていた)。
+/// **FieldTop・Target の箱(<c>_keepClear</c> の要素)に重なるときは、上か下へ逃がす**(穴の左のクレストで Target の箱が隠れていた)。
 /// </para>
 /// <para>
-/// **寄せる点は乗せた瞬間に決めて、乗せている間は動かさない**(11-02・本人「継続効果の詳細がすごいちらつく」)。
+/// **寄せる点は乗せた瞬間に決めて、乗せている間は動かさない**(動かすと文がちらつく)。
 /// 物はぷかぷか揺れているので、毎フレーム追うと板も上下に 15px ほど・左右に 1px 未満ずつ動き続け、文字が揺れて見えた
 /// (Play で測った値)。点はワールドで止めるので、カメラが動けば板は付いていく。位置は画素に丸める。
 /// </para>
@@ -134,7 +134,7 @@ public sealed class FloatingCaption : MonoBehaviour
 	}
 
 	/// <summary>
-	/// 板が隠さない要素(FieldTop・Target の箱など)に重なるなら、上下へ逃がした top を返す(2026-11-10・Target の箱が隠れていた)。
+	/// 板が隠さない要素(FieldTop・Target の箱など)に重なるなら、上下へ逃がした top を返す(Target の箱が隠れていた)。
 	/// 横は動かさない(物の左に出す、は変えない)。どちらにも入らなければ元の位置のまま。
 	/// </summary>
 	private float EscapeKeepClear(float left, float top, float width, float height, float minTop, float maxTop)

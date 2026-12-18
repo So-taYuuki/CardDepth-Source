@@ -11,7 +11,7 @@ using UnityEngine.TextCore;
 using UnityEngine.TextCore.Text;
 
 /// <summary>
-/// NotoSansJP の字体資産を**使う文字だけを焼いた静的な形**にする(11-04・WebGL の初回ロードを軽くするため)。
+/// NotoSansJP の字体資産を**使う文字だけを焼いた静的な形**にする(WebGL の初回ロードを軽くするため)。
 ///
 /// <para>
 /// 動的な字体資産は、足りない文字をその場で otf から焼くので、otf(Regular 4.5MB + Bold 4.7MB)を丸ごとビルドに積む。
@@ -68,7 +68,7 @@ public sealed class StaticFontBaker : IPreprocessBuildWithReport
 
         // 焼く大きさを変える。文字の寸法(faceInfo)は**今の値を大きさの比で縮める**。
         // otf から読み直す(FontEngine.GetFaceInfo)と行の高さ・上端の取り方が元の資産と違い、
-        // 文字の縦位置が数 px ずれた(11-04 に撮って確認)。比で縮めれば並びは変わらない。
+        // 文字の縦位置が数 px ずれた(撮って確認)。比で縮めれば並びは変わらない。
         // 何度焼き直しても同じ値になる(今の大きさとの比なので)
         asset.faceInfo = Scaled(asset.faceInfo, PointSize);
         so.Update();

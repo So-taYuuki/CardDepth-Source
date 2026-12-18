@@ -3,7 +3,7 @@ using System.Diagnostics;
 namespace BattleLogic.Core.CPU
 {
     /// <summary>
-    /// 探索の1手が**どこに時間を使っているか**の計測(2026-11-11)。sandbox の <c>--cpu-profile</c> だけが入にする。
+    /// 探索の1手が**どこに時間を使っているか**の計測。sandbox の <c>--cpu-profile</c> だけが入にする。
     ///
     /// 動機: WebGL は CPU の計算で画面が止まる(スレッドが無い)。止まる時間を縮めるために、
     /// 「同じ手のまま速くできる所」があるかを先に測る。
@@ -27,7 +27,7 @@ namespace BattleLogic.Core.CPU
         public static System.Func<long> AllocatedBytes;
 
         /// <summary>
-        /// 探索が行動を打つ**直前**に、その局面と答えを渡す口(任意・2026-11-12)。sandbox が抜き取って、
+        /// 探索が行動を打つ**直前**に、その局面と答えを渡す口(任意)。sandbox が抜き取って、
         /// 行動の中の内訳(合法手の組み立て・効果の解決…)を後から測るのに使う。
         /// 受け取った側は局面を**複製してから**触ること(探索中の局面を書き換えると手が変わる)。
         /// 計測の外(Start の前)で呼ぶので、他の操作の時間・確保には入らない。

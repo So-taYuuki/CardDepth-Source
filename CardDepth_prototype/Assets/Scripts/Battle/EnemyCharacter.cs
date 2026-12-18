@@ -7,7 +7,7 @@ using No8.CombatV005;   // No8CombatAnimationPlayer(キャラクターの配布�
 /// 相手キャラクターの「役割」。演出の監督(BattleEventPlayer)から呼ばれる口だけを持つ。
 ///
 /// <para>
-/// **見た目(モデル)は子に置く**(決定ノート「シーンは見た目と役割を親子で分ける」)。
+/// **見た目(モデル)は子に置く**(見た目と役割を親子で分ける)。
 /// No8CombatAnimationPlayer はモデルに付いたままなので、子から探す。
 /// </para>
 /// <para>
@@ -28,8 +28,8 @@ using No8.CombatV005;   // No8CombatAnimationPlayer(キャラクターの配布�
 /// 待機に差し込む動き(カスケード・横入れ・コーヒー)は、待機が一定時間続いたらここが自分で選ぶ。決着の後は差し込まない。
 /// </para>
 /// <para>
-/// **表情もどの場面で何を出すかはここに閉じる**(2026-10-30)。出す / 消すのはモデルの No8FaceExpression(Face レイヤー)。
-/// 対応は配布物の ExpressionPresets_v003.json の「使用場面」に沿って本人が決めた。ドローの間は表情を消し、
+/// **表情もどの場面で何を出すかはここに閉じる**。出す / 消すのはモデルの No8FaceExpression(Face レイヤー)。
+/// 対応は配布物の ExpressionPresets_v003.json の「使用場面」に沿って決めた。ドローの間は表情を消し、
 /// ドローのクリップ自体の顔(カードを見る目線)を見せる。
 /// </para>
 /// </summary>
@@ -80,7 +80,7 @@ public sealed class EnemyCharacter : MonoBehaviour
     [Range(0.5f, 3f)]
     [SerializeField] private float _actionSpeed = 1f;
 
-    // 11-03: _actionSpeed を 2.0 にしたら引く動きが約1秒で読めなくなった(本人「ドローをもうちょっと長く見せる」)ので、ドローだけ分けた
+    // _actionSpeed を 2.0 にしたら引く動きが約1秒で読めなくなったので、ドローだけ分けた
     [Tooltip("ドローの再生倍率(_actionSpeed とは別)。等倍でつかむまで 1.37 秒 + 終わりまで 0.63 秒")]
     [Range(0.5f, 3f)]
     [SerializeField] private float _drawSpeed = 1f;
@@ -89,12 +89,12 @@ public sealed class EnemyCharacter : MonoBehaviour
     [Tooltip("考える姿勢に入ってから、CPU の答えを待つ前に見せる秒数。入り・戻りの動作時間とは別")]
     [SerializeField] private float _thinkSeconds = 1.5f;
 
-    // 11-11: WebGL は考える間の後に計算で画面が止まる(pimc5 は 1手 平均 0.67 秒・最大 3.0 秒、11-04 実測)。
+    // WebGL は考える間の後に計算で画面が止まる(pimc5 は 1手 平均 0.67 秒・最大 3.0 秒の実測)。
     // 止まっている間も集中の顔のままなので、その分だけ顔を見せる秒数を縮める(1.5 − 平均 0.67 ≒ 0.8)
     [Tooltip("WebGL の書き出しでだけ使う、考える間の秒数。この後に計算で画面が止まる分が足される")]
     [SerializeField] private float _thinkSecondsWebGL = 0.8f;
 
-    // 11-12: WebGL の同じ手番の2手目以降(ThinkAgain)。入り 2.4 秒・戻り 1.9 秒を丸ごと流すと1手ごとに約 4.3 秒延びるので、混ぜて移る
+    // WebGL の同じ手番の2手目以降(ThinkAgain)。入り 2.4 秒・戻り 1.9 秒を丸ごと流すと1手ごとに約 4.3 秒延びるので、混ぜて移る
     [Tooltip("WebGL の2手目以降、計算の前に考える姿勢へ混ぜて移る秒数(戻りも同じ)。扇を持っているときは集中の顔へ変わるのを待つ秒数")]
     [SerializeField] private float _quickThinkFade = 0.3f;
 
@@ -199,7 +199,7 @@ public sealed class EnemyCharacter : MonoBehaviour
         if (_idleLeft > 0f) { return; }
 
         _model.Play(_inserts[Random.Range(0, _inserts.Count)]);
-        Face(FaceGentle, 0f);   // 余裕のある手遊び・コーヒーは静かな嬉しさ(2026-10-31 に 14_HappyJoy から変えた。本人)
+        Face(FaceGentle, 0f);   // 余裕のある手遊び・コーヒーは静かな嬉しさ(14_HappyJoy から変えた)
         _faceUntilIdle = true;
         ResetIdle();
     }
@@ -210,7 +210,7 @@ public sealed class EnemyCharacter : MonoBehaviour
     /// 相手の手番が始まった。考える間を見せる。監督は終わるまで待つ。
     /// CPU は一瞬で手を決めるので、間が無いと相手の手番が機械的に見える。
     /// <para>
-    /// 高HPは余裕、中HPは通常、低HPは切羽詰まった思考(本人指定・2026-11-11)。
+    /// 高HPは余裕、中HPは通常、低HPは切羽詰まった思考。
     /// 入りから Loop へ進み、体のクリップが持つ表情を見せる。浮遊揺れは Thinking タグの間だけ止める。
     /// </para>
     /// <para>
@@ -249,11 +249,11 @@ public sealed class EnemyCharacter : MonoBehaviour
     }
 
     /// <summary>
-    /// 同じ手番の2手目以降、CPU の答えを待つ前の合図(2026-11-12。**WebGL だけ**、監督が計算の直前に呼ぶ)。
+    /// 同じ手番の2手目以降、CPU の答えを待つ前の合図(**WebGL だけ**、監督が計算の直前に呼ぶ)。
     /// WebGL は計算の間、画面全体が止まる。止まる前に「考えている」と読める形にしておく。
     /// 1手目は手番の始めの <see cref="Think"/> が入り → Loop まで流しているので、ここは呼ばれない。
     /// <para>
-    /// **扇を持っている間は姿勢を変えず、集中の顔だけ**(本人が選んだ)。考える姿勢へ移ると扇の札が消え、
+    /// **扇を持っている間は姿勢を変えず、集中の顔だけ**。考える姿勢へ移ると扇の札が消え、
     /// 次のカードの前に扇を開き直す動きが入るため。扇を持って待つ姿勢は、もともと「どれを出すか選んでいる」と読める。
     /// </para>
     /// <para>
@@ -281,7 +281,7 @@ public sealed class EnemyCharacter : MonoBehaviour
         yield return null;   // 移り終えた姿勢を1フレーム描いてから、監督が計算に入る(計算の間はその絵のまま止まる)
     }
 
-    /// <summary>いまの HP の帯の考える動きの名前の頭。高HPは余裕、中HPは通常、低HPは切羽詰まって(本人指定・2026-11-11)</summary>
+    /// <summary>いまの HP の帯の考える動きの名前の頭。高HPは余裕、中HPは通常、低HPは切羽詰まって</summary>
     private string ThinkPrefix()
         => _band == HpBand.High ? "Think_Confident_" : _band == HpBand.Low ? "Think_Pressured_" : "Think_Normal_";
 
@@ -317,7 +317,7 @@ public sealed class EnemyCharacter : MonoBehaviour
         yield return AwaitSignal(_drawSignalTimeout);
         Face(FaceExcited, _drawJoySeconds);
 
-        // ドローの終わりまで待つ。待たないと次の「考える」で表情が先に集中へ変わり、喜びが見えない(2026-10-30 の1戦で確認)
+        // ドローの終わりまで待つ。待たないと次の「考える」で表情が先に集中へ変わり、喜びが見えない(1戦で確認)
         yield return Until(() => !_model.IsInState(DrawState));
         ResetIdle();
     }

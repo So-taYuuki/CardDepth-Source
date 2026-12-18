@@ -20,7 +20,7 @@ namespace BattleLogic.Core.Runtime.Battle.ForUnity
     ///   IR      … 言語に依存しない → CardDefinition だけでキー
     ///   テキスト … 言語に依存する   → テキストソースごとに分ける
     ///
-    /// **スレッド安全にしてある**(2026-10-16)。Unity は CPU を別スレッドで回し、
+    /// **スレッド安全にしてある**。Unity は CPU を別スレッドで回し、
     /// 画面のスレッド(CreateView)と CPU のスレッド(CpuKnowledge)の両方がここに書く。
     /// 素の Dictionary だと、同時に触ったときに落ちるか、落ちずに違う手を打った(sandbox の --thread-check で実測)。
     /// GetOrAdd は表に残った方を返すので、同じ定義の IR の参照は1つに揃う

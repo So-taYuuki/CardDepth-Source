@@ -13,7 +13,7 @@ using BattleLogic.Core.Battle.ForUnity;    // BattleView
 /// <see cref="CardEffectWindow"/> と同じく、MonoBehaviour ではない Bind / Show / Hide だけの形。
 /// </para>
 /// <para>
-/// 見た目は2つある。本番と Test は <c>BattleResultScreen.uxml</c> / <c>.uss</c>(2026-10-18・WIN / LOSE の画像・帯・札)、
+/// 見た目は2つある。本番と Test は <c>BattleResultScreen.uxml</c> / <c>.uss</c>(WIN / LOSE の画像・帯・札)、
 /// Demo は前の <c>BattleResultWindow.uxml</c> / <c>BattleResult.uss</c>(仮の窓)。どちらも要素の名前
 /// <c>_battleResultTitle</c> / <c>_battleResultDetail</c> / <c>_battleResultRestart</c> は同じ。
 /// WIN / LOSE の画像は USS が勝ち負けのクラスで出すので、ここは文字とクラスを入れるだけ(画像の画面では文字を USS が隠す)。
@@ -38,8 +38,8 @@ public sealed class BattleResultView
     private readonly Label _playerHp;   // 新しい画面だけ。無ければ null
     private readonly Label _enemyHp;    // 同上
     private readonly VisualElement _screen;   // 同上(出るときの動きを付ける要素)
-    private readonly Button _backToMenu;      // 「ステージ選択へ」(11-03)。新しい画面だけ。無ければ null
-    private readonly Button _next;            // 「次のステージへ」(12-01)。新しい画面だけ。無ければ null
+    private readonly Button _backToMenu;      // 「ステージ選択へ」。新しい画面だけ。無ければ null
+    private readonly Button _next;            // 「次のステージへ」。新しい画面だけ。無ければ null
     private Action _onRestart;
     private Action _onBackToMenu;
     private Action _onNext;
@@ -85,7 +85,7 @@ public sealed class BattleResultView
 
     /// <param name="onRestart">「もう一度」を押されたときの処理</param>
     /// <param name="onBackToMenu">「ステージ選択へ」を押されたときの処理。null ならボタンを隠す(戻り先の無い Demo など)</param>
-    /// <param name="onNext">「次のステージへ」を押されたときの処理(12-01・勝ち抜き)。null ならボタンを隠す。出すかどうかは呼ぶ側が決める</param>
+    /// <param name="onNext">「次のステージへ」を押されたときの処理(勝ち抜き)。null ならボタンを隠す。出すかどうかは呼ぶ側が決める</param>
     public void Show(BattleResultType result, BattleView view, Action onRestart, Action onBackToMenu = null, Action onNext = null)
     {
         _onRestart = onRestart;

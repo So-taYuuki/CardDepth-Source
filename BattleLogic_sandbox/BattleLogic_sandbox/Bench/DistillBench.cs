@@ -16,7 +16,7 @@ using static BattleLogic.Core.Battle.ForUnity.BattleFlowResult;
 namespace BattleLogic_sandbox.Bench
 {
     /// <summary>
-    /// 蒸留の小さな実験(2026-11-12)。**重い探索(pimc5)の判断を、1手読みの線形の評価に写せるか**を見る。
+    /// 蒸留の小さな実験。**重い探索(pimc5)の判断を、1手読みの線形の評価に写せるか**を見る。
     ///
     /// 動機: WebGL はスレッドが無く、pimc5 の1手(平均 0.67 秒・最大 3.0 秒)の間は画面が止まる。
     /// 1手読み(deep / tune:)なら1手は数ミリ秒。重みを「pimc5 が選ぶ手を選ぶように」学習で決め直したら、

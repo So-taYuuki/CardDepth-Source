@@ -14,7 +14,7 @@ using static BattleLogic.Core.Battle.ForUnity.BattleFlowResult;
 namespace BattleLogic_sandbox.Bench
 {
     /// <summary>
-    /// 相手の CPU の1手が**どこに時間を使っているか**(2026-11-11)。
+    /// 相手の CPU の1手が**どこに時間を使っているか**。
     ///
     /// 動機: WebGL はスレッドが無く、CPU の計算の間は画面が止まる。止まる時間を
     /// 「同じ手を選んだまま」縮められる所があるかを、先に内訳で見る。
@@ -91,7 +91,7 @@ namespace BattleLogic_sandbox.Bench
                 }
             }
 
-            // 一番重い SubmitAction の中を段ごとに(2026-11-12)。これも時間の計測とは別に回す
+            // 一番重い SubmitAction の中を段ごとに。これも時間の計測とは別に回す
             SubmitSplitBench.Run(baseSeed, s => PlayMatch(s, cpuName, new List<double>(), out _), output);
         }
 

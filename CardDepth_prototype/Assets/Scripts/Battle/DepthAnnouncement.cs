@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// 新しい深度に入ったことを、画面の上の方に大きく告げて数秒で消す(2026-11-01・本人が選んだ試し)。
+/// 新しい深度に入ったことを、画面の上の方に大きく告げて数秒で消す。
 ///
 /// <para>
 /// <see cref="CardEffectWindow"/> と同じく、MonoBehaviour ではない Bind / Show だけの形。

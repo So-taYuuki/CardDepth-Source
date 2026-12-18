@@ -18,7 +18,7 @@ using Debug = UnityEngine.Debug;
 ///
 /// WebGL では敵の思考が画面と同じスレッドで走る(<c>BattleDriver.StartCpu</c>)ので、
 /// ビルドの設定(Code Optimization・IL2CPP の Code Generation)で画面の止まる時間が変わりうる。
-/// 本人の操作で1戦すると seed がタイトルで毎回変わり、同じ局面の比較にならない(11-04)。
+/// 手で1戦すると seed がタイトルで毎回変わり、同じ局面の比較にならない。
 /// そこで、**決まった seed の対戦を画面とは別に回し、<see cref="CpuAgent.Play"/> だけを測る**。
 ///
 /// - 自分側は合法手の先頭を選ぶ(<c>Tools/PublicSurfaceProbe</c> と同じ)。敵は本番と同じ CPU

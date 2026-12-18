@@ -37,9 +37,9 @@ namespace BattleLogic.Core.CPU
         public bool IsSelfTurn { get; }
 
         // ------------------------------------------------------------------
-        // 2026-08-23 に BattleView 拡張が届いた分。
+        // BattleView 拡張で届いた分。
         // どれも「プレイヤーが画面から見てよい」情報で、以前は DeepKnowledge
-        // (= sandbox のリフレクション仮設・2026-09-02 に撤去)経由でしか取れなかったもの。
+        // (= sandbox のリフレクション仮設・撤去済み)経由でしか取れなかったもの。
         // 山札は**枚数だけ**で並びは入れない、という線引きは変えていない。
         // ------------------------------------------------------------------
 
@@ -85,7 +85,7 @@ namespace BattleLogic.Core.CPU
         ///
         /// ⚠ **評価関数からは使わないこと。** これは行動後の手札を**丸ごと**返すので、
         /// **そのターンに引いたカードの中身まで入る** = 山札の覗き見になる。
-        /// 実際 `WeightedEvaluator` がこれを使っていて `--policy-check` に落ちた(2026-08-24)。
+        /// 実際 `WeightedEvaluator` がこれを使っていて `--policy-check` に落ちた。
         /// 評価するときは行動前から持っていたカード(`retained`)だけを
         /// `CardPotentialEstimator.Of` に通すこと。
         ///
@@ -127,7 +127,7 @@ namespace BattleLogic.Core.CPU
         }
 
         /// <summary>
-        /// `BattleState` から直接組む。**探索用の速い経路**(2026-08-24 追加)。
+        /// `BattleState` から直接組む。**探索用の速い経路**。
         ///
         /// `CreateView` は場の堆積ぶんまで CardView を作るので、試合が進むほど重くなる
         /// (終盤は100枚)。CPU が中身を要るのは**自分の手札だけ**なので、そこだけ作る。
@@ -262,11 +262,11 @@ namespace BattleLogic.Core.CPU
             => SelfHand.Select(c => c.CardNumber).Distinct().Count();
 
         // ------------------------------------------------------------------
-        // 2026-08-23 時点で残っていた「まだ BattleView から取れないもの」
+        // 最後まで残っていた「まだ BattleView から取れないもの」
         // (= ActiveEffect の有無と残り寿命)は BattleView.ActiveEffects で届くようになり、
         // SelfEffectLifetimeTotal / OpponentEffectLifetimeTotal として上に出ている。
         // **評価関数が使う材料は全部この型から取れる。** 仮設だった DeepKnowledge 経路は
-        // 2026-09-02 に撤去した。
+        // 撤去した。
         // ------------------------------------------------------------------
     }
 }

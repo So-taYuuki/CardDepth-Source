@@ -9,7 +9,7 @@ using UnityEngine;
 /// 文は Core が解決したものをそのまま持つ(UI で組み立て直さない)。
 /// </para>
 /// <para>
-/// 2026-11-01 の試し(本人「窓を出さずに、乗せたら文が浮かぶ」)。窓の代わりになるかを見るための仮の形。
+/// 試作(窓を出さずに、乗せたら文が浮かぶ)。窓の代わりになるかを見るための仮の形。
 /// </para>
 /// </summary>
 public abstract class FloatingInfoTarget : MonoBehaviour

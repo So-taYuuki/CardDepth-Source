@@ -13,12 +13,12 @@ public enum MenuScreen
 /// 画面の移り方。**シーンの名前と「どこへ行くか」をここ1か所に持つ。**
 ///
 /// <para>
-/// タイトル → (遊び方)→ ステージ選択 → 戦闘(2026-11-03・本人が決めた形: タイトルと選択は Menu のシーンの中で UI を切り替え、戦闘は Battle_Main)。
+/// タイトル → (遊び方)→ ステージ選択 → 戦闘(タイトルと選択は Menu のシーンの中で UI を切り替え、戦闘は Battle_Main)。
 /// メニューと戦闘はお互いを知らない。どちらもここを呼ぶだけ。
 /// シーンは名前で読むので、**両方ともビルド設定に入っていること**(Menu が 0 番)。
 /// </para>
 /// <para>
-/// 2026-12-01: 勝ち抜き(本人: 2ステージ + おまけ)。今どのステージを戦っているかをここで覚え、
+/// 勝ち抜き(2ステージ + おまけ)。今どのステージを戦っているかをここで覚え、
 /// 勝ったらクリアを <see cref="StageProgress"/> に書き、次の行(<see cref="StageCatalog.NextAfter"/>)へ進める。
 /// 表はメニューが持っているので、ステージを始めるときに表ごと受け取る(戦闘のシーンは表を知らないまま)。
 /// </para>
@@ -84,9 +84,9 @@ public static class SceneFlow
         SceneManager.LoadScene(MenuScene);
     }
 
-    // 選ぶたびに配りを変える(11-03)。値は BattleDriver の開始ログに出るので、同じ戦闘はその seed で再現できる。
+    // 選ぶたびに配りを変える。値は BattleDriver の開始ログに出るので、同じ戦闘はその seed で再現できる。
     // 時刻から種を取る System.Random を1つだけ持つ(呼ぶたびに作ると、同じ瞬間に同じ値が出る)。
-    // 12-01 に MenuController から移した(「次のステージへ」も新しい配りで始めるため)
+    // MenuController から移した(「次のステージへ」も新しい配りで始めるため)
     private static readonly System.Random SeedSource = new System.Random();
 
     public static ulong NewSeed() => (ulong)SeedSource.Next(1, int.MaxValue);
